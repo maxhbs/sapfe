@@ -1172,23 +1172,29 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
    尤其是 IP 对象药丸的选中框：商务黑用钢蓝 #60A5FA 画一圈，
    本层此前没接管，所以在赛博下"选中了看不出来"。
    ========================================================================== */
-/* 1) IP 对象药丸：底色压成暗槽，选中用荧光环（色相仍按 partner 语义保留在字上） */
+/* 1) IP 对象药丸：外框与底色跟随 partner 模块色（基线语义），赛博只加暗底与微光，不再一律涂绿 */
 :root.cyber:not(.light) .detail-panel .ip-partner-pill, :root.hud:not(.light) .detail-panel .ip-partner-pill{
-  background:rgba(78,245,192,.05)!important;
-  border-color:rgba(26,52,45,.95)!important;
+  background:var(--bg-secondary)!important;
+  border-color:var(--border-color)!important;
   box-shadow:none!important;
 }
 :root.cyber:not(.light) .detail-panel .ip-partner-pill:hover,
-:root.hud:not(.light) .detail-panel .ip-partner-pill:hover{background:rgba(78,245,192,.10)!important}
+:root.hud:not(.light) .detail-panel .ip-partner-pill:hover{
+  background:var(--pill-bg)!important;
+  border-color:color-mix(in srgb,var(--pill-color) 55%,transparent)!important;
+  transform:translateY(-1px);
+}
 :root.cyber:not(.light) .detail-panel .ip-partner-pill.active,
 :root.hud:not(.light) .detail-panel .ip-partner-pill.active{
-  background:rgba(78,245,192,.14)!important;
-  border-color:rgba(78,245,192,.85)!important;
-  box-shadow:0 0 0 1px rgba(78,245,192,.55),0 0 16px -6px rgba(78,245,192,.60)!important;
+  background:var(--pill-bg)!important;
+  border-color:var(--pill-color)!important;
+  color:var(--pill-color)!important;
+  box-shadow:0 0 0 1px var(--pill-color),0 0 14px -6px color-mix(in srgb,var(--pill-color) 70%,transparent)!important;
 }
 :root.cyber:not(.light) .detail-panel .ip-partner-pill.active .pill-count,
 :root.hud:not(.light) .detail-panel .ip-partner-pill.active .pill-count{
-  background:rgba(78,245,192,.22)!important;
+  background:var(--pill-count-bg)!important;
+  color:var(--pill-color)!important;
 }
 /* 2) 分区（section-tab）：未选是暗槽，选中保住语义色 + 加一道荧光环 */
 :root.cyber:not(.light) .detail-panel .section-tab, :root.hud:not(.light) .detail-panel .section-tab{
@@ -1203,6 +1209,22 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 }
 :root.cyber:not(.light) .detail-panel .section-tab.active .tab-count,
 :root.hud:not(.light) .detail-panel .section-tab.active .tab-count{color:#D8FFF1!important}
+/* 2b) 六要素激活态恢复要素色底：基线 .section-tab[data-elem].active 原本按 --c-el-* 上色，
+   被上一段统一成暗槽后只剩绿线；这里按要素把底色还回来（OS 红 / MD 蓝 / TD 黄 / BP 紫 / IP 绿 / RA 粉），
+   颜色取基线同一组 --c-el-*，不拿主信号绿顶替 */
+:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem]{
+  background:var(--tab-el-c,#4EF5C0)!important;
+  color:#1C2228!important;
+  border-color:transparent!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.20),0 0 14px -5px var(--tab-el-c,#4EF5C0)!important;
+}
+:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem] .tab-count, :root.hud:not(.light) .detail-panel .section-tab.active[data-elem] .tab-count{color:#04120D!important}
+:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="os"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="os"]{--tab-el-c:var(--c-el-os)}
+:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="md"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="md"]{--tab-el-c:var(--c-el-md)}
+:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="td"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="td"]{--tab-el-c:var(--c-el-td)}
+:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="bp"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="bp"]{--tab-el-c:var(--c-el-bp)}
+:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="ip"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="ip"]{--tab-el-c:var(--c-el-ip)}
+:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="ra"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="ra"]{--tab-el-c:var(--c-el-ra)}
 /* 3) 分区外框与说明字：旧赛博的青色线 → 荧光薄荷；说明字从偏蓝灰 → 薄荷灰 */
 :root.cyber:not(.light) .detail-panel .section-block, :root.hud:not(.light) .detail-panel .section-block{
   border-color:rgba(78,245,192,.14)!important;
