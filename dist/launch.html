@@ -28,7 +28,7 @@
   .logo-m{display:none}
   .bar{
     position:fixed;left:50%;bottom:34vh;transform:translateX(-50%);
-    width:min(240px,52vw);height:2px;border-radius:2px;
+    width:min(240px,52vw);height:4px;border-radius:4px;
     background:rgba(255,255,255,.16);overflow:hidden;
     animation:fadein .3s .12s both;
   }
@@ -61,9 +61,10 @@
   <div class="tag">by Max &amp; Vizec</div>
   <script>
   (function(){
-    var hash='', done=false;
+    var hash='', done=false, timer=null;
     function enter(){
       if(done) return; done=true;
+      if(timer) clearTimeout(timer);
       var p=new URLSearchParams(location.search||'');
       p.set('_', hash||String(Date.now()));
       location.replace('index.html?'+p.toString());
@@ -77,6 +78,7 @@
     document.addEventListener('keydown', function(e){
       if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); enter(); }
     });
+    timer=setTimeout(enter, 10000);
   })();
   </script>
 </body></html>
