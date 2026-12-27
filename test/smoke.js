@@ -582,18 +582,22 @@ async function run() {
     record(21, '桌面全流程无 JS 报错', errs.length === 0, errs.slice(0, 2).join(' | '));
     await page.close();
 
-    // 43. 启动器 launch.html：logo 动画页存在，约 1.25s 后自动跳到带 _= 版本号的应用页（绕开 webview 旧缓存）
+    // 43. 启动器 launch.html：logo 动画页存在，不自动跳；点一下页面后带 _= 版本号进入应用页（绕开 webview 旧缓存）
     const launchPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const launchErrs = [];
     launchPage.on('pageerror', (e) => launchErrs.push(String(e.message)));
     await launchPage.goto(`http://127.0.0.1:${PORT}/launch.html?sharecode=DDVHGPJTD3`, { waitUntil: 'domcontentloaded' });
     const launchHasLogo = await launchPage.evaluate(() => !!document.querySelector('img.logo') && /data:image\/(png|jpeg|webp);base64,/.test((document.querySelector('img.logo') || {}).src || ''));
-    // 等待自动跳转完成（地址栏从 launch.html 变为 index.html?...&_=hash）
+    // 等待 1.2s 确认没有自动跳转，再点一下页面进入
+    await launchPage.waitForTimeout(1200);
+    const launchStayed = /\/launch\.html/.test(launchPage.url());
+    await launchPage.mouse.click(195, 420);
+    // 等待跳转完成（地址栏从 launch.html 变为 index.html?...&_=hash）
     await launchPage.waitForURL(/\/index\.html\?/, { timeout: 5000 }).catch(() => {});
     const launchUrl = launchPage.url();
-    const launchOk = launchHasLogo && /\/index\.html\?/.test(launchUrl) && /[?&]_=[0-9a-f]{6,40}/.test(launchUrl) && launchErrs.length === 0;
-    record(43, '启动器 launch.html：logo 动画后带版本号跳应用页', launchOk,
-      `logo=${launchHasLogo} url=${decodeURIComponent(launchUrl).slice(-70)} errs=${launchErrs.length}`);
+    const launchOk = launchHasLogo && launchStayed && /\/index\.html\?/.test(launchUrl) && /[?&]_=[0-9a-f]{6,40}/.test(launchUrl) && launchErrs.length === 0;
+    record(43, '启动器 launch.html：logo 动画后点击进入应用页（不自动跳）', launchOk,
+      `logo=${launchHasLogo} stay=${launchStayed} url=${decodeURIComponent(launchUrl).slice(-70)} errs=${launchErrs.length}`);
     await launchPage.close();
 
     console.log('\n=== 手机端 (390x844) ===');

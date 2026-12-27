@@ -18,7 +18,7 @@
     background:linear-gradient(180deg,#261F33 0%,#1E1834 100%);
     display:flex;align-items:center;justify-content:center;flex-direction:column;
     font-family:"Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    overflow:hidden;color:#cfe0f5;
+    overflow:hidden;color:#cfe0f5;cursor:pointer;
   }
   /* 桌面/横屏：整张霓虹海报铺满（原图 1440×900，cover 不留边；紫底渐变与图边缘同色） */
   .logo{
@@ -61,20 +61,22 @@
   <div class="tag">by Max &amp; Vizec</div>
   <script>
   (function(){
-    var MIN_SHOW=3000, t0=Date.now(), hash='';
-    function go(){
-      var wait=Math.max(0,MIN_SHOW-(Date.now()-t0));
-      setTimeout(function(){
-        var p=new URLSearchParams(location.search||'');
-        p.set('_', hash||String(Date.now()));
-        location.replace('index.html?'+p.toString());
-      },wait);
+    var hash='', done=false;
+    function enter(){
+      if(done) return; done=true;
+      var p=new URLSearchParams(location.search||'');
+      p.set('_', hash||String(Date.now()));
+      location.replace('index.html?'+p.toString());
     }
     fetch('sapfe-version.txt?_='+Date.now(),{cache:'no-store'})
       .then(function(r){return r.ok?r.text():Promise.reject();})
       .then(function(t){hash=(t||'').trim().split(/\s+/)[0]||'';})
-      .catch(function(){})
-      .then(go);
+      .catch(function(){});
+    document.addEventListener('click', enter);
+    document.addEventListener('touchend', enter, {passive:true});
+    document.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); enter(); }
+    });
   })();
   </script>
 </body></html>
