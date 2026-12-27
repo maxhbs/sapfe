@@ -616,23 +616,49 @@ async function run() {
     record(49, 'Alt 快捷键：S 搜索 / A Atlas / R Radar / C 回主页 / T 主题循环 / L Loader', hkOk,
       `S=${hkS} A=${hkA1.view}/${hkA1.expanded}/${hkA2} R=${hkR} C=${hkC} T=${hkT1 || 'dark'}→${hkT2 || 'dark'}→${hkT3 || 'dark'} L=${hkL}`);
 
-    // 50. 标准 Codex 条目卡悬停只上色，不加 3px 左竖条（竖线留给 BP Level 1/2 等语义；模块/场景卡保持原样）
+    // 50. 全站悬停不加 3px 左竖条（主页模块卡/场景卡、Atlas 模块卡、Codex 条目卡）
+    //     竖线留给 BP Level 1/2 等语义；Atlas 模块卡与主页同套内晕；六要素选中 box-shadow 全去（无内环、无底绿线）
     await page.evaluate(() => {
       const c = window.__SAPFE_CONTROLLER__;
       c._applyTheme('cyber');
       c.switchView('cockpit');
+    });
+    await page.waitForTimeout(400);
+    const hoverBox = async (sel) => {
+      await page.locator(sel).first().hover();
+      await page.waitForTimeout(280);
+      return await page.evaluate((s) => {
+        const es = [...document.querySelectorAll(s)];
+        const e = es.find(x => x.matches(':hover')) || es[0];
+        if (!e) return null;
+        const cs = getComputedStyle(e);
+        return { sh: cs.boxShadow, fl: cs.filter };
+      }, sel);
+    };
+    const capH = await hoverBox('.ckp-cap');
+    const chipH = await hoverBox('.ckp-chip');
+    const noBar = (o) => !!o && !/3px 0px 0px 0px inset/.test(o.sh || '');
+    const capOk50 = noBar(capH) && (capH.fl.match(/drop-shadow/g) || []).length === 3;
+    const chipOk50 = noBar(chipH) && (chipH.fl.match(/drop-shadow/g) || []).length === 3;
+    await page.evaluate(() => { document.getElementById('atlasLabel').click(); });
+    await page.waitForTimeout(800);
+    const mcH = await hoverBox('.module-card');
+    const mcOk50 = noBar(mcH) && /28px -4px inset/.test(mcH.sh || '') && (mcH.fl.match(/drop-shadow/g) || []).length === 3;
+    await page.evaluate(() => {
+      const c = window.__SAPFE_CONTROLLER__;
+      c.switchView('cockpit');
       c.handleModuleClick('co');
     });
-    await page.waitForTimeout(300);
-    await page.locator('.detail-panel .item-card').first().hover();
-    await page.waitForTimeout(300);
-    const barChk = await page.evaluate(() => {
-      const el = document.querySelector('.detail-panel .item-card');
-      if (!el) return null;
-      const sh = getComputedStyle(el).boxShadow;
-      return { hasBar: /3px 0px 0px 0px inset/.test(sh), sh: sh.slice(0, 80) };
+    await page.waitForTimeout(400);
+    const tabChk = await page.evaluate(() => {
+      const e = document.querySelector('.detail-panel .section-tab.active[data-elem]');
+      return e ? getComputedStyle(e).boxShadow : null;
     });
-    record(50, '标准 Codex 条目悬停不加左竖条（模块/场景卡不变）', !!barChk && !barChk.hasBar, `bar=${barChk && barChk.hasBar}`);
+    const tabOk50 = tabChk === 'none';
+    const itemH = await hoverBox('.detail-panel .item-card');
+    const itemOk50 = noBar(itemH);
+    record(50, '全站悬停无左竖条 + Atlas 卡内晕同主页 + 六要素选中无框线光影', capOk50 && chipOk50 && mcOk50 && tabOk50 && itemOk50,
+      `bar cap=${noBar(capH)} chip=${noBar(chipH)} card=${noBar(mcH)} item=${noBar(itemH)} cardInset=${/28px -4px inset/.test((mcH || {}).sh || '')} tab=${(tabChk || '').slice(0, 48)}`);
 
     // 桌面最终无报错
     record(21, '桌面全流程无 JS 报错', errs.length === 0, errs.slice(0, 2).join(' | '));
