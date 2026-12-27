@@ -1,0 +1,16 @@
+{
+  "name": "sapfe",
+  "version": "0.8.7c",
+  "private": true,
+  "description": "SAPfe 验证网：build + smoke + token_guard",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "NODE_PATH=$(npm root -g) node test/smoke.js",
+    "token": "python3 tools/token_guard.py",
+    "token:baseline": "python3 tools/token_guard.py --baseline",
+    "check": "python3 build.py && npm run test && python3 tools/token_guard.py"
+  },
+  "devDependencies": {
+    "playwright-core": "*"
+  }
+}
