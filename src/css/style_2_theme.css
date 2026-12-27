@@ -1172,16 +1172,17 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
    尤其是 IP 对象药丸的选中框：商务黑用钢蓝 #60A5FA 画一圈，
    本层此前没接管，所以在赛博下"选中了看不出来"。
    ========================================================================== */
-/* 1) IP 对象药丸：外框与底色跟随 partner 模块色（基线语义），赛博只加暗底与微光，不再一律涂绿 */
+/* 1) IP 对象药丸：外框始终用 partner 模块色（基线语义），赛博只加暗底与同色微光，不涂绿 */
 :root.cyber:not(.light) .detail-panel .ip-partner-pill, :root.hud:not(.light) .detail-panel .ip-partner-pill{
   background:var(--bg-secondary)!important;
-  border-color:var(--border-color)!important;
+  border-color:color-mix(in srgb,var(--pill-color) 42%,transparent)!important;
   box-shadow:none!important;
 }
 :root.cyber:not(.light) .detail-panel .ip-partner-pill:hover,
 :root.hud:not(.light) .detail-panel .ip-partner-pill:hover{
   background:var(--pill-bg)!important;
-  border-color:color-mix(in srgb,var(--pill-color) 55%,transparent)!important;
+  border-color:color-mix(in srgb,var(--pill-color) 70%,transparent)!important;
+  box-shadow:0 0 10px -4px color-mix(in srgb,var(--pill-color) 55%,transparent)!important;
   transform:translateY(-1px);
 }
 :root.cyber:not(.light) .detail-panel .ip-partner-pill.active,
@@ -1189,19 +1190,20 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
   background:var(--pill-bg)!important;
   border-color:var(--pill-color)!important;
   color:var(--pill-color)!important;
-  box-shadow:0 0 0 1px var(--pill-color),0 0 14px -6px color-mix(in srgb,var(--pill-color) 70%,transparent)!important;
+  box-shadow:0 0 0 1px var(--pill-color),0 0 14px -4px color-mix(in srgb,var(--pill-color) 65%,transparent)!important;
 }
 :root.cyber:not(.light) .detail-panel .ip-partner-pill.active .pill-count,
 :root.hud:not(.light) .detail-panel .ip-partner-pill.active .pill-count{
   background:var(--pill-count-bg)!important;
   color:var(--pill-color)!important;
 }
-/* 2) 分区（section-tab）：未选是暗槽，选中保住语义色 + 加一道荧光环 */
-:root.cyber:not(.light) .detail-panel .section-tab, :root.hud:not(.light) .detail-panel .section-tab{
+/* 2) 分区（section-tab）：未选是暗槽；选中保留赛博自己的要素底色（§C0/派生 --c-el-*），
+   只在外圈加赛博荧光环 + 下划光，不改写语义底色、不改成商务黑 */
+:root.cyber:not(.light) .detail-panel .section-tab:not(.active), :root.hud:not(.light) .detail-panel .section-tab:not(.active){
   background:#0B1512!important; color:#6F9E90!important;
   border-color:rgba(26,52,45,.95)!important; box-shadow:none!important;
 }
-:root.cyber:not(.light) .detail-panel .section-tab:hover, :root.hud:not(.light) .detail-panel .section-tab:hover{
+:root.cyber:not(.light) .detail-panel .section-tab:not(.active):hover, :root.hud:not(.light) .detail-panel .section-tab:not(.active):hover{
   background:#12241F!important; color:#B9E8D8!important;
 }
 :root.cyber:not(.light) .detail-panel .section-tab.active, :root.hud:not(.light) .detail-panel .section-tab.active{
@@ -1209,14 +1211,13 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 }
 :root.cyber:not(.light) .detail-panel .section-tab.active .tab-count,
 :root.hud:not(.light) .detail-panel .section-tab.active .tab-count{color:#D8FFF1!important}
-/* 2b) 六要素激活态恢复要素色底：基线 .section-tab[data-elem].active 原本按 --c-el-* 上色，
-   被上一段统一成暗槽后只剩绿线；这里按要素把底色还回来（OS 红 / MD 蓝 / TD 黄 / BP 紫 / IP 绿 / RA 粉），
-   颜色取基线同一组 --c-el-*，不拿主信号绿顶替 */
+/* 2b) 六要素激活态：底色用赛博自己的要素色（同色相，不取商务黑）；外圈沿用豆包 2 的赛博光环
+   （底部 #4EF5C0 下划线 + rgba(78,245,192,.45) 内环，不额外加外发光），只是把被盖掉的底色恢复回来 */
 :root.cyber:not(.light) .detail-panel .section-tab.active[data-elem], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem]{
   background:var(--tab-el-c,#4EF5C0)!important;
-  color:#1C2228!important;
+  color:#04120D!important;
   border-color:transparent!important;
-  box-shadow:0 0 0 1px rgba(255,255,255,.20),0 0 14px -5px var(--tab-el-c,#4EF5C0)!important;
+  box-shadow:inset 0 -2px 0 #4EF5C0,inset 0 0 0 1px rgba(78,245,192,.45)!important;
 }
 :root.cyber:not(.light) .detail-panel .section-tab.active[data-elem] .tab-count, :root.hud:not(.light) .detail-panel .section-tab.active[data-elem] .tab-count{color:#04120D!important}
 :root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="os"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="os"]{--tab-el-c:var(--c-el-os)}
@@ -1311,6 +1312,8 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
         彩色外霓虹光晕 + 子元素发光，观感干净通透、不再泛白起雾。
      2) 对齐：Atlas Grid 模块卡与页签补齐与主页模块卡一致的 6px 右下切角 +
         同套 hover 视觉（左竖条 + 同色系内/外光晕 + 标签/计数同步发光）。
+     3) 例外：标准 Codex 条目卡不加左竖条——竖线在 BP 里有 Level 1/2 层级含义，
+        条目卡强调只用豆包2 的绿色描边/内晕/外晕，不叠 3px 竖条。
    明确不做：Atlas Graph 与 Tag Store 的 Graph —— 节点、连线画在 canvas，CSS 够不到；
      且它们自带"悬停聚焦"（描环 + 点亮连线 + 压暗其余），再叠霓虹会把
      "连线粗细 = IP 集成点数量"这条编码搅成装饰。顶栏 V3 灯管格栅不动。
@@ -1439,11 +1442,11 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 :root.cyber:not(.light) .module-card:hover .card-label, :root.hud:not(.light) .module-card:hover .card-label{color:#FFFFFF!important;text-shadow:0 0 10px color-mix(in srgb,var(--mc,#4EF5C0) 85%,transparent),0 0 22px color-mix(in srgb,var(--mc,#4EF5C0) 50%,transparent)!important}
 :root.cyber:not(.light) .module-card:hover .card-badge, :root.hud:not(.light) .module-card:hover .card-badge{color:#FFFFFF!important;text-shadow:0 0 8px color-mix(in srgb,var(--mc,#4EF5C0) 80%,transparent)!important}
 
-/* —— Codex 条目卡 / IP 药丸：沿用左竖条 + 深色底 + 彩色外晕同一套 hover —— */
+/* —— Codex 条目卡 / IP 药丸：深色底 + 彩色外晕同一套 hover（条目卡不加左竖条，避免与 BP Level 线混淆） —— */
 :root.cyber:not(.light) .detail-panel .item-card:hover, :root.hud:not(.light) .detail-panel .item-card:hover{
   border-color:color-mix(in srgb,var(--c,var(--accent-blue)) 58%,transparent)!important;
   background:var(--sel-bg-dark)!important;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--c,var(--accent-blue)) 42%,transparent),inset 0 0 22px -4px color-mix(in srgb,var(--c,var(--accent-blue)) 52%,transparent),inset 3px 0 0 0 var(--c,var(--accent-blue))!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--c,var(--accent-blue)) 42%,transparent),inset 0 0 22px -4px color-mix(in srgb,var(--c,var(--accent-blue)) 52%,transparent)!important;
   filter:drop-shadow(0 0 7px color-mix(in srgb,var(--c,var(--accent-blue)) 55%,transparent))!important;
 }
 :root.cyber:not(.light) .detail-panel .ip-partner-pill:hover, :root.hud:not(.light) .detail-panel .ip-partner-pill:hover{
@@ -1669,54 +1672,54 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
    移除 §C12/§C13 的深色三角盖角，改用 clip-path 真正把角切掉，边框线随之在切角处断开，
    不再出现「有边框但缺一角」。clip-path 会裁掉 box-shadow 外发光，故用 filter:drop-shadow
    沿切角轮廓投射外光晕；锈斑废土层与细划痕均已移除，::after 清空不挡点击。
-   各容器切角尺寸与原崩边一致，右上按钮避让同前。主页模块/场景卡与 Atlas 模块卡统一战损。 */
+   各容器只保留右下切角（面板右上按钮避让切角照旧），左侧一律不切。主页模块/场景卡与 Atlas 模块卡统一战损。 */
 
-/* 14.1 主页 .ckp-zone（右上 40 / 左下 26 / 右下 16；Tag Tags 与 Radar Scan 另设） */
+/* 14.1 主页 .ckp-zone（右上 40 / 右下 16；左下已恢复；Tag Tags 与 Radar Scan 另设） */
 :root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan):not(.ckp-tagtags),
 :root.hud:not(.light) .ckp-zone:not(.ckp-radarscan):not(.ckp-tagtags){
-  clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% calc(100% - 16px),calc(100% - 16px) 100%,26px 100%,0 calc(100% - 26px))!important;
+  clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)!important;
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.16),inset 0 0 70px -34px rgba(78,245,192,.40)!important;
   filter:drop-shadow(0 0 6px rgba(78,245,192,.30)) drop-shadow(0 0 18px rgba(0,0,0,.55))!important;
 }
-/* Tag Tags：右上避让 Scenario Tag 按钮，右下 40 / 左下 26 */
+/* Tag Tags：右上避让 Scenario Tag 按钮，只切右下 40 */
 :root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan),
 :root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan){
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,26px 100%,0 calc(100% - 26px))!important;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%)!important;
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.16),inset 0 0 70px -34px rgba(78,245,192,.40)!important;
   filter:drop-shadow(0 0 6px rgba(78,245,192,.30)) drop-shadow(0 0 18px rgba(0,0,0,.55))!important;
 }
 
-/* 14.2 Atlas 卡片 .module-card（左下 12 / 右下 9，右上避让 badge） */
+/* 14.2 Atlas 卡片 .module-card（只切右下 9；左下已恢复） */
 :root.cyber:not(.light) .module-card, :root.hud:not(.light) .module-card{
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,12px 100%,0 calc(100% - 12px))!important;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)!important;
 }
 
-/* 14.3 Atlas 详情面板 .detail-panel（右上避让 close-btn，右下 40 / 左下 26） */
+/* 14.3 Atlas 详情面板 .detail-panel（右上避让 close-btn，只切右下 40；左下已恢复） */
 :root.cyber:not(.light) .detail-panel, :root.hud:not(.light) .detail-panel{
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,26px 100%,0 calc(100% - 26px))!important;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%)!important;
   filter:drop-shadow(0 0 6px rgba(78,245,192,.26)) drop-shadow(0 12px 30px rgba(0,0,0,.55))!important;
 }
 
-/* 14.4 Radar 视图 .radar-view（右上避让 scan 图标，左上 20 / 左下 26 / 右下 22） */
+/* 14.4 Radar 视图 .radar-view（右上避让 scan 图标，只切右下 22；左侧已恢复） */
 :root.cyber:not(.light) .radar-view, :root.hud:not(.light) .radar-view{
-  clip-path:polygon(20px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,26px 100%,0 calc(100% - 26px),0 20px)!important;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)!important;
 }
 
-/* 14.5 Atlas Graph .atlas-graph-wrap（右上 40 / 左下 26 / 右下 20，canvas 节点连线不动） */
+/* 14.5 Atlas Graph .atlas-graph-wrap（右上 40 / 右下 20；左下已恢复，canvas 节点连线不动） */
 :root.cyber:not(.light) .atlas-graph-wrap, :root.hud:not(.light) .atlas-graph-wrap{
-  clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% calc(100% - 20px),calc(100% - 20px) 100%,26px 100%,0 calc(100% - 26px))!important;
+  clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)!important;
 }
 
 /* 14.6 主页模块卡 .ckp-cap / 场景卡 .ckp-chip 与 Atlas 模块统一战损版：
-   真切角（左下 + 右下，边框随角断开），静态去整圈亮描边、hover 霓虹照常；锈斑废土层已移除 */
+   真切角（仅右下，左下已恢复；边框随角断开），静态去整圈亮描边、hover 霓虹照常；锈斑废土层已移除 */
 :root.cyber:not(.light) .ckp-cap, :root.hud:not(.light) .ckp-cap,
 :root.cyber:not(.light) .ckp-chip, :root.hud:not(.light) .ckp-chip{position:relative!important}
 :root.cyber:not(.light) .ckp-cap, :root.hud:not(.light) .ckp-cap{
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,8px 100%,0 calc(100% - 8px))!important;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)!important;
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.08),inset 0 0 18px -10px rgba(78,245,192,.22)!important;
 }
 :root.cyber:not(.light) .ckp-chip, :root.hud:not(.light) .ckp-chip{
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,6px 100%,0 calc(100% - 6px))!important;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)!important;
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.08),inset 0 0 18px -10px rgba(78,245,192,.22)!important;
 }
 :root.cyber:not(.light) .ckp-cap::after, :root.hud:not(.light) .ckp-cap::after,

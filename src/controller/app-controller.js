@@ -75,8 +75,14 @@ class AppController {
         this._applyTheme("cyber");
         this._bindSearchHotkey();
     }
-    /* 搜索快捷键：⌘/Ctrl + K 直接聚焦搜索框；Esc 退出搜索并还原视图。
-       文档级只绑一次（_reRenderCurrent 会重建 header，不能绑在 input 上）。 */
+    /* 快捷键（文档级只绑一次；_reRenderCurrent 会重建 header，不能绑在按钮上）：
+       - Alt+S 聚焦搜索框（⌘/Ctrl + K 保留作备用）；Esc 退出搜索并还原视图
+       - Alt+A 进入 Atlas / 折叠（同 #atlasLabel 点击）
+       - Alt+R Radar
+       - Alt+C 回主页（同 #logoIcon 点击：关详情面板 + 切回 cockpit）
+       - Alt+T 主题三态循环（同 #themeToggle 点击）
+       - Alt+L 打开 Loader（导入/载入弹窗）
+       字母用 ev.code 物理键位，避开 macOS Option 会改 ev.key 的问题；AltGr 带 ctrlKey 不命中。 */
     _bindSearchHotkey() {
         if (document.__sapfeSearchHotkeyBound) return;
         document.__sapfeSearchHotkeyBound = !0;
@@ -88,6 +94,46 @@ class AppController {
                 inp.focus();
                 inp.select();
                 return;
+            }
+            if (ev.altKey && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.repeat && !ev.isComposing) {
+                const code = ev.code || "";
+                if (code === "KeyS") {
+                    const inp = document.getElementById("globalSearchInput");
+                    if (!inp) return;
+                    ev.preventDefault();
+                    inp.focus();
+                    inp.select();
+                    return;
+                }
+                if (code === "KeyA") {
+                    ev.preventDefault();
+                    const lbl = document.getElementById("atlasLabel");
+                    if (lbl) lbl.click();
+                    return;
+                }
+                if (code === "KeyR") {
+                    ev.preventDefault();
+                    this.switchView("radar");
+                    return;
+                }
+                if (code === "KeyC") {
+                    ev.preventDefault();
+                    this.closePanel();
+                    this.switchView("cockpit");
+                    return;
+                }
+                if (code === "KeyT") {
+                    ev.preventDefault();
+                    const btn = document.getElementById("themeToggle");
+                    if (btn) btn.click();
+                    return;
+                }
+                if (code === "KeyL") {
+                    ev.preventDefault();
+                    const ov = document.getElementById("loaderOverlay");
+                    if (ov && !ov.classList.contains("active")) this.showLoader();
+                    return;
+                }
             }
             if (ev.key === "Escape") {
                 const inp = document.getElementById("globalSearchInput");

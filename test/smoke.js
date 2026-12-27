@@ -578,6 +578,62 @@ async function run() {
     record(48, '场景 Tag 分组归类线（左侧3px竖条+渐变淡带+顶部细线，无外投影）', defogOk,
       `gradient=${tagDefog.hasGradient} inset=${tagDefog.hasInsetShadow} noOuter=${tagDefog.noOuterShadow} bar=${tagDefog.bar}`);
 
+    // 49. Alt 快捷键：Alt+S 搜索 / Alt+A Atlas / Alt+R Radar / Alt+C 回主页 / Alt+T 主题循环 / Alt+L Loader
+    await page.evaluate(() => {
+      const c = window.__SAPFE_CONTROLLER__;
+      c._applyTheme('cyber');
+      c.switchView('cockpit');
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    });
+    await page.waitForTimeout(200);
+    await page.keyboard.press('Alt+s');
+    const hkS = await page.evaluate(() => document.activeElement && document.activeElement.id);
+    await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
+    await page.keyboard.press('Alt+a');
+    await page.waitForTimeout(200);
+    const hkA1 = await page.evaluate(() => ({ view: window.__SAPFE_CONTROLLER__.currentView, expanded: document.getElementById('categoryGroup').classList.contains('atlas-expanded') }));
+    await page.keyboard.press('Alt+a');
+    await page.waitForTimeout(150);
+    const hkA2 = await page.evaluate(() => document.getElementById('categoryGroup').classList.contains('atlas-collapsed'));
+    await page.keyboard.press('Alt+r');
+    await page.waitForTimeout(300);
+    const hkR = await page.evaluate(() => window.__SAPFE_CONTROLLER__.currentView);
+    await page.keyboard.press('Alt+c');
+    await page.waitForTimeout(250);
+    const hkC = await page.evaluate(() => window.__SAPFE_CONTROLLER__.currentView);
+    await page.keyboard.press('Alt+t');
+    const hkT1 = await page.evaluate(() => document.documentElement.className);
+    await page.keyboard.press('Alt+t');
+    const hkT2 = await page.evaluate(() => document.documentElement.className);
+    await page.keyboard.press('Alt+t');
+    const hkT3 = await page.evaluate(() => document.documentElement.className);
+    await page.keyboard.press('Alt+l');
+    await page.waitForTimeout(250);
+    const hkL = await page.evaluate(() => document.getElementById('loaderOverlay').classList.contains('active'));
+    await page.evaluate(() => window.__SAPFE_CONTROLLER__.view.hideLoader());
+    const hkOk = hkS === 'globalSearchInput' && hkA1.view === 'atlas' && hkA1.expanded && hkA2
+      && hkR === 'radar' && hkC === 'cockpit' && hkT1 === '' && hkT2 === 'light' && hkT3 === 'cyber hud' && hkL;
+    record(49, 'Alt 快捷键：S 搜索 / A Atlas / R Radar / C 回主页 / T 主题循环 / L Loader', hkOk,
+      `S=${hkS} A=${hkA1.view}/${hkA1.expanded}/${hkA2} R=${hkR} C=${hkC} T=${hkT1 || 'dark'}→${hkT2 || 'dark'}→${hkT3 || 'dark'} L=${hkL}`);
+
+    // 50. 标准 Codex 条目卡悬停只上色，不加 3px 左竖条（竖线留给 BP Level 1/2 等语义；模块/场景卡保持原样）
+    await page.evaluate(() => {
+      const c = window.__SAPFE_CONTROLLER__;
+      c._applyTheme('cyber');
+      c.switchView('cockpit');
+      c.handleModuleClick('co');
+    });
+    await page.waitForTimeout(300);
+    await page.locator('.detail-panel .item-card').first().hover();
+    await page.waitForTimeout(300);
+    const barChk = await page.evaluate(() => {
+      const el = document.querySelector('.detail-panel .item-card');
+      if (!el) return null;
+      const sh = getComputedStyle(el).boxShadow;
+      return { hasBar: /3px 0px 0px 0px inset/.test(sh), sh: sh.slice(0, 80) };
+    });
+    record(50, '标准 Codex 条目悬停不加左竖条（模块/场景卡不变）', !!barChk && !barChk.hasBar, `bar=${barChk && barChk.hasBar}`);
+
     // 桌面最终无报错
     record(21, '桌面全流程无 JS 报错', errs.length === 0, errs.slice(0, 2).join(' | '));
     await page.close();
