@@ -18,7 +18,7 @@
 
 **SAPFE** is a lightweight, zero-dependency architectural governance and knowledge management tool built for SAP Solution Architects, Functional Consultants, and IT Leads. Instead of wrestling with massive, static Excel spreadsheets, SAPFE organizes SAP system blueprints into a structured **Single Source of Truth (Meta Store)** paired with an interactive **Scenario Tag Store**.
 
-- **Zero Backend & Offline-First:** Runs entirely in the browser from a single HTML file—no servers, databases, or installation required.
+- **Offline-First Core, Online Radar:** Runs entirely in the browser from a single HTML file with zero backend servers, while optionally connecting online in **Radar** for LLM and primary-source validation.
 - **Clean Core Visibility:** Tracks standard **Configuration (`CFG`)** vs. custom **Enhancement (`ENH`)** footprints across business processes and integration points.
 - **Portable JSON Data Layer:** Supports `Replace` and `Merge` JSON import/export workflows for effortless version control and team collaboration.
 
@@ -59,12 +59,17 @@ Every element above is evaluated across two implementation dimensions:
 
 ---
 
-## ⚡ Radar Two-Layer Diffing Model (Experimental)
+## ⚡ Radar: Online Validation & Diffing Engine (Experimental)
 
-Unlike generic text comparison, **Radar** evaluates architectural drift using a strict **Entry / Cell** hierarchy:
-* **Entry Level (`Module + Element + Name`):** Detects structural gaps (`new` or `unmatched` baseline entries).
+While SAPFE runs offline-first for daily architecture browsing, **Radar** connects online to validate your local Meta Store against external ground truth using two validation modes:
+
+1. **LLM-Assisted Validation:** Queries Large Language Models with structured module/element scopes to audit missing T-codes, tables, or outdated configurations.
+2. **Primary Source Validation *(Planned / In Progress)*:** Cross-checks local metadata directly against official SAP documentation and primary technical sources to detect version drift (`outdated` entries).
+
+### Two-Layer Entry / Cell Diffing
+* **Entry Level (`Module + Element + Name`):** Flags structural gaps (`new` or `unmatched` baseline entries).
 * **Cell Level (`T-Code / Table / Config / Enhancement`):** Performs field-by-field diffing on matched entries (`missing`, `conflicted`, or `outdated` when evaluated with full context).
-* **Triage Workflow:** Every finding supports unified `Accept` (update Meta baseline) or `Ignore` (preserve baseline) governance decisions.
+* **Governance Triage:** Every finding supports unified **`Accept`** (overwrite Meta baseline) or **`Ignore`** (preserve baseline) decisions without altering the immutable scan audit log.
 
 ---
 
