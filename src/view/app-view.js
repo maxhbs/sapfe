@@ -1997,7 +1997,9 @@ class AppView {
                     ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2);
                     ctx.fillStyle = "rgba(18,23,29,0.95)"; ctx.fill();
                     ctx.strokeStyle = "rgba(92,151,201,1)"; ctx.lineWidth = 1; ctx.stroke();
-                    ctx.fillStyle = rootStyle.getPropertyValue('--text-on-accent').trim(); ctx.font = rootStyle.getPropertyValue('--fw-normal').trim() + " 10px " + rootStyle.getPropertyValue('--font-sans').trim();
+                    // 圆圈底色固定为深蓝黑，数字走专用 token --c-graph-badge-fg；
+                    // 不直接取 --text-on-accent（赛博该值为深墨绿，深字压深底看不见）。
+                    ctx.fillStyle = rootStyle.getPropertyValue('--c-graph-badge-fg').trim(); ctx.font = rootStyle.getPropertyValue('--fw-normal').trim() + " 10px " + rootStyle.getPropertyValue('--font-sans').trim();
                     ctx.textAlign = "center"; ctx.textBaseline = "middle";
                     ctx.fillText(String(e.count), mx, my + 0.5);
                     ctx.restore();

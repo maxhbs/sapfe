@@ -670,24 +670,16 @@
    避免后续被误当成"留给用户的可选项"再折腾一遍。
    详细对照与理由见《交接说明》§二十。 */
 
-/* 3.28 【修】标准 Codex 条目悬停的高亮框（素笺）。
-   故障现象：六要素里除 RA 外，鼠标移到条目上什么反应都没有；RA 那组正常。
-   根因：基线的 .item-card:hover 是**硬编码青色**
-   （border: rgba(34,224,232,.42) + inset 2px 青条 + 18px 青外发光），
-   而 §1 用更高优先级的静态规则把 .item-card 的 border/box-shadow 钉死成了纸线，
-   于是整条 hover 变化被压掉。RA 那组（.ra-report-item:hover）基线写的是
-   var(--accent-blue)，跟着素笺 token 变朱红，所以只有它看得见。
-   修法：按纸感另写一条 hover——朱砂细边 + 左侧 3px 朱笔竖条 + 纸面微提亮。
-   全部走 border/inset/background，不改尺寸、不产生位移。
-   注意：不能只写 .item-card，RA 那组要一起接进来，否则两者语汇不一致。 */
-:root.light .detail-panel .item-card:hover,
-:root.light .detail-panel .ra-report-item:hover{
-  background:#FBF6E8;
-  border-color:rgba(138,38,32,.55);
-  box-shadow:
-    inset 3px 0 0 rgba(138,38,32,.55),
-    inset 0 1px 0 rgba(255,255,255,.72),
-    0 2px 6px rgba(58,46,28,.14);
+/* 3.28 【修】素笺条目悬停统一（只改主题层，不动基线）。
+   原先只给标准 Codex 和 RA 另写了一套「朱砂细边 + 左侧 3px 朱笔竖条 + 纸面提亮」，
+   宽版四类落回基线，同一类条目出现两种反馈。
+   竖条方案不再使用：左侧竖线在标准 Codex 的 BP 里有特定含义，条目悬停不能占用。
+   统一口径：标准 Codex / RA / 宽版四类全部走基线的同一套
+   「var(--accent-blue) 边 + var(--scn-entry-shadow)」，无竖条、不改背景、不产生位移；
+   一处改 token 全档同步。 */
+:root.light :is(.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node,.scn-build-card):hover{
+  border-color:var(--accent-blue);
+  box-shadow:var(--scn-entry-shadow);
 }
 
 /* 3.29 【修】Comparison 场景（Strategy Group 那张矩阵）的表头与差异格（素笺）。
@@ -817,6 +809,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
   --sel-color:#4EF5C0; --sel-color-soft:rgba(78,245,192,.12);
   --sel-bg-dark:#030807; --sel-lt-bg:#0A1B16; --sel-lt-fg:#8CFFD9; --sel-lt-ring:#4EF5C0;
   --text-on-accent:#04120D; --on-highlight:#04120D; --on-accent-solid:#04120D;
+  --c-graph-badge-fg:var(--text-primary); /* Atlas Graph 连线数字用亮白绿，压深底圆圈才看得见 */
 
   --shadow-sm:none; --shadow-md:inset 0 0 0 1px rgba(78,245,192,.10);
   --shadow-lg:inset 0 0 0 1px rgba(78,245,192,.16);
@@ -2417,4 +2410,722 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 :root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan),
 :root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan){
   clip-path:polygon(0 0,calc(100% - 48px) 0,calc(100% - 48px) 8px,calc(100% - 26px) 8px,calc(100% - 26px) 20px,100% 20px,100% 100%,0 100%)!important;
+}
+
+/* 3.30 【修】Last Scan 与标准 Codex 条目凸起统一（素笺，只动主题层）。
+   Last Scan 原先只取 --scn-entry-shadow，少了标准条目那条顶部白高光，显得更平。
+   直接沿用 §3.10 标准条目的同一套阴影，零新增色值，不动基线 / JS / 商务黑。 */
+:root.light .rdr-ls{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.70),0 1px 3px rgba(58,46,28,.10);
+}
+
+/* ==================== §C27 Last Scan 与标准 Codex 条目凸起统一（2026-12-28） ====================
+   只动主题层，不动基线 / JS / 商务黑；直接沿用 §C20 标准条目的同一套内描边 + 内发光，
+   不带 §C20 的切角（Last Scan 保持原矩形），零新增色值。 */
+:root.cyber:not(.light) .rdr-ls,
+:root.hud:not(.light) .rdr-ls{
+  box-shadow:inset 0 0 0 1px rgba(78,245,192,.24),inset 0 0 18px -10px rgba(78,245,192,.30);
+}
+
+/* ==================== §C28 三层氛围（背景氛围 / 信息静态 / 交互霓虹） 2026-12-28 ====================
+   单点收口，避免碎片化覆盖：
+     · 总控变量 --c-amb-level 一处决定背景氛围强弱（0 关闭 / 1 全开）；
+       若需「入场点亮几秒后暗掉」，只需把 --c-amb-level 的调光改为带 keyframes 的动画，其余不动。
+     · 背景氛围全部叠在 body::before 单层：霓虹灯柱 + 招牌光晕 + 透视网格 + 城市剪影窗灯 +
+       雨丝 + 湿反光 + 地平线光带；不新增 DOM、不占 :root 伪元素；body::after 沿用 §C20 CRT 扫光。
+     · 面板边缘霓虹与区块标题字灯管发光只作用于面板/标题，数字与模块/场景卡片内容一律不碰；
+       另提亮 Meta Stats 基石 CFG/ENH 暗槽。
+     · 交互霓虹复用 §C19 三层 drop-shadow 与 --mc/--tc，只补「灯管亮起 + 电流走线」
+       动作，一处 :is() 同时覆盖主页模块卡 / 主页场景卡 / Atlas 模块卡；
+       原有三处光晕差异、条目 hover 竖线规则、Atlas Graph canvas 均不动。
+     · 作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中；不动基线 / JS / DOM。
+   ================================================================================== */
+:root.cyber:not(.light), :root.hud:not(.light){
+  --c-amb-level:.78;
+}
+/* —— 背景层：单层叠加，一处调光（霓虹灯柱 / 招牌光晕 / 雨丝 / 透视网格 / 城市剪影 / 地平线） —— */
+:root.cyber:not(.light) body::before, :root.hud:not(.light) body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  opacity:var(--c-amb-level);
+  background-image:
+    repeating-linear-gradient(104deg,transparent 0 26px,rgba(34,224,232,.18) 26px 27px,transparent 27px 58px),
+    repeating-linear-gradient(104deg,transparent 0 61px,rgba(255,46,136,.13) 61px 62px,transparent 62px 117px),
+    linear-gradient(90deg,rgba(34,224,232,.28) 0,rgba(34,224,232,.08) 2.5%,transparent 5%,transparent 95%,rgba(255,46,136,.28) 97.5%,rgba(255,46,136,.08) 100%),
+    radial-gradient(28% 16% at 12% 66%,rgba(255,46,136,.28),transparent 72%),
+    radial-gradient(26% 14% at 86% 70%,rgba(34,224,232,.28),transparent 72%),
+    radial-gradient(22% 12% at 62% 60%,rgba(139,107,255,.22),transparent 72%),
+    linear-gradient(90deg,transparent,rgba(34,224,232,.85) 20%,rgba(255,46,136,.70) 50%,rgba(34,224,232,.85) 80%,transparent),
+    linear-gradient(90deg,transparent,rgba(34,224,232,.22) 20%,rgba(255,46,136,.18) 50%,rgba(34,224,232,.22) 80%,transparent),
+    linear-gradient(90deg,transparent 8%,rgba(255,46,136,.12) 15%,transparent 22%,rgba(34,224,232,.12) 52%,transparent 60%,rgba(139,107,255,.11) 79%,transparent 86%),
+    repeating-conic-gradient(from 180deg at 50% 0%,rgba(34,224,232,.44) 0deg .7deg,transparent .7deg 7deg),
+    repeating-linear-gradient(0deg,rgba(34,224,232,.44) 0 1px,transparent 1px 24px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231a4a58'/%3E%3Cstop offset='1' stop-color='%2305121a'/%3E%3C/linearGradient%3E%3ClinearGradient id='n' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2310303c'/%3E%3Cstop offset='1' stop-color='%23040d14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23f)' d='M0 320V190h60v-60h44v60h38V90h56v100h44V55h66v135h40v-80h58v80h48V100h52v90h46v-70h62v70h50V80h58v110h44v-55h60v55h46V140h56v50h44v-90h52v90h58V110h60v80h44v-60h60v-60h52v120h46V150h60v50h40V320z'/%3E%3Cpath fill='url(%23n)' d='M0 320V245h84v-70h48v70h62v-100h54v100h70v-55h56v55h60V215h58v30h66v-85h52v85h64v-45h56v45h62v-110h54v110h68v-60h58v60h62V220h54v25h74v-80h56v80h62V320z'/%3E%3Cg fill='%2322e0e8' opacity='.85'%3E%3Crect x='172' y='148' width='3' height='5'/%3E%3Crect x='276' y='112' width='4' height='6'/%3E%3Crect x='288' y='140' width='4' height='6'/%3E%3Crect x='460' y='152' width='3' height='5'/%3E%3Crect x='640' y='132' width='4' height='6'/%3E%3Crect x='810' y='130' width='3' height='5'/%3E%3Crect x='990' y='162' width='4' height='6'/%3E%3Crect x='1180' y='162' width='3' height='5'/%3E%3Crect x='1320' y='202' width='3' height='5'/%3E%3Crect x='90' y='288' width='4' height='6'/%3E%3Crect x='228' y='252' width='4' height='6'/%3E%3Crect x='420' y='262' width='4' height='6'/%3E%3Crect x='760' y='272' width='4' height='6'/%3E%3Crect x='1120' y='262' width='4' height='6'/%3E%3C/g%3E%3Cg fill='%23ff2e88' opacity='.85'%3E%3Crect x='300' y='128' width='4' height='6'/%3E%3Crect x='650' y='160' width='3' height='5'/%3E%3Crect x='1000' y='190' width='4' height='6'/%3E%3Crect x='180' y='280' width='4' height='6'/%3E%3Crect x='690' y='270' width='4' height='6'/%3E%3Crect x='1080' y='280' width='4' height='6'/%3E%3C/g%3E%3Cg fill='%23ff8a3d' opacity='.75'%3E%3Crect x='240' y='196' width='3' height='5'/%3E%3Crect x='520' y='164' width='3' height='5'/%3E%3Crect x='740' y='182' width='3' height='5'/%3E%3Crect x='1060' y='174' width='3' height='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:220px 220px,340px 340px,100% 62%,100% 100%,100% 100%,100% 100%,100% 6px,100% 36px,100% 100%,100% 28%,100% 28%,100% 42%;
+  background-position:0 0,0 0,0 100%,0 0,0 0,0 0,0 58%,0 58%,0 0,0 100%,0 100%,0 100%;
+  background-repeat:repeat,repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+}
+/* —— 信息区底色：统一降到 58%，让底部氛围透出，读数仍压得住 —— */
+:root.cyber:not(.light) :is(.main-canvas,.ckp-zone:not(.ckp-radarscan)),
+:root.hud:not(.light) :is(.main-canvas,.ckp-zone:not(.ckp-radarscan)){
+  background-color:rgba(5,9,10,.58)!important;
+}
+/* —— 面板边缘霓虹：青→洋红→紫三层外光，不动战损 / 切角 / 管线 / 内容 —— */
+:root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone:not(.ckp-radarscan){
+  box-shadow:
+    inset 0 0 0 1px rgba(78,245,192,.32),
+    inset 0 0 70px -34px rgba(78,245,192,.45),
+    0 0 0 1px rgba(0,0,0,.60),
+    0 0 18px -3px rgba(34,224,232,.58),
+    0 0 44px -8px rgba(255,46,136,.42),
+    0 0 78px -18px rgba(139,107,255,.30),
+    0 26px 52px -38px #000!important;
+}
+/* —— 标题字灯管发光：只动区块标题文字，不碰数字与卡片内容 —— */
+:root.cyber:not(.light) .ckp-zone-title, :root.hud:not(.light) .ckp-zone-title{
+  text-shadow:
+    -1px 0 rgba(255,46,136,.55),
+    0 0 8px rgba(78,245,192,.85),
+    0 0 20px rgba(34,224,232,.55),
+    0 0 42px rgba(255,46,136,.28)!important;
+}
+/* —— 基石 CFG/ENH：亮琥珀底 + 深墨字 + 琥珀外光，解决暗槽看不清 —— */
+:root.cyber:not(.light) .ckp-cfg-seg.cfg, :root.hud:not(.light) .ckp-cfg-seg.cfg,
+:root.cyber:not(.light) .ckp-cfg-seg.enh, :root.hud:not(.light) .ckp-cfg-seg.enh{
+  background:linear-gradient(180deg,#FFD86B,#F0B83A)!important;
+  color:#1A1204!important;
+  box-shadow:inset 0 1px 0 rgba(255,245,205,.85),0 0 12px rgba(240,184,58,.45),0 0 26px rgba(240,184,58,.22)!important;
+  text-shadow:none!important;
+}
+/* —— 交互层：悬停 / 选中时灯管亮起 + 电流走线（复用 §C19 光晕，不新增色值） —— */
+:root.cyber:not(.light) :is(.ckp-cap,.module-card), :root.hud:not(.light) :is(.ckp-cap,.module-card){--c-amb-c:var(--mc)}
+:root.cyber:not(.light) .ckp-chip, :root.hud:not(.light) .ckp-chip{--c-amb-c:var(--tc)}
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card):hover::after,
+:root.cyber:not(.light) .ckp-chip.active::after, :root.cyber:not(.light) .ckp-chip.selected::after,
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card):hover::after,
+:root.hud:not(.light) .ckp-chip.active::after, :root.hud:not(.light) .ckp-chip.selected::after{
+  content:""!important;position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(90deg,transparent,color-mix(in srgb,var(--c-amb-c) 75%,transparent) 22%,#fff 50%,color-mix(in srgb,var(--c-amb-c) 75%,transparent) 78%,transparent),
+    repeating-linear-gradient(90deg,transparent 0 10px,color-mix(in srgb,var(--c-amb-c) 30%,transparent) 10px 11px,transparent 11px 22px)!important;
+  background-size:160% 100%,100% 100%!important;
+  box-shadow:0 0 10px var(--c-amb-c),0 0 22px color-mix(in srgb,var(--c-amb-c) 60%,transparent)!important;
+  animation:c-amb-tube .9s steps(1) 1,c-amb-current 1.2s linear infinite;
+}
+@keyframes c-amb-tube{0%,88%,100%{opacity:1}89%{opacity:.22}90%{opacity:1}}
+@keyframes c-amb-current{from{background-position:120% 0,0 0}to{background-position:-100% 0,22px 0}}
+@media (prefers-reduced-motion:reduce){
+  :root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card):hover::after,
+  :root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card):hover::after{animation:none}
+}
+
+/* ==================== §3.31 素笺 · 纸窗案头（背景氛围 / 朱丝栏 / 朱印 / 远山） 2026-12-28 ====================
+     · 气质：素雅、淡然、更精致，不堆特效、不做霓虹、不显脏；只动主题层 :root.light / html.light。
+     · 背景氛围全部叠在 body::before 单层（竹影 + 窗棂斜光 + 左缘线装装订线 + 四眼针脚），
+       强度由一处 --s-paper-level 总控；不动 §3.22 三层纸纤维纹，不新增 DOM，不占 html 伪元素。
+     · 朱丝栏：极淡横格铺在面板纸底，卡片自有纸面天然压住格线，读数不受干扰。
+     · 朱砂方印：只给 Meta Stats 与 Codex 面板标题各盖一枚 20px 小朱文印，用 background-image 定位，
+       零位移、零尺寸变化；不碰标题字与数字。
+     · banner：#header::before 补一层更远的淡墨远山 + 一抹留白雾气，压在现有两层山脊之下，
+       不动 .hdr-mtn / .hdr-mtn-s / .hdr-sun 与移动端断点规则。
+     · 作用域锁 :root.light / html.light，商务黑与赛博零命中；不动基线 / JS / DOM / 条目 hover 规则。
+   ================================================================================== */
+:root.light{
+  --s-paper-level:.82;
+}
+/* —— 背景层：竹影窗棂 + 线装装订线，单层固定，一处调光 —— */
+:root.light body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  opacity:var(--s-paper-level);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 900' preserveAspectRatio='xMaxYMin slice'%3E%3Cg stroke='%236b5c42' fill='none' stroke-opacity='.13'%3E%3Cpath d='M596 0C580 220 568 470 542 900' stroke-width='2.2'/%3E%3Cpath d='M668 0C656 260 644 540 628 900' stroke-width='1.4'/%3E%3Cpath d='M584 150h13M576 322h13M564 520h13M551 720h13M662 210h10M655 440h10M644 680h10' stroke-width='1.1'/%3E%3C/g%3E%3Cg fill='%236b5c42' fill-opacity='.115'%3E%3Cpath d='M584 148q-58-24-98-4q46 6 98 4z'/%3E%3Cpath d='M582 152q-40 28-80 46q46-16 80-46z'/%3E%3Cpath d='M576 320q-62-20-102 4q50 2 102-4z'/%3E%3Cpath d='M574 325q-36 30-74 48q44-16 74-48z'/%3E%3Cpath d='M563 518q-54-18-92 2q44 4 92-2z'/%3E%3Cpath d='M561 522q-34 26-70 42q40-14 70-42z'/%3E%3Cpath d='M550 718q-48-16-84 2q40 4 84-2z'/%3E%3Cpath d='M660 208q-44-18-74-2q36 4 74 2z'/%3E%3Cpath d='M655 438q-50-16-84 4q40 2 84-4z'/%3E%3Cpath d='M644 678q-42-14-72 2q34 4 72-2z'/%3E%3C/g%3E%3C/svg%3E"),
+    repeating-linear-gradient(118deg,transparent 0 92px,rgba(120,98,64,.026) 92px 93px,transparent 93px 186px),
+    repeating-linear-gradient(28deg,transparent 0 128px,rgba(120,98,64,.022) 128px 129px,transparent 129px 258px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 900' preserveAspectRatio='none'%3E%3Cpath d='M15 0V900' stroke='%236b5c42' stroke-opacity='.10' stroke-width='1'/%3E%3Cg fill='%236b5c42' fill-opacity='.19'%3E%3Ccircle cx='15' cy='140' r='2.1'/%3E%3Ccircle cx='15' cy='370' r='2.1'/%3E%3Ccircle cx='15' cy='600' r='2.1'/%3E%3Ccircle cx='15' cy='830' r='2.1'/%3E%3C/g%3E%3Cg stroke='%236b5c42' stroke-opacity='.12' stroke-width='.9'%3E%3Cpath d='M11 140h8M11 370h8M11 600h8M11 830h8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:46% 100%,48% 100%,48% 100%,30px 100%;
+  background-position:100% 0,100% 0,100% 0,0 0;
+  background-repeat:no-repeat;
+}
+/* —— 朱丝栏：面板纸底极淡横格，像抄本界栏 —— */
+:root.light .ckp-zone{
+  background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(138,106,74,.045) 27px 28px)!important;
+}
+/* —— 朱文方印：两处点睛，只占标题右端留白，不压字 —— */
+:root.light .ckp-datahealth .ckp-zone-title{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='2' fill='none' stroke='%238A2620' stroke-opacity='.52' stroke-width='2.2'/%3E%3Cg fill='none' stroke='%238A2620' stroke-opacity='.52' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M10 12h20M20 9v22M12 21h16M14 29h12M13 12v9M27 12v9'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:calc(100% + 8px) center;
+  background-size:20px 20px;
+}
+:root.light .panel-title{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='2' fill='none' stroke='%238A2620' stroke-opacity='.52' stroke-width='2.2'/%3E%3Cg fill='none' stroke='%238A2620' stroke-opacity='.52' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M10 12h20M20 9v22M12 21h16M14 29h12M13 12v9M27 12v9'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right center;
+  background-size:20px 20px;
+}
+/* —— banner：远山一层 + 淡雾一抹，压在现有山脊之下 —— */
+html.light #header::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 72' preserveAspectRatio='none'%3E%3Cpath fill='%238a6a4a' fill-opacity='.055' d='M0 72V46q90-22 180-8t180-16q110-18 220 6t210-22q120-20 230 10t220-14q100-12 200 12v58z'/%3E%3Cpath fill='%23fffaf0' fill-opacity='.34' d='M0 72V58q180-8 360 2t360-4 360 4 360-4v16z'/%3E%3C/svg%3E");
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  background-position:0 100%;
+}
+
+/* ==================== §C29 赛博玫红加强（霓虹雨夜 / 街头分支权重上移） 2026-12-28 ====================
+     · 口径：把玫红/粉色从「点缀」提到与青色并列，强化经典赛博「粉青霓虹雨夜」识别度；
+       底子仍是机柜战损（切角 / 铆钉 / 刻度 / 扫描线全留），形成「雨夜为主、机柜为底」的混合。
+     · 只动主题层四处：背景氛围层（灯柱 / 招牌光晕 / 雨丝 / 地平线 / 网格）、面板霓虹外光、
+       区块标题灯管字、顶栏五色带；背景强弱仍由 §C28 的 --c-amb-level 一处总控。
+     · 数字、模块卡、场景卡、战损语汇、条目 hover 竖线规则、三处光晕差异、Atlas Graph 均不碰；
+       作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中；不动基线 / JS / DOM。
+   ================================================================================== */
+:root.cyber:not(.light) body::before,
+:root.hud:not(.light) body::before{
+background-image:
+    repeating-linear-gradient(104deg,transparent 0 30px,rgba(34,224,232,.14) 30px 31px,transparent 31px 68px),
+    repeating-linear-gradient(104deg,transparent 0 46px,rgba(255,46,136,.26) 46px 47px,transparent 47px 94px),
+    linear-gradient(90deg,rgba(255,46,136,.42) 0,rgba(255,46,136,.12) 3.5%,transparent 7%,transparent 93%,rgba(255,46,136,.42) 96.5%,rgba(255,46,136,.12) 100%),
+    radial-gradient(34% 22% at 14% 64%,rgba(255,46,136,.48),transparent 72%),
+    radial-gradient(32% 20% at 84% 68%,rgba(255,46,136,.44),transparent 72%),
+    radial-gradient(28% 16% at 50% 58%,rgba(255,46,136,.36),transparent 72%),
+    radial-gradient(26% 14% at 62% 60%,rgba(139,107,255,.26),transparent 72%),
+    linear-gradient(90deg,transparent,rgba(255,46,136,.95) 18%,rgba(255,46,136,.90) 38%,rgba(34,224,232,.85) 62%,rgba(255,46,136,.95) 82%,transparent),
+    linear-gradient(90deg,transparent,rgba(255,46,136,.34) 20%,rgba(34,224,232,.22) 50%,rgba(255,46,136,.34) 80%,transparent),
+    linear-gradient(90deg,transparent 8%,rgba(255,46,136,.24) 15%,transparent 22%,rgba(34,224,232,.12) 52%,transparent 60%,rgba(139,107,255,.11) 79%,transparent 86%),
+    repeating-conic-gradient(from 180deg at 50% 0%,rgba(255,46,136,.52) 0deg .8deg,transparent .8deg 7deg),
+    repeating-linear-gradient(0deg,rgba(255,46,136,.48) 0 1px,transparent 1px 24px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231a4a58'/%3E%3Cstop offset='1' stop-color='%2305121a'/%3E%3C/linearGradient%3E%3ClinearGradient id='n' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2310303c'/%3E%3Cstop offset='1' stop-color='%23040d14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23f)' d='M0 320V190h60v-60h44v60h38V90h56v100h44V55h66v135h40v-80h58v80h48V100h52v90h46v-70h62v70h50V80h58v110h44v-55h60v55h46V140h56v50h44v-90h52v90h58V110h60v80h44v-60h60v-60h52v120h46V150h60v50h40V320z'/%3E%3Cpath fill='url(%23n)' d='M0 320V245h84v-70h48v70h62v-100h54v100h70v-55h56v55h60V215h58v30h66v-85h52v85h64v-45h56v45h62v-110h54v110h68v-60h58v60h62V220h54v25h74v-80h56v80h62V320z'/%3E%3Cg fill='%2322e0e8' opacity='.85'%3E%3Crect x='172' y='148' width='3' height='5'/%3E%3Crect x='276' y='112' width='4' height='6'/%3E%3Crect x='288' y='140' width='4' height='6'/%3E%3Crect x='460' y='152' width='3' height='5'/%3E%3Crect x='640' y='132' width='4' height='6'/%3E%3Crect x='810' y='130' width='3' height='5'/%3E%3Crect x='990' y='162' width='4' height='6'/%3E%3Crect x='1180' y='162' width='3' height='5'/%3E%3Crect x='1320' y='202' width='3' height='5'/%3E%3Crect x='90' y='288' width='4' height='6'/%3E%3Crect x='228' y='252' width='4' height='6'/%3E%3Crect x='420' y='262' width='4' height='6'/%3E%3Crect x='760' y='272' width='4' height='6'/%3E%3Crect x='1120' y='262' width='4' height='6'/%3E%3C/g%3E%3Cg fill='%23ff2e88' opacity='.85'%3E%3Crect x='300' y='128' width='4' height='6'/%3E%3Crect x='650' y='160' width='3' height='5'/%3E%3Crect x='1000' y='190' width='4' height='6'/%3E%3Crect x='180' y='280' width='4' height='6'/%3E%3Crect x='690' y='270' width='4' height='6'/%3E%3Crect x='1080' y='280' width='4' height='6'/%3E%3C/g%3E%3Cg fill='%23ff8a3d' opacity='.75'%3E%3Crect x='240' y='196' width='3' height='5'/%3E%3Crect x='520' y='164' width='3' height='5'/%3E%3Crect x='740' y='182' width='3' height='5'/%3E%3Crect x='1060' y='174' width='3' height='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:220px 220px,260px 260px,100% 62%,100% 100%,100% 100%,100% 100%,100% 100%,100% 8px,100% 42px,100% 100%,100% 28%,100% 28%,100% 42%;
+  background-position:0 0,0 0,0 100%,0 0,0 0,0 0,0 0,0 58%,0 58%,0 0,0 100%,0 100%,0 100%;
+  background-repeat:repeat,repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+}
+:root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone:not(.ckp-radarscan),
+:root.cyber:not(.light) .detail-panel,
+:root.hud:not(.light) .detail-panel{
+box-shadow:
+    inset 0 0 0 1px rgba(255,46,136,.42),
+    inset 0 0 70px -34px rgba(255,46,136,.52),
+    0 0 0 1px rgba(0,0,0,.60),
+    0 0 18px -3px rgba(255,46,136,.78),
+    0 0 44px -8px rgba(34,224,232,.46),
+    0 0 84px -16px rgba(255,46,136,.52),
+    0 26px 52px -38px #000!important;
+}
+:root.cyber:not(.light) .ckp-zone-title,
+:root.hud:not(.light) .ckp-zone-title{
+text-shadow:
+    -1.4px 0 rgba(255,46,136,.92),
+    1px 0 rgba(34,224,232,.45),
+    0 0 9px rgba(255,46,136,.85),
+    0 0 22px rgba(255,46,136,.62),
+    0 0 44px rgba(34,224,232,.40)!important;
+}
+:root.cyber:not(.light) #header,
+:root.hud:not(.light) #header{
+background-image:
+    repeating-linear-gradient(90deg, rgba(255,46,136,.45) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.34) 0 2px, rgba(0,0,0,0) 2px 5px),
+    linear-gradient(90deg, rgba(5,9,10,.96) 0%, rgba(5,9,10,.72) 11%, rgba(5,9,10,.20) 24%, transparent 34%),
+    linear-gradient(270deg, rgba(5,9,10,.96) 0%, rgba(5,9,10,.80) 9%, rgba(5,9,10,.30) 20%, transparent 32%),
+    linear-gradient(180deg, rgba(255,255,255,.10) 0%, transparent 8%, transparent 70%, rgba(5,9,10,.55) 100%),
+    linear-gradient(90deg, #2BF0F5 0%, #8B6BFF 18%, #FF2E9A 36%, #FF58B4 48%, #FF2E9A 58%, #FF8A3D 74%, #4CF0A0 88%, #2BF0F5 100%)!important;
+}
+
+/* ==================== §C30 战损加码：外露线束 / 长伤道 / 屏裂 / 空螺孔 / 警示胶带 2026-12-28 ====================
+     · 按 Max 口径：只在主页四个面板分散加，大小错落、位置不重复，不沿用「同一处同一切角」；
+       最看重「外露线束」，落在 Module Map 左缘新断口 → 左下空白区，完全不压任何模块卡。
+     · 划痕加强：Scenario Tag 右上保留原 4 道短痕，右下空白区另加一道贯穿式主伤道 + 伴生细痕，
+       比原来 56~94px 的细斜线更长、有崩口分叉，仍不压标题 / 图例 / 场景卡 / 全屏按钮。
+     · Attention 右下补一簇分叉屏裂（沿用已有青白色，不新增色值）；Meta Stats 空间最挤，
+       只在右上铆钉排旁补一个空螺孔（少一颗螺丝），不做大面积装饰。
+     · 全部复用四个面板已有 ::before / ::after，零新增 DOM、不动基线 / JS / 内容 / 数字 /
+       卡片 / 条目 hover 竖线规则 / 三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，
+       商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Module Map：左缘管线补第二处断口（58%），线束从断口垂出到左下空白区，铆钉保留 —— */
+:root.cyber:not(.light) .ckp-modulemap::before, :root.hud:not(.light) .ckp-modulemap::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 0 30%,transparent 30% 32%,#000 32% 56%,transparent 56% 58%,#000 58% 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0 30%,transparent 30% 32%,#000 32% 56%,transparent 56% 58%,#000 58% 100%)!important;
+}
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%20168%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.78%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%271.7%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%278%27%20height%3D%2720%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%27150%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2721%27%20y%3D%27136%27%20width%3D%279%27%20height%3D%2710%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 0 56%/48px 168px no-repeat,
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%) 14px calc(100% - 19px)/64px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ② Scenario Tag：右上原 4 道短痕 + L 角标保留，右下空白区加贯穿主伤道 + 黄黑警示胶带 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    /* 原右上 L 形荧光角标 */
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
+    /* 原右上 4 道短斜痕（略提亮加长，仍避让标题图例） */
+    linear-gradient(124deg,transparent 0 41%,rgba(196,255,236,.62) 41% 42%,transparent 42%) calc(100% - 128px) 9px/96px 34px no-repeat,
+    linear-gradient(108deg,transparent 0 63%,rgba(78,245,192,.50) 63% 63.9%,transparent 63.9%) calc(100% - 118px) 8px/112px 28px no-repeat,
+    linear-gradient(135deg,transparent 0 29%,rgba(196,255,236,.38) 29% 29.8%,transparent 29.8%) calc(100% - 124px) 12px/78px 30px no-repeat,
+    linear-gradient(116deg,transparent 0 78%,rgba(78,245,192,.30) 78% 78.6%,transparent 78.6%) calc(100% - 132px) 10px/118px 26px no-repeat,
+    /* 新增：右下空白区贯穿主伤道 + 伴生细痕 */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20260%2066%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M6%2054%20L62%2040%20L120%2030%20L188%2018%20L254%206%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.24%27%20stroke-width%3D%274.5%27%2F%3E%3Cpath%20d%3D%27M6%2054%20L62%2040%20L120%2030%20L188%2018%20L254%206%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.68%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M30%2060%20L104%2042%20L216%2022%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.42%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M58%2062%20L140%2046%20L236%2028%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.30%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20d%3D%27M100%2034%20L112%2014%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.42%27%20stroke-width%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M168%2022%20L180%2044%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.34%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20d%3D%27M206%2016%20L216%204%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.28%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") calc(100% - 300px) calc(100% - 104px)/260px 66px no-repeat,
+    /* 新增：一小段黄黑警示胶带，与主伤道错开 */
+    repeating-linear-gradient(135deg,rgba(255,196,61,.48) 0 7px,rgba(11,15,20,.85) 7px 14px) calc(100% - 186px) calc(100% - 46px)/116px 14px no-repeat,
+    linear-gradient(rgba(255,196,61,.45),rgba(255,196,61,.45)) calc(100% - 186px) calc(100% - 46px)/116px 1px no-repeat,
+    linear-gradient(rgba(255,196,61,.45),rgba(255,196,61,.45)) calc(100% - 186px) calc(100% - 33px)/116px 1px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ③ Attention：右下空白区一簇分叉屏裂（右上阶梯切角保留不动） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;right:0;bottom:0;
+  width:112px;height:86px;border:0!important;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%2086%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M110%2084%20L66%2044%20L40%2024%20L10%206%27%2F%3E%3Cpath%20d%3D%27M66%2044%20L36%2056%20L12%2066%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.56%27%20stroke-width%3D%27.95%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M110%2084%20L66%2044%20L40%2024%20L10%206%27%2F%3E%3Cpath%20d%3D%27M66%2044%20L76%2014%20L92%204%27%2F%3E%3Cpath%20d%3D%27M66%2044%20L36%2056%20L12%2066%27%2F%3E%3Cpath%20d%3D%27M40%2024%20L26%2036%27%2F%3E%3Cpath%20d%3D%27M76%2014%20L58%206%27%2F%3E%3Cpath%20d%3D%27M36%2056%20L30%2076%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/112px 86px no-repeat!important;
+  filter:drop-shadow(0 0 2px rgba(78,245,192,.40))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ④ Meta Stats：右上原 2 颗铆钉保留，旁补 1 个空螺孔（空间最挤，只加这一点） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after,
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after{
+  content:""!important;position:absolute!important;right:12px;top:9px;left:auto!important;bottom:auto!important;
+  width:40px;height:32px;border:0!important;opacity:1!important;
+  background:
+    radial-gradient(circle 3.2px at 7px 25px,rgba(11,15,20,.95) 0 62%,rgba(78,245,192,.30) 66% 84%,transparent 100%),linear-gradient(90deg,transparent 0 5px,rgba(196,255,236,.38) 5px 9px,transparent 9px) 0 22px/14px 6px no-repeat,linear-gradient(0deg,transparent 0 2px,rgba(196,255,236,.38) 2px 4px,transparent 4px) 0 22px/14px 6px no-repeat,
+    radial-gradient(circle 3px at 7px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 23px 23px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%)!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.85))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C31 战损归位与去重（后置覆盖 §C30） 2026-12-28 ====================
+     总口径：补的元素靠边角、不压内容/信息；同一种元素全页只保留一处。
+       · Module Map 左下：外露线束保留（贴左缘断口垂出，不进中部、不压模块卡），不动。
+       · Scenario Tag：撤掉右下贯穿主伤道 + 黄黑警示胶带 + 右上 4 道细短痕，
+         改为右上空白区一处更醒目的长划痕（自带伴生细痕与崩口），避开标题 / 图例 /
+         全屏按钮 / 场景卡；该面板右下将来铺满 30 个场景，不再放任何装饰。
+       · Attention：左下分叉屏裂保留（用户认可），右下有 Fix 按钮不占用，不动。
+       · Meta Stats：空间最挤，撤掉 §C30 ④ 新增的空螺孔，恢复 §C26 原有 2 颗铆钉。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 卡片 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— Scenario Tag：划痕集中到右上空白区（原右下主伤道 + 胶带 + 4 道细痕全撤） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    /* C 单角 L 形荧光角标（保留在最右上） */
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
+    /* 一处长划痕：右上标题栏下方空白区，避开标题 / 图例 / 按钮 / 场景卡 */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20240%2066%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M6%2054%20L58%2040%20L116%2030%20L182%2018%20L234%206%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.30%27%20stroke-width%3D%275.2%27%2F%3E%3Cpath%20d%3D%27M6%2054%20L58%2040%20L116%2030%20L182%2018%20L234%206%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%272.1%27%2F%3E%3Cpath%20d%3D%27M28%2060%20L100%2042%20L202%2022%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.48%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M56%2062%20L136%2046%20L220%2028%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.36%27%20stroke-width%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M96%2034%20L108%2014%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.48%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M162%2022%20L174%2044%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M196%2016%20L206%204%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.34%27%20stroke-width%3D%27.7%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") calc(100% - 276px) 46px/240px 66px no-repeat!important;
+  filter:drop-shadow(0 0 4px rgba(78,245,192,.7))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— Meta Stats：撤空螺孔，恢复 §C26 的 2 颗铆钉（§C32 已恢复空螺孔） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after,
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after{
+  content:""!important;position:absolute!important;right:12px;top:9px;left:auto!important;bottom:auto!important;
+  width:32px;height:32px;border:0!important;opacity:1!important;
+  background:
+    radial-gradient(circle 3px at 7px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),
+    radial-gradient(circle 3px at 23px 23px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%)!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.95))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C32 战损二次落位（后置覆盖 §C31） 2026-12-28 ====================
+     按 Max 二次验收口径：
+       · Module Map：外露线束整体下移到 ARB 行下方空白，左缘断口同步下移对齐；
+         右下空白区补一簇分叉屏裂（从 Attention 搬来，同尺寸 112×86），不放块状元素。
+       · Attention：撤掉屏裂，不再放任何装饰（右下三个 Fix 按钮不压）。
+       · Scenario Tag：右上长划痕收细、收淡、缩小，贴向右上角按钮下方，避免铺满 30 个场景后挡内容。
+       · Meta Stats：恢复 §C30 ④ 的右上空螺孔（原 2 颗铆钉 + 1 空螺孔）。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Module Map：左缘断口下移到 ARB 下方（46%~48%），与线束起点对齐 —— */
+:root.cyber:not(.light) .ckp-modulemap::before, :root.hud:not(.light) .ckp-modulemap::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 0 30%,transparent 30% 32%,#000 32% 46%,transparent 46% 48%,#000 48% 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0 30%,transparent 30% 32%,#000 32% 46%,transparent 46% 48%,#000 48% 100%)!important;
+}
+/* —— ② Module Map：线束下移到 ARB 下方；右下补分叉屏裂；左下 3 颗铆钉保留 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    /* 右下：分叉屏裂（从 Attention 搬来，同尺寸 112×86） */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%2086%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M110%2084%20L66%2044%20L40%2024%20L10%206%27%2F%3E%3Cpath%20d%3D%27M66%2044%20L36%2056%20L12%2066%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.56%27%20stroke-width%3D%27.95%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M110%2084%20L66%2044%20L40%2024%20L10%206%27%2F%3E%3Cpath%20d%3D%27M66%2044%20L76%2014%20L92%204%27%2F%3E%3Cpath%20d%3D%27M66%2044%20L36%2056%20L12%2066%27%2F%3E%3Cpath%20d%3D%27M40%2024%20L26%2036%27%2F%3E%3Cpath%20d%3D%27M76%2014%20L58%206%27%2F%3E%3Cpath%20d%3D%27M36%2056%20L30%2076%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 100% 100%/112px 86px no-repeat,
+    /* 左下：外露线束下移到 ARB 行下方空白 */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%20168%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.78%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%271.7%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%278%27%20height%3D%2720%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%27150%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2721%27%20y%3D%27136%27%20width%3D%279%27%20height%3D%2710%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 0 60%/48px 120px no-repeat,
+    /* 左下 3 颗铆钉（保留） */
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%) 14px calc(100% - 19px)/64px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ③ Attention：撤掉屏裂，不再放装饰（右上两级阶梯切角保留） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after{
+  content:none!important;background:none!important;
+}
+/* —— ④ Scenario Tag：细、淡、小，贴右上角按钮下方，不挡铺开的场景卡 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20112%2028%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M4%2022%20L34%2016%20L68%2011%20L108%204%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M4%2022%20L34%2016%20L68%2011%20L108%204%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.46%27%20stroke-width%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M24%2025%20L58%2018%20L96%2012%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.26%27%20stroke-width%3D%27.55%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") calc(100% - 148px) 38px/112px 28px no-repeat!important;
+  filter:drop-shadow(0 0 2px rgba(78,245,192,.40))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ⑤ Meta Stats：恢复 §C30 ④ 的空螺孔（2 颗铆钉 + 1 空螺孔） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after,
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after{
+  content:""!important;position:absolute!important;right:12px;top:9px;left:auto!important;bottom:auto!important;
+  width:40px;height:32px;border:0!important;opacity:1!important;
+  background:
+    radial-gradient(circle 3.2px at 7px 25px,rgba(11,15,20,.95) 0 62%,rgba(78,245,192,.30) 66% 84%,transparent 100%),linear-gradient(90deg,transparent 0 5px,rgba(196,255,236,.38) 5px 9px,transparent 9px) 0 22px/14px 6px no-repeat,linear-gradient(0deg,transparent 0 2px,rgba(196,255,236,.38) 2px 4px,transparent 4px) 0 22px/14px 6px no-repeat,
+    radial-gradient(circle 3px at 7px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 23px 23px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%)!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.85))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C33 线束再下移 + Scenario Tag 块状碎屏（后置覆盖 §C32） 2026-12-28 ====================
+     按 Max 三次验收：
+       · Module Map：左缘断口下移到 58%~60%，线束只改第二层位置到 0 74%（ARB 行下方更靠下），
+         屏裂与 3 颗铆钉不动；完全不压任何模块卡。
+       · Scenario Tag：撤掉单根细划痕，改做「块状碎屏 / 玻璃崩块」——撞击点 + 4 块剥落玻璃 +
+         放射细裂，位置再往下一点、贴右上，低透明不压内容。
+       · Attention / Meta Stats 保持 §C32 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Module Map：左缘断口下移到 58%~60% —— */
+:root.cyber:not(.light) .ckp-modulemap::before, :root.hud:not(.light) .ckp-modulemap::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 0 30%,transparent 30% 32%,#000 32% 58%,transparent 58% 60%,#000 60% 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0 30%,transparent 30% 32%,#000 32% 58%,transparent 58% 60%,#000 60% 100%)!important;
+}
+/* —— ② Module Map：只改线束（第二层）纵向位置，屏裂与铆钉保持 §C32 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  background-position:100% 100%,0 74%,14px calc(100% - 19px)!important;
+}
+/* —— ③ Scenario Tag：块状碎屏（玻璃崩块 + 撞击点 + 放射细裂），贴右上按钮下方偏下 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20132%2072%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M88%2030%20L62%2010%20L76%204%20L104%2012%20Z%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.07%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.42%27%20stroke-width%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M88%2030%20L104%2012%20L128%2022%20L120%2046%20Z%27%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.06%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.38%27%20stroke-width%3D%27.8%27%2F%3E%3Cpath%20d%3D%27M88%2030%20L120%2046%20L100%2066%20L76%2054%20Z%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.05%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.34%27%20stroke-width%3D%27.7%27%2F%3E%3Cpath%20d%3D%27M88%2030%20L76%2054%20L48%2048%20L62%2028%20Z%27%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.05%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.30%27%20stroke-width%3D%27.7%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%27.65%27%3E%3Cpath%20d%3D%27M88%2030%20L130%2012%27%2F%3E%3Cpath%20d%3D%27M88%2030%20L130%2054%27%2F%3E%3Cpath%20d%3D%27M88%2030%20L58%2068%27%2F%3E%3Cpath%20d%3D%27M88%2030%20L20%2036%27%2F%3E%3Cpath%20d%3D%27M88%2030%20L50%204%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M104%2012%20L112%2026%20L128%2022%20Z%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.7%27%2F%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%2730%27%20r%3D%272.2%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") calc(100% - 162px) 52px/132px 72px no-repeat!important;
+  filter:drop-shadow(0 0 2px rgba(78,245,192,.40))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C34 斜检修戳 + 铆钉归位（后置覆盖 §C33） 2026-12-28 ====================
+     按 Max 四轮口径：
+       · Meta Stats：撤掉空螺孔，只保留原先右上 2 颗铆钉（回到 §C26 状态）。
+       · Scenario Tag：撤掉右上块状碎屏，改放一枚「斜着的检修戳」（OK 圆印顺时针 32°，
+         呈 Backslash 倾斜），贴右上角按钮下方，不压标题 / 图例 / 场景卡；L 角标保留。
+       · Module Map：线束与右下屏裂暂保持 §C33，待效果图确认后再替换右下角。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Scenario Tag：撤碎屏，右上放一枚斜向检修戳（Backslash 32°） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cg%20transform%3D%27rotate(32%2020%2020)%27%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%2715.5%27%20fill%3D%27%230b0f14%27%20fill-opacity%3D%27.55%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.5%27%2F%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%2711.5%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.32%27%20stroke-width%3D%27.8%27%2F%3E%3Ctext%20x%3D%2720%27%20y%3D%2724%27%20text-anchor%3D%27middle%27%20font-family%3D%27monospace%27%20font-size%3D%2710%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.85%27%3EOK%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E") calc(100% - 52px) 46px/34px 34px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ② Meta Stats：撤空螺孔，只保留原 2 颗铆钉 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after,
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after{
+  content:""!important;position:absolute!important;right:12px;top:9px;left:auto!important;bottom:auto!important;
+  width:32px;height:32px;border:0!important;opacity:1!important;
+  background:
+    radial-gradient(circle 3px at 7px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),
+    radial-gradient(circle 3px at 23px 23px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%)!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.95))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C35 残破编号贴 + 崩块 B（后置覆盖 §C34） 2026-12-28 ====================
+     按 Max 五轮口径：
+       · Scenario Tag：撤掉 OK 检修戳，右上改放一枚斜放（顺时针 32°，Backslash）的
+         「残破编号贴」——锯齿撕边 + SEC-07 / CHK 编号 + 条码 + OK 小圆戳，不压内容。
+       · Module Map：撤掉右下「像小竹竿」的分叉屏裂，右下沿改放「崩块 B」——
+         右缘整块装甲剥落（不是角）+ 露底层电路触点 + 双股断线；线束与 3 颗铆钉不动。
+       · Attention / Meta Stats 保持 §C34 不动（Attention 无装饰、Meta Stats 仅 2 颗铆钉）。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Scenario Tag：撤斜检修戳，右上放斜向残破编号贴（含编号 / 条码 / 小圆戳） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20132%2092%27%3E%20%3Cg%20transform%3D%27rotate%2832%2066%2046%29%27%3E%20%3Cpath%20d%3D%27M20%2028%20L108%2028%20L116%2034%20L108%2042%20L118%2050%20L104%2060%20L20%2060%20L26%2052%20L20%2044%20L26%2036%20Z%27%20fill%3D%27%23162024%27%20fill-opacity%3D%27.92%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271%27%2F%3E%20%3Cpath%20d%3D%27M20%2028%20L26%2036%20L20%2044%20L26%2052%20L20%2060%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.8%27%2F%3E%20%3Ctext%20x%3D%2730%27%20y%3D%2743%27%20font-family%3D%27monospace%27%20font-size%3D%279%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.85%27%3ESEC-07%20%2F%20CHK%3C%2Ftext%3E%20%3Cg%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.55%27%3E%20%3Crect%20x%3D%2730%27%20y%3D%2749%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2734%27%20y%3D%2749%27%20width%3D%274%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2740%27%20y%3D%2749%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2744%27%20y%3D%2749%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2750%27%20y%3D%2749%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2755%27%20y%3D%2749%27%20width%3D%275%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2763%27%20y%3D%2749%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2768%27%20y%3D%2749%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%2799%27%20cy%3D%2748%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.9%27%2F%3E%20%3Ctext%20x%3D%2799%27%20y%3D%2751%27%20text-anchor%3D%27middle%27%20font-family%3D%27monospace%27%20font-size%3D%277%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.7%27%3EOK%3C%2Ftext%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") calc(100% - 122px) 40px/116px 82px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ② Module Map：撤右下分叉屏裂，右下沿放崩块 B；线束（0 74%）与铆钉不动 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    /* 右缘下沿：崩块 B（整块装甲剥落 + 断线） */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%20108%27%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%20L72%20108%20Z%27%20fill%3D%27%23020405%27%20fill-opacity%3D%27.98%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.9%27%20stroke-width%3D%273.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%2026%20L58%2032%20L54%2044%20M72%2066%20L56%2070%20L48%2082%20M72%2092%20L58%2096%27%20fill%3D%27none%27%20stroke%3D%27%231c6b62%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2746%27%20y%3D%2738%27%20width%3D%279%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2736%27%20y%3D%2768%27%20width%3D%278%27%20height%3D%274%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.68%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2754%27%20y%3D%2788%27%20width%3D%277%27%20height%3D%274%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.8%27%2F%3E%20%3Cpath%20d%3D%27M72%2042%20C58%2054%2050%2062%2054%2078%20C57%2090%2042%2098%2036%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%2050%20C60%2062%2060%2074%2052%2086%20C46%2094%2050%20100%2046%20108%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.9%27%20stroke-linecap%3D%27round%27%2F%3E%20%3C%2Fsvg%3E") 100% calc(100% - 6px)/72px 108px no-repeat,
+    /* 左下：外露线束下移到 ARB 行下方空白 */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%20168%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.78%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%271.7%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%278%27%20height%3D%2720%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%27150%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2721%27%20y%3D%27136%27%20width%3D%279%27%20height%3D%2710%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 0 74%/48px 120px no-repeat,
+    /* 左下 3 颗铆钉（保留） */
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%) 14px calc(100% - 19px)/64px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C36 编号贴与崩块 B 对调（后置覆盖 §C35） 2026-12-28 ====================
+     按 Max 六轮口径：两个元素交换位置。
+       · Module Map：撤掉右缘下沿的崩块 B，改放「残破编号贴」，水平摆放于右下角偏上，
+         不压模块卡与内容；左缘线束（0 74%）与左下 3 颗铆钉不动。
+       · Scenario Tag：撤掉右上斜残破编号贴，改放「崩块 B」于面板中上部；L 形角标保留。
+       · Attention / Meta Stats 保持 §C34 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Module Map：右下角偏上放水平残破编号贴；线束与铆钉不动 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    /* 右下角偏上：水平残破编号贴 */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20124%2044%27%3E%20%3Cpath%20d%3D%27M6%204%20L94%204%20L102%2010%20L94%2018%20L104%2026%20L90%2036%20L6%2036%20L12%2028%20L6%2020%20L12%2012%20Z%27%20fill%3D%27%23162024%27%20fill-opacity%3D%27.92%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271%27%2F%3E%20%3Cpath%20d%3D%27M6%204%20L12%2012%20L6%2020%20L12%2028%20L6%2036%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.8%27%2F%3E%20%3Ctext%20x%3D%2716%27%20y%3D%2719%27%20font-family%3D%27monospace%27%20font-size%3D%279%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.85%27%3ESEC-07%20%2F%20CHK%3C%2Ftext%3E%20%3Cg%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.55%27%3E%20%3Crect%20x%3D%2716%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2725%27%20width%3D%274%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2726%27%20y%3D%2725%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%2725%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2736%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2741%27%20y%3D%2725%27%20width%3D%275%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2749%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2754%27%20y%3D%2725%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%2785%27%20cy%3D%2724%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.9%27%2F%3E%20%3Ctext%20x%3D%2785%27%20y%3D%2727%27%20text-anchor%3D%27middle%27%20font-family%3D%27monospace%27%20font-size%3D%277%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.7%27%3EOK%3C%2Ftext%3E%20%3C%2Fsvg%3E") calc(100% - 24px) calc(100% - 92px)/124px 44px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%20168%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.78%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%271.7%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%278%27%20height%3D%2720%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%27150%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2721%27%20y%3D%27136%27%20width%3D%279%27%20height%3D%2710%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 0 74%/48px 120px no-repeat,
+    /* 左下 3 颗铆钉（保留） */
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%) 14px calc(100% - 19px)/64px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ② Scenario Tag：撤斜编号贴，中上部放崩块 B —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%20108%27%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%20L72%20108%20Z%27%20fill%3D%27%23020405%27%20fill-opacity%3D%27.98%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.9%27%20stroke-width%3D%273.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%2026%20L58%2032%20L54%2044%20M72%2066%20L56%2070%20L48%2082%20M72%2092%20L58%2096%27%20fill%3D%27none%27%20stroke%3D%27%231c6b62%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2746%27%20y%3D%2738%27%20width%3D%279%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2736%27%20y%3D%2768%27%20width%3D%278%27%20height%3D%274%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.68%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2754%27%20y%3D%2788%27%20width%3D%277%27%20height%3D%274%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.8%27%2F%3E%20%3Cpath%20d%3D%27M72%2042%20C58%2054%2050%2062%2054%2078%20C57%2090%2042%2098%2036%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%2050%20C60%2062%2060%2074%2052%2086%20C46%2094%2050%20100%2046%20108%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.9%27%20stroke-linecap%3D%27round%27%2F%3E%20%3C%2Fsvg%3E") 66% 48px/72px 108px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C37 右下沿编号贴 + 崩块 B 贴右缘（后置覆盖 §C36） 2026-12-28 ====================
+     按 Max 七轮口径：
+       · Module Map：残破编号贴继续下移到板块右下沿（距右 12px、距底 28px，
+         离右下角留一小段距离），水平摆放，不压模块卡；线束与 3 颗铆钉不动。
+       · Scenario Tag：崩块 B 从中上部移到贴右边缘（100% 88px，略微下移），
+         并在右缘叠一条深色遮边盖掉该段面板右框线，使缺口成为真实边缘缺口。
+       · Attention / Meta Stats 保持 §C34 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Module Map：编号贴下移到右下沿 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20124%2044%27%3E%3Cpath%20d%3D%27M6%204%20L94%204%20L102%2010%20L94%2018%20L104%2026%20L90%2036%20L6%2036%20L12%2028%20L6%2020%20L12%2012%20Z%27%20fill%3D%27%23162024%27%20fill-opacity%3D%27.92%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M6%204%20L12%2012%20L6%2020%20L12%2028%20L6%2036%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.8%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2719%27%20font-family%3D%27monospace%27%20font-size%3D%279%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.85%27%3ESEC-07%20%2F%20CHK%3C%2Ftext%3E%3Cg%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.55%27%3E%3Crect%20x%3D%2716%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2725%27%20width%3D%274%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2726%27%20y%3D%2725%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%2725%27%20width%3D%273%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2736%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2741%27%20y%3D%2725%27%20width%3D%275%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2749%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2754%27%20y%3D%2725%27%20width%3D%273%27%20height%3D%277%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%2724%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.9%27%2F%3E%3Ctext%20x%3D%2785%27%20y%3D%2727%27%20text-anchor%3D%27middle%27%20font-family%3D%27monospace%27%20font-size%3D%277%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.7%27%3EOK%3C%2Ftext%3E%3C%2Fsvg%3E") calc(100% - 12px) calc(100% - 28px)/124px 44px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%20168%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.78%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%271.7%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%278%27%20height%3D%2720%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%27150%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2721%27%20y%3D%27136%27%20width%3D%279%27%20height%3D%2710%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 0 74%/48px 120px no-repeat,
+    /* 左下 3 颗铆钉（保留） */
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%) 14px calc(100% - 19px)/64px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ② Scenario Tag：崩块 B 贴右缘并盖掉该段右边框线 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(#020405,#020405) 100% 88px/4px 108px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%20108%27%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%20L72%20108%20Z%27%20fill%3D%27%23020405%27%20fill-opacity%3D%27.98%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.9%27%20stroke-width%3D%273.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%2026%20L58%2032%20L54%2044%20M72%2066%20L56%2070%20L48%2082%20M72%2092%20L58%2096%27%20fill%3D%27none%27%20stroke%3D%27%231c6b62%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2746%27%20y%3D%2738%27%20width%3D%279%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2736%27%20y%3D%2768%27%20width%3D%278%27%20height%3D%274%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.68%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2754%27%20y%3D%2788%27%20width%3D%277%27%20height%3D%274%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.8%27%2F%3E%20%3Cpath%20d%3D%27M72%2042%20C58%2054%2050%2062%2054%2078%20C57%2090%2042%2098%2036%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%2050%20C60%2062%2060%2074%2052%2086%20C46%2094%2050%20100%2046%20108%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.9%27%20stroke-linecap%3D%27round%27%2F%3E%20%3C%2Fsvg%3E") 100% 88px/72px 108px no-repeat,
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C38 Scenario Tag 崩块 B 贴右缘去边框（后置覆盖 §C37） 2026-12-28 ====================
+     按 Max 七轮补充：崩块 B 贴右缘并略下移（108px），用深色遮边条越过面板右框线
+     盖掉该段直边，使锯齿缺口成为真实边缘缺口；Module Map 编号贴保持 §C37 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(#020405,#020405) calc(100% + 2px) 108px/6px 116px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%20108%27%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%20L72%20108%20Z%27%20fill%3D%27%23020405%27%20fill-opacity%3D%27.98%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.9%27%20stroke-width%3D%273.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L54%2016%20L44%2030%20L50%2044%20L34%2056%20L40%2072%20L24%2084%20L32%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%2026%20L58%2032%20L54%2044%20M72%2066%20L56%2070%20L48%2082%20M72%2092%20L58%2096%27%20fill%3D%27none%27%20stroke%3D%27%231c6b62%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2746%27%20y%3D%2738%27%20width%3D%279%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2736%27%20y%3D%2768%27%20width%3D%278%27%20height%3D%274%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.68%27%20stroke-width%3D%27.8%27%2F%3E%20%3Crect%20x%3D%2754%27%20y%3D%2788%27%20width%3D%277%27%20height%3D%274%27%20rx%3D%271%27%20fill%3D%27%230b1416%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.8%27%2F%3E%20%3Cpath%20d%3D%27M72%2042%20C58%2054%2050%2062%2054%2078%20C57%2090%2042%2098%2036%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%2050%20C60%2062%2060%2074%2052%2086%20C46%2094%2050%20100%2046%20108%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.9%27%20stroke-linecap%3D%27round%27%2F%3E%20%3C%2Fsvg%3E") 100% 108px/72px 108px no-repeat,
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C39 编号贴右下贴边 + 崩块 B 精修（后置覆盖 §C38） 2026-12-28 ====================
+     按 Max 八轮口径：
+       · Module Map：残破编号贴再往右下靠（距右 4px、距底 14px），水平摆放。
+       · Scenario Tag：崩块 B 精修为金属装甲剥落——收细断续断口亮边、加金属断面厚度、
+         PCB 细走线与过孔、焊盘缩小并减到 2 枚、断线收细并加绝缘外皮与小端子；
+         仍贴右缘 100% 108px、深色遮边条盖掉该段右框线。
+       · Attention / Meta Stats 保持 §C34 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Module Map：编号贴再往右下靠一点 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20124%2044%27%3E%3Cpath%20d%3D%27M6%204%20L94%204%20L102%2010%20L94%2018%20L104%2026%20L90%2036%20L6%2036%20L12%2028%20L6%2020%20L12%2012%20Z%27%20fill%3D%27%23162024%27%20fill-opacity%3D%27.92%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M6%204%20L12%2012%20L6%2020%20L12%2028%20L6%2036%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.8%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2719%27%20font-family%3D%27monospace%27%20font-size%3D%279%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.85%27%3ESEC-07%20%2F%20CHK%3C%2Ftext%3E%3Cg%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.55%27%3E%3Crect%20x%3D%2716%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2725%27%20width%3D%274%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2726%27%20y%3D%2725%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%2725%27%20width%3D%273%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2736%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2741%27%20y%3D%2725%27%20width%3D%275%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2749%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2754%27%20y%3D%2725%27%20width%3D%273%27%20height%3D%277%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%2724%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.9%27%2F%3E%3Ctext%20x%3D%2785%27%20y%3D%2727%27%20text-anchor%3D%27middle%27%20font-family%3D%27monospace%27%20font-size%3D%277%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.7%27%3EOK%3C%2Ftext%3E%3C%2Fsvg%3E") calc(100% - 4px) calc(100% - 14px)/124px 44px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%20168%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.78%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%271.7%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%278%27%20height%3D%2720%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%27150%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2721%27%20y%3D%27136%27%20width%3D%279%27%20height%3D%2710%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 0 74%/48px 120px no-repeat,
+    /* 左下 3 颗铆钉（保留） */
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%) 14px calc(100% - 19px)/64px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ② Scenario Tag：崩块 B 精修，贴右缘去边框 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(#020405,#020405) calc(100% + 2px) 108px/6px 116px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%20108%27%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%20%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230a1618%27%20stop-opacity%3D%27.9%27%2F%3E%20%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23020405%27%20stop-opacity%3D%271%27%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Cpath%20d%3D%27M72%208%20L56%2015%20L47%2026%20L50%2037%20L38%2047%20L42%2060%20L30%2071%20L34%2084%20L25%2095%20L31%20108%20L72%20108%20Z%27%20fill%3D%27url%28%23g%29%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L56%2015%20L47%2026%20L50%2037%20L38%2047%20L42%2060%20L30%2071%20L34%2084%20L25%2095%20L31%20108%27%20fill%3D%27none%27%20stroke%3D%27%230b1c1e%27%20stroke-opacity%3D%27.95%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M72%208%20L56%2015%20L47%2026%20L50%2037%20L38%2047%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.46%27%20stroke-width%3D%27.85%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M38%2047%20L42%2060%20L30%2071%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.34%27%20stroke-width%3D%27.7%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M30%2071%20L34%2084%20L25%2095%20L31%20108%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.38%27%20stroke-width%3D%27.75%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%231b5753%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.55%27%3E%20%3Cpath%20d%3D%27M72%2024%20L60%2024%20L56%2030%20L56%2040%27%2F%3E%20%3Cpath%20d%3D%27M72%2068%20L58%2068%20L54%2074%20L48%2074%27%2F%3E%20%3Cpath%20d%3D%27M72%2092%20L62%2092%20L58%2098%20L46%2098%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.42%27%20stroke-width%3D%27.55%27%3E%20%3Ccircle%20cx%3D%2756%27%20cy%3D%2740%27%20r%3D%271.3%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2774%27%20r%3D%271.3%27%2F%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%2798%27%20r%3D%271.1%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%230b1416%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.55%27%3E%20%3Crect%20x%3D%2753%27%20y%3D%2737.5%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%27.6%27%2F%3E%20%3Crect%20x%3D%2745%27%20y%3D%2771.5%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%27.6%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.55%27%3E%20%3Ccircle%20cx%3D%2755.5%27%20cy%3D%2740%27%20r%3D%27.7%27%2F%3E%3Ccircle%20cx%3D%2747.5%27%20cy%3D%2774%27%20r%3D%27.7%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%20%3Cpath%20d%3D%27M72%2045%20C61%2055%2054%2062%2056%2075%20C58%2088%2046%2096%2042%20108%27%20stroke%3D%27%2305090a%27%20stroke-opacity%3D%27.95%27%20stroke-width%3D%272.4%27%2F%3E%20%3Cpath%20d%3D%27M72%2045%20C61%2055%2054%2062%2056%2075%20C58%2088%2046%2096%2042%20108%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%27.85%27%2F%3E%20%3Cpath%20d%3D%27M72%2052%20C63%2062%2062%2073%2055%2084%20C50%2092%2052%2099%2048%20108%27%20stroke%3D%27%2305090a%27%20stroke-opacity%3D%27.95%27%20stroke-width%3D%271.9%27%2F%3E%20%3Cpath%20d%3D%27M72%2052%20C63%2062%2062%2073%2055%2084%20C50%2092%2052%2099%2048%20108%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.42%27%20stroke-width%3D%27.6%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.55%27%3E%20%3Crect%20x%3D%2740.5%27%20y%3D%27100%27%20width%3D%273.5%27%20height%3D%276%27%20rx%3D%27.5%27%2F%3E%20%3Crect%20x%3D%2746.5%27%20y%3D%27102%27%20width%3D%273%27%20height%3D%275%27%20rx%3D%27.5%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 100% 108px/72px 108px no-repeat,
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat!important;
+  filter:drop-shadow(0 0 2px rgba(78,245,192,.35))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C40 撤 OK 戳 + 崩块 B 夸张化（后置覆盖 §C39） 2026-12-28 ====================
+     按 Max 九轮口径：
+       · Module Map：残破编号贴撤掉 OK 圆印，只保留 SEC-07 / CHK 编号与条码；
+         整张贴纸贴到板块右边缘附近（距右 2px、距底 10px，SVG 内右留白 6px）。
+       · Scenario Tag：崩块 B 夸张化，让「右缘整块缺掉」一眼可辨——缺口放大到 88×140、
+         纯黑破洞、加粗分段高亮断口与金属断面、3 处崩裂碎屑、更清楚的底层电路走线与
+         2 枚焊盘、双股断线加粗带端子；仍贴右缘 100% 104px，深色遮边条盖掉该段右框线。
+       · Attention / Meta Stats 保持 §C34 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* —— ① Module Map：撤 OK 戳，编号贴贴右边沿 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20104%2038%27%3E%20%3Cpath%20d%3D%27M2%203%20L88%203%20L96%209%20L88%2016%20L98%2024%20L84%2034%20L2%2034%20L8%2026%20L2%2018%20L8%2010%20Z%27%20fill%3D%27%23162024%27%20fill-opacity%3D%27.95%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.75%27%20stroke-width%3D%271%27%2F%3E%20%3Cpath%20d%3D%27M2%203%20L8%2010%20L2%2018%20L8%2026%20L2%2034%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.8%27%2F%3E%20%3Ctext%20x%3D%2712%27%20y%3D%2717%27%20font-family%3D%27monospace%27%20font-size%3D%279%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.92%27%3ESEC-07%20%2F%20CHK%3C%2Ftext%3E%20%3Cg%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.72%27%3E%20%3Crect%20x%3D%2712%27%20y%3D%2723%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2716%27%20y%3D%2723%27%20width%3D%274%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2722%27%20y%3D%2723%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2726%27%20y%3D%2723%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2731%27%20y%3D%2723%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2736%27%20y%3D%2723%27%20width%3D%275%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2744%27%20y%3D%2723%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2749%27%20y%3D%2723%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2754%27%20y%3D%2723%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2758%27%20y%3D%2723%27%20width%3D%274%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2765%27%20y%3D%2723%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2723%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") calc(100% - 2px) calc(100% - 10px)/104px 38px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%20168%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.78%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%271.7%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%278%27%20height%3D%2720%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%27150%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2721%27%20y%3D%27136%27%20width%3D%279%27%20height%3D%2710%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 0 74%/48px 120px no-repeat,
+    /* 左下 3 颗铆钉（保留） */
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%) 14px calc(100% - 19px)/64px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ② Scenario Tag：崩块 B 夸张化，贴右缘去边框 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(#010304,#010304) calc(100% + 2px) 104px/8px 148px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2088%20140%27%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%20L88%20140%20Z%27%20fill%3D%27%23010304%27%20fill-opacity%3D%27.99%27%2F%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%23102428%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.88%27%20stroke-width%3D%271.5%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M68%2014%20L60%2028%20L66%2042%20M46%2054%20L52%2070%20L32%2084%20M22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.92%27%20stroke-width%3D%271.1%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cg%20fill%3D%27%23010304%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%27.85%27%20stroke-linejoin%3D%27round%27%3E%20%3Cpath%20d%3D%27M60%2028%20L51%2024%20L54%2032%20Z%27%2F%3E%3Cpath%20d%3D%27M46%2054%20L36%2050%20L40%2059%20Z%27%2F%3E%3Cpath%20d%3D%27M32%2084%20L22%2080%20L25%2089%20Z%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%232a8f84%27%20stroke-opacity%3D%27.7%27%20stroke-width%3D%27.8%27%3E%20%3Cpath%20d%3D%27M88%2026%20L72%2026%20L66%2034%20L66%2046%27%2F%3E%20%3Cpath%20d%3D%27M88%2076%20L70%2076%20L62%2084%20L54%2084%27%2F%3E%20%3Cpath%20d%3D%27M88%20116%20L68%20116%20L60%20124%20L48%20124%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.7%27%3E%20%3Ccircle%20cx%3D%2766%27%20cy%3D%2746%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%2784%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27124%27%20r%3D%271.5%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%27.8%27%3E%20%3Crect%20x%3D%2761%27%20y%3D%2743%27%20width%3D%278%27%20height%3D%275%27%20rx%3D%27.6%27%2F%3E%3Crect%20x%3D%2749%27%20y%3D%2781%27%20width%3D%278%27%20height%3D%275%27%20rx%3D%27.6%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%3E%20%3Ccircle%20cx%3D%2765%27%20cy%3D%2745.5%27%20r%3D%27.9%27%2F%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%2783.5%27%20r%3D%27.9%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%20%3Cpath%20d%3D%27M88%2052%20C72%2064%2062%2072%2064%2090%20C66%20108%2050%20120%2044%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%273.2%27%2F%3E%20%3Cpath%20d%3D%27M88%2052%20C72%2064%2062%2072%2064%2090%20C66%20108%2050%20120%2044%20140%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.3%27%2F%3E%20%3Cpath%20d%3D%27M88%2060%20C76%2072%2076%2086%2066%20100%20C58%20112%2062%20124%2056%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%272.6%27%2F%3E%20%3Cpath%20d%3D%27M88%2060%20C76%2072%2076%2086%2066%20100%20C58%20112%2062%20124%2056%20140%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%27.9%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.75%27%20stroke-width%3D%27.7%27%3E%20%3Crect%20x%3D%2742%27%20y%3D%27130%27%20width%3D%274.5%27%20height%3D%278%27%20rx%3D%27.6%27%2F%3E%3Crect%20x%3D%2754%27%20y%3D%27132%27%20width%3D%274%27%20height%3D%277%27%20rx%3D%27.6%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 100% 104px/88px 140px no-repeat,
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C41 崩块 B 极简版：纯黑缺口 + 亮断口 + 双股断线（后置覆盖 §C40） 2026-12-28 ====================
+     按 Max 十轮口径：撤掉 3 处崩裂碎屑、PCB 走线与过孔、2 枚焊盘方块、断线末端端子；
+     只保留纯黑缺口、分段高亮断口（含金属断面厚度）与双股断线。
+     Module Map 编号贴、Attention / Meta Stats 均保持 §C40 / §C34 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(#010304,#010304) calc(100% + 2px) 104px/8px 148px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2088%20140%27%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%20L88%20140%20Z%27%20fill%3D%27%23010304%27%20fill-opacity%3D%27.99%27%2F%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%23102428%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.88%27%20stroke-width%3D%271.5%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M68%2014%20L60%2028%20L66%2042%20M46%2054%20L52%2070%20L32%2084%20M22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.92%27%20stroke-width%3D%271.1%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cg%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%20%3Cpath%20d%3D%27M88%2052%20C72%2064%2062%2072%2064%2090%20C66%20108%2050%20120%2044%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%273.2%27%2F%3E%20%3Cpath%20d%3D%27M88%2052%20C72%2064%2062%2072%2064%2090%20C66%20108%2050%20120%2044%20140%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.3%27%2F%3E%20%3Cpath%20d%3D%27M88%2060%20C76%2072%2076%2086%2066%20100%20C58%20112%2062%20124%2056%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%272.6%27%2F%3E%20%3Cpath%20d%3D%27M88%2060%20C76%2072%2076%2086%2066%20100%20C58%20112%2062%20124%2056%20140%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%27.9%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 100% 104px/88px 140px no-repeat,
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C42 编号贴上提（后置覆盖 §C40） 2026-12-28 ====================
+     按 Max 十一轮口径：Module Map 残破编号贴再往上提一点（距底 10px → 42px），
+     仍贴右缘、水平、无 OK 戳；Scenario Tag 极简崩块 B 保持 §C41 不动，
+     Attention / Meta Stats 保持 §C34 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20104%2038%27%3E%20%3Cpath%20d%3D%27M2%203%20L88%203%20L96%209%20L88%2016%20L98%2024%20L84%2034%20L2%2034%20L8%2026%20L2%2018%20L8%2010%20Z%27%20fill%3D%27%23162024%27%20fill-opacity%3D%27.95%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.75%27%20stroke-width%3D%271%27%2F%3E%20%3Cpath%20d%3D%27M2%203%20L8%2010%20L2%2018%20L8%2026%20L2%2034%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.8%27%2F%3E%20%3Ctext%20x%3D%2712%27%20y%3D%2717%27%20font-family%3D%27monospace%27%20font-size%3D%279%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.92%27%3ESEC-07%20%2F%20CHK%3C%2Ftext%3E%20%3Cg%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.72%27%3E%20%3Crect%20x%3D%2712%27%20y%3D%2723%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2716%27%20y%3D%2723%27%20width%3D%274%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2722%27%20y%3D%2723%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2726%27%20y%3D%2723%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2731%27%20y%3D%2723%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2736%27%20y%3D%2723%27%20width%3D%275%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2744%27%20y%3D%2723%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2749%27%20y%3D%2723%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2754%27%20y%3D%2723%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2758%27%20y%3D%2723%27%20width%3D%274%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2765%27%20y%3D%2723%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2770%27%20y%3D%2723%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") calc(100% - 2px) calc(100% - 42px)/104px 38px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%20168%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.52%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M2%202%20C16%208%2022%2030%2014%2060%20C6%2090%2028%20118%2034%20156%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.78%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.40%27%20stroke-width%3D%271.7%27%2F%3E%3Cpath%20d%3D%27M2%2012%20C12%2022%208%2050%2020%2078%20C30%20104%2018%20132%2026%20142%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%27.6%27%2F%3E%3C%2Fg%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%278%27%20height%3D%2720%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%272%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%2F%3E%3Crect%20x%3D%2730%27%20y%3D%27150%27%20width%3D%2710%27%20height%3D%2713%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.82%27%20stroke-width%3D%271%27%2F%3E%3Crect%20x%3D%2721%27%20y%3D%27136%27%20width%3D%279%27%20height%3D%2710%27%20rx%3D%271%27%20fill%3D%27%230b0f14%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.70%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 0 74%/48px 120px no-repeat,
+    /* 左下 3 颗铆钉（保留） */
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%) 14px calc(100% - 19px)/64px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C43 精致版崩块 B 回归 + 三股线 + 缩小（后置覆盖 §C41） 2026-12-28 ====================
+     按 Max 十二轮口径：Scenario Tag 崩块 B 回到 §C40 的精致版（崩裂碎屑 + PCB 走线 / 过孔
+     + 2 枚焊盘 + 断线端子），整体缩小（88×140 → 74×118），电线由两股增至三股并补端子；
+     仍贴右缘去边框。Module Map 编号贴保持 §C42 不动，Attention / Meta Stats 保持 §C34 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(#010304,#010304) calc(100% + 2px) 112px/8px 126px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2088%20140%27%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%20L88%20140%20Z%27%20fill%3D%27%23010304%27%20fill-opacity%3D%27.99%27%2F%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%23102428%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.88%27%20stroke-width%3D%271.5%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M68%2014%20L60%2028%20L66%2042%20M46%2054%20L52%2070%20L32%2084%20M22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.92%27%20stroke-width%3D%271.1%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cg%20fill%3D%27%23010304%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%27.85%27%20stroke-linejoin%3D%27round%27%3E%20%3Cpath%20d%3D%27M60%2028%20L51%2024%20L54%2032%20Z%27%2F%3E%3Cpath%20d%3D%27M46%2054%20L36%2050%20L40%2059%20Z%27%2F%3E%3Cpath%20d%3D%27M32%2084%20L22%2080%20L25%2089%20Z%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%232a8f84%27%20stroke-opacity%3D%27.7%27%20stroke-width%3D%27.8%27%3E%20%3Cpath%20d%3D%27M88%2026%20L72%2026%20L66%2034%20L66%2046%27%2F%3E%20%3Cpath%20d%3D%27M88%2076%20L70%2076%20L62%2084%20L54%2084%27%2F%3E%20%3Cpath%20d%3D%27M88%20116%20L68%20116%20L60%20124%20L48%20124%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.7%27%3E%20%3Ccircle%20cx%3D%2766%27%20cy%3D%2746%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%2784%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27124%27%20r%3D%271.5%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%27.8%27%3E%20%3Crect%20x%3D%2761%27%20y%3D%2743%27%20width%3D%278%27%20height%3D%275%27%20rx%3D%27.6%27%2F%3E%3Crect%20x%3D%2749%27%20y%3D%2781%27%20width%3D%278%27%20height%3D%275%27%20rx%3D%27.6%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%3E%20%3Ccircle%20cx%3D%2765%27%20cy%3D%2745.5%27%20r%3D%27.9%27%2F%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%2783.5%27%20r%3D%27.9%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%20%3Cpath%20d%3D%27M88%2052%20C72%2064%2062%2072%2064%2090%20C66%20108%2050%20120%2044%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%273.2%27%2F%3E%20%3Cpath%20d%3D%27M88%2052%20C72%2064%2062%2072%2064%2090%20C66%20108%2050%20120%2044%20140%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.3%27%2F%3E%20%3Cpath%20d%3D%27M88%2060%20C76%2072%2076%2086%2066%20100%20C58%20112%2062%20124%2056%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%272.6%27%2F%3E%20%3Cpath%20d%3D%27M88%2060%20C76%2072%2076%2086%2066%20100%20C58%20112%2062%20124%2056%20140%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%27.9%27%2F%3E%20%3Cpath%20d%3D%27M88%2043%20C74%2054%2056%2062%2058%2080%20C60%2098%2042%20112%2036%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%273%27%2F%3E%20%3Cpath%20d%3D%27M88%2043%20C74%2054%2056%2062%2058%2080%20C60%2098%2042%20112%2036%20140%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%271.1%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.75%27%20stroke-width%3D%27.7%27%3E%20%3Crect%20x%3D%2742%27%20y%3D%27130%27%20width%3D%274.5%27%20height%3D%278%27%20rx%3D%27.6%27%2F%3E%3Crect%20x%3D%2754%27%20y%3D%27132%27%20width%3D%274%27%20height%3D%277%27%20rx%3D%27.6%27%2F%3E%20%3Crect%20x%3D%2734.5%27%20y%3D%27130%27%20width%3D%274%27%20height%3D%278%27%20rx%3D%27.6%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 100% 112px/74px 118px no-repeat,
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
+  pointer-events:none!important;z-index:9!important;
 }
