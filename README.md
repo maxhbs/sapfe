@@ -5,7 +5,7 @@
 **A Zero-Backend SAP Knowledge Graph, Architecture Governance & Diagnostics Workbench**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-SAPFE-009DE0?style=flat-square)](https://maxhbs.github.io/sapfe)
-[![Version](https://img.shields.io/badge/Version-v0.8.7c_Beta-10B981?style=flat-square](https://maxhbs.github.io/sapfe)
+[![Version](https://img.shields.io/badge/Version-v0.8_Beta-10B981?style=flat-square)](https://maxhbs.github.io/sapfe)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg?style=flat-square)](LICENSE)
 
 *Distilling 20 years of SAP consulting architecture into a single-file, offline-capable HTML workbench.*
