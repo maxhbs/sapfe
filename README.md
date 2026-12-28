@@ -22,7 +22,6 @@
 - **Clean Core Visibility:** Tracks standard **Configuration (`CFG`)** vs. custom **Enhancement (`ENH`)** footprints across business processes and integration points.
 - **Portable JSON Data Layer:** Supports `Replace` and `Merge` JSON import/export workflows for effortless version control and team collaboration.
 
-> **Preview:** *(Upload a screenshot of your Cockpit/Atlas view to the repository root as `preview.png`)*
 > ![SAPFE Workbench Preview](preview.png)
 
 ---
