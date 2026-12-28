@@ -38,7 +38,7 @@ const RADAR_LEGACY_BATCH = 100;
  * the browser (the Cockpit layout is identical between the two).
  * build.py rewrites this line from the dist filename; do not edit by hand.
  */
-const APP_VERSION = "0.8.7c";
+const APP_VERSION = "0.8.7e";
 window.APP_VERSION = APP_VERSION;
 
 /**

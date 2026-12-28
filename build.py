@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 零依赖构建：拼回单文件 HTML，版本号保持不变（v0.8.7c）
+# 零依赖构建：拼回单文件 HTML，版本号保持不变（v0.8.7e）
 import os, hashlib, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -30,7 +30,8 @@ tpl = tpl.replace("var h='9eb044a7';", f"var h='{short_hash}';")
 tpl = tpl.replace('content="f7853034ee9782393ee526b12aeea7c2"', f'content="{content_hash}"')
 
 out = tpl
-target = os.path.join(ROOT, "dist", "SAPfe_v0.8.7c.html")
+os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
+target = os.path.join(ROOT, "dist", "SAPfe_v0.8.7e.html")
 open(target, "w").write(out)
 open(os.path.join(ROOT, "dist", "index.html"), "w").write(out)
 
@@ -42,6 +43,10 @@ open(os.path.join(ROOT, "dist", "index.html"), "w").write(out)
 launch_src = os.path.join(ROOT, "launch.html")
 if os.path.exists(launch_src):
     open(os.path.join(ROOT, "dist", "launch.html"), "w").write(read(launch_src))
+
+# Version beacon for the mobile webview self-refresh (main.js versionGuard reads
+# sapfe-version.txt and compares it with <meta name="build">). Must be the build id.
+open(os.path.join(ROOT, "dist", "sapfe-version.txt"), "w").write(content_hash + "\n")
 
 md5 = hashlib.md5(out.encode("utf-8")).hexdigest()
 print("MD5", md5, "bytes", len(out), "build", short_hash)

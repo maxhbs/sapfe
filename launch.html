@@ -62,21 +62,28 @@
   <script>
   (function(){
     var hash='', done=false, timer=null;
+    var GUARD_MS=700, openedAt=Date.now();
     function enter(){
       if(done) return; done=true;
       if(timer) clearTimeout(timer);
       var p=new URLSearchParams(location.search||'');
+      p.set('boot','1');
       p.set('_', hash||String(Date.now()));
       location.replace('index.html?'+p.toString());
+    }
+    function guardedEnter(){
+      /* 打开分享链接那一下的手势/点击可能穿透到刚加载的启动页，
+         前 900ms 忽略，避免「一瞬间就进了」；之后点击/按键立即进，10 秒自动进。 */
+      if(Date.now()-openedAt < GUARD_MS) return;
+      enter();
     }
     fetch('sapfe-version.txt?_='+Date.now(),{cache:'no-store'})
       .then(function(r){return r.ok?r.text():Promise.reject();})
       .then(function(t){hash=(t||'').trim().split(/\s+/)[0]||'';})
       .catch(function(){});
-    document.addEventListener('click', enter);
-    document.addEventListener('touchend', enter, {passive:true});
+    document.addEventListener('click', guardedEnter);
     document.addEventListener('keydown', function(e){
-      if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); enter(); }
+      if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); guardedEnter(); }
     });
     timer=setTimeout(enter, 10000);
   })();

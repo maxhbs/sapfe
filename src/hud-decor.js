@@ -1,5 +1,5 @@
 /*!
- * SAPfe 赛博装饰层 · hud-decor.js   v0.8.7c
+ * SAPfe 赛博装饰层 · hud-decor.js   v0.8.7e
  * ---------------------------------------------------------------------------
  * 做一件事：在「赛博态」下往 body 尾部注入 5 个纯装饰 div：
  *   .hud-chrome  四角取景框 / 双色角光
@@ -32,7 +32,7 @@
   'use strict';
   if (w.SAPFEHudDecor) return;
 
-  var VERSION = '0.8.7c';
+  var VERSION = '0.8.7e';
   var CLS = ['hud-chrome', 'hud-scan', 'hud-band', 'hud-rail l', 'hud-rail r', 'hud-foot'];
   /* 图形层（永远注入）/ 文字层（config.text 控制） */
 
@@ -42,7 +42,7 @@
     text: false,
 
     /* 底部状态行：想换版本号改这里；<i class="hl"> 是洋红分隔点 */
-    foot: '<span>SAPFE // COCKPIT <i class="hl">·</i> SESSION 0.8.7c</span>' +
+    foot: '<span>SAPFE // COCKPIT <i class="hl">·</i> SESSION 0.8.7e</span>' +
           '<span>MODE TACTICAL <i class="hl">·</i> GRID 32 <i class="hl">·</i> LINK OK</span>',
     rails: {
       l: '<span>NEURAL MESH</span><span>0x08F2</span>',

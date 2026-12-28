@@ -1,6 +1,6 @@
 {
   "name": "sapfe",
-  "version": "0.8.7c",
+  "version": "0.8.7e",
   "private": true,
   "description": "SAPfe 验证网：build + smoke + token_guard",
   "scripts": {

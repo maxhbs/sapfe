@@ -2165,3 +2165,256 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 }
 :root.cyber:not(.light) .ckp-cap::after, :root.hud:not(.light) .ckp-cap::after,
 :root.cyber:not(.light) .ckp-chip::after, :root.hud:not(.light) .ckp-chip::after{content:none!important;background:none!important}
+
+/* ==================== §C21 条目命中 / 悬停框统一（变量收口，可复用） ====================
+   只收拢「商务黑统一、赛博内部出现多种变式」的两类条目反馈，不改设计方向、不碰基线与 JS：
+     · ① 命中框 .search-hit → 统一 2px 荧光外框 + 蓝底（赛博薄荷绿，无内晕）
+     · ② 条目悬停 hover   → 统一 1px 环 + 两层外光（无内晕，业务色 --c 优先、兜底薄荷绿）
+   复用：全部参数集中在下方 --cyber-* 变量，后续若要改标准只改这几行，全站同类条目一起生效。
+        切角 / 战损 / CRT 噪点扫描 / 故障偏移 / 模块色霓虹 / 启动页一律不动。
+   ==================================================================================== */
+:root.cyber:not(.light), :root.hud:not(.light){
+  --cyber-hit-color:var(--accent-blue);
+  --cyber-hit-bg:rgba(78,245,192,.18);
+  --cyber-hit-shadow:0 0 0 2px color-mix(in srgb,var(--cyber-hit-color) 28%,transparent),var(--shadow-md);
+  --cyber-entry-hover-border:color-mix(in srgb,var(--c,var(--accent-blue)) 58%,transparent);
+  --cyber-entry-hover-ring:0 0 0 1px color-mix(in srgb,var(--c,var(--accent-blue)) 38%,transparent);
+  --cyber-entry-hover-glow:
+    drop-shadow(0 0 16px color-mix(in srgb,var(--c,var(--accent-blue)) 40%,transparent))
+    drop-shadow(0 0 34px color-mix(in srgb,var(--c,var(--accent-blue)) 18%,transparent));
+}
+/* ① 命中框：压过 §C20 第 2 条的静态 inset 内描边，让 2px 外框 + 蓝底在标准/宽版/RA 三处一致生效 */
+:root.cyber:not(.light) .detail-panel .search-hit, :root.hud:not(.light) .detail-panel .search-hit,
+:root.cyber:not(.light) .section-content .search-hit, :root.hud:not(.light) .section-content .search-hit{
+  background:var(--cyber-hit-bg)!important;
+  border-color:var(--cyber-hit-color)!important;
+  box-shadow:var(--cyber-hit-shadow)!important;
+}
+/* ② 条目悬停：标准 Codex / RA 报告 / 宽版步骤卡·列表行·辐射节点统一为同一套两层外光，无内晕 */
+:root.cyber:not(.light) :is(.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node,.scn-build-card):hover,
+:root.hud:not(.light) :is(.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node,.scn-build-card):hover{
+  border-color:var(--cyber-entry-hover-border)!important;
+  background:var(--sel-bg-dark)!important;
+  box-shadow:var(--cyber-entry-hover-ring)!important;
+  filter:var(--cyber-entry-hover-glow)!important;
+}
+
+/* ==================== §C22 战损切角分档统一（两档卡片 + 收小面板） ====================
+   后置覆盖 §C20 第 14 条，不动原规则；参数集中在 --cyber-cut-* 变量，改一次全档生效。
+     · 模块/场景档 8px：主页 .ckp-cap / .ckp-chip + Atlas .module-card
+     · 条目档 6px：标准 Codex .item-card / RA .ra-report-item / 宽版 .scn-step·.scn-list-row·.scn-hub-node
+       （不按条目高度区分，条目一律 6px）
+     · 面板级：右上大崩边 40 → 22，右下 16~40 → 16~22，上下有别但不夸张；避让按钮的切角同步收小
+   其余战损（左缘竖管线）、CRT、霓虹、选中态、基线与 JS 一律不动。
+   ==================================================================================== */
+:root.cyber:not(.light), :root.hud:not(.light){
+  --cyber-cut-module:8px;
+  --cyber-cut-entry:6px;
+  --cyber-cut-panel-tr:22px;  /* 面板右上 */
+  --cyber-cut-panel-br:16px;  /* 面板右下 */
+}
+/* 模块/场景档：8px 右下 */
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card),
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card){
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cyber-cut-module)),calc(100% - var(--cyber-cut-module)) 100%,0 100%)!important;
+}
+/* 条目档：6px 右下（含原本无切角的 RA / 宽版步骤卡） */
+:root.cyber:not(.light) :is(.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node),
+:root.hud:not(.light) :is(.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node){
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cyber-cut-entry)),calc(100% - var(--cyber-cut-entry)) 100%,0 100%)!important;
+}
+/* 面板级：右上 22 / 右下 16，上下有别、不再过大 */
+:root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.hud:not(.light) .ckp-zone:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.cyber:not(.light) .atlas-graph-wrap, :root.hud:not(.light) .atlas-graph-wrap{
+  clip-path:polygon(0 0,calc(100% - var(--cyber-cut-panel-tr)) 0,100% var(--cyber-cut-panel-tr),100% calc(100% - var(--cyber-cut-panel-br)),calc(100% - var(--cyber-cut-panel-br)) 100%,0 100%)!important;
+}
+/* 避让按钮的面板大切角收小到 22 */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan),
+:root.cyber:not(.light) .detail-panel, :root.hud:not(.light) .detail-panel{
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cyber-cut-panel-tr)),calc(100% - var(--cyber-cut-panel-tr)) 100%,0 100%)!important;
+}
+:root.cyber:not(.light) .radar-view, :root.hud:not(.light) .radar-view{
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cyber-cut-panel-br)),calc(100% - var(--cyber-cut-panel-br)) 100%,0 100%)!important;
+}
+
+/* ==================== §C23 战损差异化分布（错落、非统一贴花） ====================
+   按每块面板空间余量各挑一种元素、各放一处，不做全站统一；全部后置覆盖，
+   复用 §C20 已清空的 ::before(左缘管线) / ::after(空) 与 clip-path，不动基线 / JS。
+     · A 断一格：左缘竖管线普遍铺，断口按面板错开、不排成一条线
+     · 铆钉      ：.ckp-modulemap 左下（下方不打紧）
+     · 两级阶梯  ：.ckp-datahealth 右上（下方挤，只试上面；阶梯坡口）
+     · 细划痕    ：.ckp-attention 右下（还好）
+     · C 单角 L 角标：.ckp-tagtags 右上（该处无切角，不与切角冲突）
+   Radar Scan 透明无框特例排除。
+   ==================================================================================== */
+/* —— A 断一格：左缘竖管线用 mask 挖断一小截，各面板断口位置错开 —— */
+:root.cyber:not(.light) .ckp-modulemap::before, :root.hud:not(.light) .ckp-modulemap::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 0 30%,transparent 30% 32%,#000 32% 100%);
+  mask-image:linear-gradient(180deg,#000 0 30%,transparent 30% 32%,#000 32% 100%);
+}
+:root.cyber:not(.light) .ckp-datahealth::before, :root.hud:not(.light) .ckp-datahealth::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 0 55%,transparent 55% 57%,#000 57% 100%);
+  mask-image:linear-gradient(180deg,#000 0 55%,transparent 55% 57%,#000 57% 100%);
+}
+:root.cyber:not(.light) .ckp-attention::before, :root.hud:not(.light) .ckp-attention::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 0 68%,transparent 68% 70%,#000 70% 100%);
+  mask-image:linear-gradient(180deg,#000 0 68%,transparent 68% 70%,#000 70% 100%);
+}
+:root.cyber:not(.light) .ckp-tagtags::before, :root.hud:not(.light) .ckp-tagtags::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 0 24%,transparent 24% 26%,#000 26% 100%);
+  mask-image:linear-gradient(180deg,#000 0 24%,transparent 24% 26%,#000 26% 100%);
+}
+/* —— 铆钉：Module Map 左下 3 颗螺柱点 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;left:14px;bottom:11px;width:52px;height:10px;
+  background:
+    radial-gradient(circle 2.4px at 5px 5px,rgba(196,255,236,.80) 0 40%,rgba(78,245,192,.35) 42% 100%,transparent 100%),
+    radial-gradient(circle 2.4px at 21px 5px,rgba(196,255,236,.80) 0 40%,rgba(78,245,192,.35) 42% 100%,transparent 100%),
+    radial-gradient(circle 2.4px at 37px 5px,rgba(196,255,236,.80) 0 40%,rgba(78,245,192,.35) 42% 100%,transparent 100%)!important;
+  filter:drop-shadow(0 0 2px rgba(78,245,192,.55))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— 两级阶梯坡口：Meta Stats 右上（覆写 §C22 面板级单斜切） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags){
+  clip-path:polygon(0 0,calc(100% - 22px) 0,calc(100% - 22px) 5px,calc(100% - 11px) 5px,calc(100% - 11px) 11px,100% 11px,100% calc(100% - var(--cyber-cut-panel-br)),calc(100% - var(--cyber-cut-panel-br)) 100%,0 100%)!important;
+}
+/* —— 细划痕：Attention 右下 2 道斜痕 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;right:14px;bottom:10px;width:60px;height:28px;
+  background:
+    linear-gradient(118deg,transparent 0 45%,rgba(196,255,236,.36) 45% 46%,transparent 46%) 0 0/100% 100% no-repeat,
+    linear-gradient(118deg,transparent 0 62%,rgba(78,245,192,.26) 62% 62.8%,transparent 62.8%) 0 0/100% 100% no-repeat!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— C 单角 L 形荧光角标：Scenario Tag 右上（无切角处，不与切角冲突） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;right:0;top:0;width:14px;height:14px;
+  border-top:2px solid rgba(78,245,192,.95)!important;border-right:2px solid rgba(78,245,192,.95)!important;
+  filter:drop-shadow(0 0 4px rgba(78,245,192,.9))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C24 切角大收 + 特色战损加强（2026-12-28） ====================
+   口径改变：全站赛博切角几乎全收，只在主页面板留两处——Meta Stats 右上（加大 40px）、
+   Scenario Tag 右下（16px）；Attention / Module Map 与所有条目 / 模块 / 场景卡一律不切角。
+   后置覆盖 §C20/§C22/§C23 的 clip-path，不动 .hud-chrome::before 伪元素四角刻线，
+   不动 A 断一格（左缘管线 mask）、C 单角 L 角标、CRT、霓虹、基线 / JS。
+   ==================================================================================== */
+/* —— ① 全站赛博切角清空（面板级，压过 §C22/§C23 高特异性） —— */
+:root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.hud:not(.light) .ckp-zone:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan),
+/* —— 卡片级 + 其它容器 —— */
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card,.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node,.detail-panel,.radar-view,.atlas-graph-wrap,.loader-modal),
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card,.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node,.detail-panel,.radar-view,.atlas-graph-wrap,.loader-modal){
+  clip-path:none!important;
+}
+/* —— ② 只留两处：Meta Stats 右上加大 40px（右下不切）、Scenario Tag 右下 16px —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags){
+  clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)!important;
+}
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan){
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)!important;
+}
+/* —— ③ 特色战损加强：Module Map 左下铆钉（带金属高光环，更明显） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;left:14px;bottom:12px;width:64px;height:14px;
+  background:
+    radial-gradient(circle 3px at 6px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),
+    radial-gradient(circle 3px at 26px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),
+    radial-gradient(circle 3px at 46px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%)!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.95))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ④ 特色战损加强：Attention 右下细划痕（3 道斜痕，更亮更长） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;right:14px;bottom:10px;width:84px;height:38px;
+  background:
+    linear-gradient(118deg,transparent 0 43%,rgba(196,255,236,.62) 43% 44.2%,transparent 44.2%) 0 0/100% 100% no-repeat,
+    linear-gradient(118deg,transparent 0 58%,rgba(78,245,192,.50) 58% 58.9%,transparent 58.9%) 0 0/100% 100% no-repeat,
+    linear-gradient(118deg,transparent 0 72%,rgba(196,255,236,.38) 72% 72.8%,transparent 72.8%) 0 0/100% 100% no-repeat!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* ==================== §C25 切角重排 + 划痕移位打散（2026-12-28） ====================
+   后置覆盖 §C24，不动基线 / JS / A 断一格 / 铆钉 / C 角标 / CRT / 霓虹：
+     · Meta Stats 右上   → 两级阶梯切角（48px，大）
+     · Attention 右上    → 普通平切角（32px，小；与 Meta 约 3:2），撤掉划痕
+     · Scenario Tag      → 无切角（右下全屏按钮避让），右上放划痕（打散不平行）
+     · 修 §C23 遗留：.ckp-tagtags::after 的 width/height:14px 与 2px 边框未清，
+       被 §C25 的 inset:0 挤到左上角变成「小正方形框」，且把右上划痕裁没；
+       这里补 width:auto / height:auto / border:0，让角标与 4 道划痕回右上。
+   ==================================================================================== */
+/* —— Meta Stats 右上：两级阶梯切角（48px 宽 / 20px 高，覆写 §C24 平切） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags){
+  clip-path:polygon(0 0,calc(100% - 48px) 0,calc(100% - 48px) 8px,calc(100% - 26px) 8px,calc(100% - 26px) 20px,100% 20px,100% 100%,0 100%)!important;
+}
+/* —— Attention 右上：普通平切角 32px（与 Meta 48px 约 3:2），撤掉右下划痕 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan){
+  clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%)!important;
+}
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after{
+  content:none!important;background:none!important;
+}
+/* —— Scenario Tag：右下不切角（避让全屏按钮），右上划痕（角度/长度错开，不平行） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan){
+  clip-path:none!important;
+}
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    /* C 单角 L 角标：贴最右上 14px */
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
+    /* 划痕：右上偏内，4 道角度/长度/位置各错开，不平行 */
+    linear-gradient(124deg,transparent 0 41%,rgba(196,255,236,.58) 41% 42%,transparent 42%) calc(100% - 96px) 9px/72px 30px no-repeat,
+    linear-gradient(108deg,transparent 0 63%,rgba(78,245,192,.46) 63% 63.9%,transparent 63.9%) calc(100% - 88px) 8px/86px 24px no-repeat,
+    linear-gradient(135deg,transparent 0 29%,rgba(196,255,236,.34) 29% 29.8%,transparent 29.8%) calc(100% - 94px) 12px/56px 26px no-repeat,
+    linear-gradient(116deg,transparent 0 78%,rgba(78,245,192,.28) 78% 78.6%,transparent 78.6%) calc(100% - 100px) 10px/94px 22px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.7))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* ==================== §C26 切角/铆钉对调（2026-12-28） ====================
+   按用户口径，后置覆盖 §C25，不动基线 / JS / 深色主 :root：
+     · Meta Stats 右上：收掉阶梯切角（无切角），右上斜排 2 颗带高光环铆钉（左上→右下对角，与 Module Map 横排 3 颗方向/数量错开；清掉基线 ::after 的 L 形边框）
+     · Attention 右上：改两级阶梯切角（48px 宽 / 20px 高，从 Meta Stats 移来）
+   ==================================================================================== */
+/* —— Meta Stats 右上：无切角 —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags),
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags){
+  clip-path:none!important;
+}
+/* —— Meta Stats 右上：斜排 2 颗铆钉（左上→右下对角，与 Module Map 横排 3 颗错开；border:0 清掉基线 ::after 的 L 形边框；带金属高光环） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after,
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after{
+  content:""!important;position:absolute!important;right:12px;top:9px;left:auto!important;bottom:auto!important;width:32px;height:32px;border:0!important;opacity:1!important;
+  background:
+    radial-gradient(circle 3px at 7px 7px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%),
+    radial-gradient(circle 3px at 23px 23px,rgba(255,255,255,.95) 0 32%,rgba(196,255,236,.9) 34% 48%,rgba(78,245,192,.55) 50% 72%,rgba(11,15,20,.9) 74% 100%,transparent 100%)!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.95))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— Attention 右上：两级阶梯切角（48px 宽 / 20px 高，覆写 §C25 平切 32px） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan){
+  clip-path:polygon(0 0,calc(100% - 48px) 0,calc(100% - 48px) 8px,calc(100% - 26px) 8px,calc(100% - 26px) 20px,100% 20px,100% 100%,0 100%)!important;
+}
