@@ -1,12 +1,12 @@
 <div align="center">
 
-# <span style="color:#009DE0">SAPFE</span>
+# SAPFE
 
 **A Zero-Backend SAP Knowledge Graph, Architecture Governance & Diagnostics Workbench**
 
-[![Live Demo](https://shields.io)](https://github.io)
-[![Version](https://shields.io)](https://github.io)
-[![License: AGPL v3](https://shields.io)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-SAPFE-009DE0?style=flat-square)](https://maxhbs.github.io/sapfe)
+[![Version](https://img.shields.io/badge/License-AGPL_v3-blue.svg?style=flat-square)](https://maxhbs.github.io/sapfe)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg?style=flat-square)](LICENSE)
 
 *Distilling 20 years of SAP consulting architecture into a single-file, offline-capable HTML workbench.*
 
@@ -88,7 +88,7 @@ SAPFE covers a 23-module SAP landscape organized into 5 core domains. The **Core
 
 ## 🚀 Quick Start
 
-1. **Online:** Open the **[SAPFE Live Demo](https://github.io)** directly in any modern browser.
+1. **Online:** Open the **[SAPFE Live Demo](https://maxhbs.github.io/sapfe)** directly in any modern browser.
 2. **Offline / Local:** Download `index.html` from this repository and double-click to run locally.
 
 ---
