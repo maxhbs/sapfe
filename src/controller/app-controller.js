@@ -22,7 +22,7 @@
  */
 class AppController {
     constructor(e, o) {
-        this.model = e, this.view = o, this.currentView = "atlas", this.currentModule = null, this.currentSection = "ip", this.activeCategories = new Set(["core5"]), this.isSearchActive = !1, this.previousView = "cockpit", this.hoveredModule = null, this.lastHover = null, this.panelStack = [], this.atlasViewMode = "cards"
+        this.model = e, this.view = o, this.currentView = "atlas", this.currentModule = null, this.currentSection = "ip", this.activeCategories = new Set(k), this.isSearchActive = !1, this.previousView = "cockpit", this.hoveredModule = null, this.lastHover = null, this.panelStack = [], this.atlasViewMode = "cards"
     }
     /* Radar 视图判定的唯一边界：与既有 `this.currentView === "radar"` 严格等价。
        注意：#radarView 的 active class 可能与 currentView 漂移（例如 _performSearch
@@ -48,12 +48,6 @@ class AppController {
     init() {
         const e = this.model.getAllModules().length;
         this.view.renderHeader(e), this._bindHeaderEvents(), this._bindAtlasEvents(), this._bindPanelEvents(), this._bindThemeEvents(), this._bindCockpitEvents(), this._bindLayoutEvents(), this._restoreCockpitLayout(), this._bindResizeEvents();
-        // 全屏切换（Max 2026-09-04）：页面自身可进入真全屏，隐藏浏览器工具条
-        const fsBtn = document.getElementById("rdrFullscreen");
-        if (fsBtn) fsBtn.addEventListener("click", function() {
-            if (document.fullscreenElement) { document.exitFullscreen && document.exitFullscreen(); }
-            else { (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : document.documentElement.webkitRequestFullscreen(); }
-        });
         // Capturing-phase guard: block clicks from radarView from reaching Atlas/Cockpit handlers
         // But allow interactive radar elements (chips, cards, toggles, etc.) to work normally
         const radarInteractive = this._radarInteractiveSelectors();
@@ -78,7 +72,7 @@ class AppController {
     /* 快捷键（文档级只绑一次；_reRenderCurrent 会重建 header，不能绑在按钮上）：
        - Alt+S 聚焦搜索框（⌘/Ctrl + K 保留作备用）；Esc 退出搜索并还原视图
        - Alt+A 进入 Atlas / 折叠（同 #atlasLabel 点击）
-       - Alt+R Radar
+       - Alt+R 进 Scanner 并打开扫描对话框（同主页 Scan Now）
        - Alt+C 回主页（同 #logoIcon 点击：关详情面板 + 切回 cockpit）
        - Alt+T 主题三态循环（同 #themeToggle 点击）
        - Alt+L 打开 Loader（导入/载入弹窗）
@@ -112,8 +106,12 @@ class AppController {
                     return;
                 }
                 if (code === "KeyR") {
+                    /* 2026-12-30 用户改：Alt+R 不再只是「跳到雷达区」，改成与主页 Scan Now 同一个动作 ——
+                       进 Scanner 并直接把扫描对话框打开（要回看上次结果自己退出去就行）。 */
                     ev.preventDefault();
+                    try { if (window.RadarPanel && window.RadarPanel.state) window.RadarPanel.state.scanOpen = true } catch (_e) {}
                     this.switchView("radar");
+                    try { if (window.RadarPanel && window.RadarPanel.showScanner) window.RadarPanel.showScanner() } catch (_e) {}
                     return;
                 }
                 if (code === "KeyC") {
@@ -141,6 +139,49 @@ class AppController {
                     const hadValue = !!inp.value;
                     inp.blur();
                     if (hadValue) this.clearSearch();
+                    return;
+                }
+                // ESC 按「关闭箭头」语义关当前最上层浮层：Loader / Scanner 模态优先于详情面板。
+                // 统一走各自关闭按钮的正常路径，保证状态清理与点击 × 完全一致。
+                const loader = document.getElementById("loaderOverlay");
+                if (loader && loader.classList.contains("active")) {
+                    const x = loader.querySelector("#loaderCloseBtn");
+                    if (x) { ev.preventDefault(); x.click(); return; }
+                }
+                const scanner = document.getElementById("scannerOverlay");
+                if (scanner && scanner.classList.contains("active")) {
+                    const x = document.getElementById("rdrScanClose");
+                    if (x) { ev.preventDefault(); x.click(); return; }
+                }
+                const detail = document.getElementById("detailPanel");
+                if (detail && detail.classList.contains("open")) {
+                    ev.preventDefault();
+                    this.closePanel();
+                    return;
+                }
+            }
+            if (ev.key === "F3") {
+                // F3 = #panelBackBtn：有下钻栈回退一层，栈空则等同关闭详情面板（高优先级）。
+                // 无任何面板 / 弹窗打开且不在主页时，等同 #logoIcon 点击回主页；弹窗打开时不跳视图。
+                const detail = document.getElementById("detailPanel");
+                const back = document.getElementById("panelBackBtn");
+                if (detail && detail.classList.contains("open")) {
+                    ev.preventDefault();
+                    if (back) this.panelStack.length ? this._restorePreviousPanel() : this.closePanel();
+                    return;
+                }
+                const loader = document.getElementById("loaderOverlay");
+                const scanner = document.getElementById("scannerOverlay");
+                const overlayOpen = (loader && loader.classList.contains("active")) ||
+                    (scanner && scanner.classList.contains("active"));
+                if (overlayOpen) {
+                    ev.preventDefault();
+                    return;
+                }
+                if (this.currentView !== "cockpit") {
+                    ev.preventDefault();
+                    this.closePanel();
+                    this.switchView("cockpit");
                 }
             }
         });
@@ -176,6 +217,7 @@ class AppController {
         this.view.renderCockpit(this.model)
     }
     _renderAtlas() {
+        this._applyAtlasFit();
         // Obsidian 图模式下不重渲染卡片，改为重绑模块力导向图
         if (this.atlasViewMode === "graph") {
             this.view.renderAtlasGraph(this.model);
@@ -189,7 +231,7 @@ class AppController {
         if (this.currentView !== "atlas") {
             // 从其它视图进入：先展开并切到 Atlas
             const eg = document.getElementById("categoryGroup");
-            eg && (eg.classList.remove("atlas-collapsed"), eg.classList.add("atlas-expanded"), this.activeCategories = new Set(["core5"]));
+            eg && (eg.classList.remove("atlas-collapsed"), eg.classList.add("atlas-expanded"), this.activeCategories = new Set(k));
             this.switchView("atlas")
         }
         // data-mode("obsidian") 映射为内部状态("graph")，二者命名不同但语义一致
@@ -242,7 +284,7 @@ class AppController {
     }
     toggleAtlasExpand() {
         const e = document.getElementById("categoryGroup");
-        e && (e.classList.contains("atlas-expanded") ? (e.classList.remove("atlas-expanded"), e.classList.add("atlas-collapsed")) : (e.classList.remove("atlas-collapsed"), e.classList.add("atlas-expanded")), this.activeCategories = new Set(["core5"]), this._renderAtlas())
+        e && (e.classList.contains("atlas-expanded") ? (e.classList.remove("atlas-expanded"), e.classList.add("atlas-collapsed")) : (e.classList.remove("atlas-collapsed"), e.classList.add("atlas-expanded")), this.activeCategories = new Set(k), this._renderAtlas())
     }
     handleModuleClick(e) {
         var o, t;
@@ -462,7 +504,7 @@ class AppController {
             const d = document.getElementById("categoryGroup");
             if (this.currentView !== "atlas") {
                 // Navigate to Atlas from another view → ensure expanded
-                d && (d.classList.remove("atlas-collapsed"), d.classList.add("atlas-expanded"), this.activeCategories = new Set(["core5"]));
+                d && (d.classList.remove("atlas-collapsed"), d.classList.add("atlas-expanded"), this.activeCategories = new Set(k));
                 this.switchView("atlas")
             } else {
                 // Already in Atlas → toggle collapse/expand only
@@ -1083,13 +1125,111 @@ class AppController {
         }), this._applyLayoutPrefs())
     }
     _bindResizeEvents() {
+        this._initAtlasZoom();
         const e = () => {
             const o = document.getElementById("cardGridArea");
             if (!o) return;
             const t = q(o);
+            this._applyAtlasFit();
             this.view.setLastPositions(t), this.currentView === "atlas" && (this.hoveredModule && this.view.renderConnections(this.hoveredModule, this.model.moduleData, this.model.simpleIntegration), this.currentModule && this.view.renderConnections(this.currentModule, this.model.moduleData, this.model.simpleIntegration))
         };
         window.addEventListener("resize", e), window.visualViewport && window.visualViewport.addEventListener("resize", e)
+    }
+    _initAtlasZoom() {
+        if (this._atlasZoomInit) return;
+        this._atlasZoomInit = true;
+        const area = document.getElementById("cardGridArea");
+        if (!area) return;
+        const ctrl = document.createElement("div");
+        ctrl.className = "atlas-zoom-ctrl";
+        ctrl.innerHTML = '<button type="button" data-az="out" aria-label="Zoom out">\u2212</button><button type="button" data-az="fit" aria-label="Fit view">\u29bf</button><button type="button" data-az="in" aria-label="Zoom in">+</button>';
+        area.appendChild(ctrl);
+        ctrl.addEventListener("click", e => {
+            const b = e.target.closest("button[data-az]");
+            if (!b) return;
+            e.stopPropagation();
+            const k = b.dataset.az;
+            if (k === "fit") this._applyAtlasFit(true);
+            else this._setAtlasZoom(Math.max(.18, Math.min(1.6, this._atlasZoom * (k === "in" ? 1.35 : 1 / 1.35))));
+        });
+        const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        const mid = (a, b) => ({ x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 });
+        let pinch = null, pan = null;
+        area.addEventListener("touchstart", e => {
+            if (innerWidth > 900) return;
+            if (e.touches.length === 2) {
+                pinch = { d: dist(e.touches[0], e.touches[1]), z: this._atlasZoom, px: this._atlasPanX, py: this._atlasPanY, m: mid(e.touches[0], e.touches[1]) };
+                pan = null;
+            } else if (e.touches.length === 1) {
+                pan = { x: e.touches[0].clientX, y: e.touches[0].clientY, px: this._atlasPanX, py: this._atlasPanY, moved: false };
+            }
+        }, { passive: true });
+        area.addEventListener("touchmove", e => {
+            if (innerWidth > 900) return;
+            const ar = area.getBoundingClientRect();
+            if (e.touches.length === 2 && pinch) {
+                e.preventDefault();
+                const d = dist(e.touches[0], e.touches[1]), m = mid(e.touches[0], e.touches[1]);
+                const z = Math.max(.18, Math.min(1.6, pinch.z * d / pinch.d));
+                this._atlasPanX = pinch.px + (m.x - pinch.m.x) + (m.x - ar.left) * (1 - z / pinch.z);
+                this._atlasPanY = pinch.py + (m.y - pinch.m.y) + (m.y - ar.top) * (1 - z / pinch.z);
+                this._setAtlasZoom(z);
+            } else if (e.touches.length === 1 && pan) {
+                const dx = e.touches[0].clientX - pan.x, dy = e.touches[0].clientY - pan.y;
+                if (Math.abs(dx) > 6 || Math.abs(dy) > 6) pan.moved = true;
+                if (pan.moved) {
+                    e.preventDefault();
+                    this._atlasPanX = pan.px + dx;
+                    this._atlasPanY = pan.py + dy;
+                    this._applyAtlasTransform();
+                }
+            }
+        }, { passive: false });
+        area.addEventListener("touchend", e => {
+            if (e.touches.length < 2) pinch = null;
+            if (e.touches.length === 0) {
+                if (pan && pan.moved) {
+                    this._atlasSuppressClick = true;
+                    setTimeout(() => { this._atlasSuppressClick = false; }, 320);
+                }
+                pan = null;
+            }
+        }, { passive: true });
+        area.addEventListener("click", e => {
+            if (this._atlasSuppressClick) {
+                e.stopPropagation();
+                e.preventDefault();
+                this._atlasSuppressClick = false;
+            }
+        }, true);
+    }
+    _applyAtlasTransform() {
+        const st = document.getElementById("atlasStage");
+        if (!st) return;
+        st.style.setProperty("--atlas-zoom", String(this._atlasZoom || 1));
+        st.style.setProperty("--atlas-pan-x", (this._atlasPanX || 0) + "px");
+        st.style.setProperty("--atlas-pan-y", (this._atlasPanY || 0) + "px");
+    }
+    _setAtlasZoom(z) {
+        this._atlasZoom = z;
+        this._applyAtlasTransform();
+    }
+    _applyAtlasFit(full) {
+        if (innerWidth > 900) {
+            this._atlasZoom = 1;
+            this._atlasPanX = 0;
+            this._atlasPanY = 0;
+            this._applyAtlasTransform();
+            return;
+        }
+        const area = document.getElementById("cardGridArea");
+        const w = (area && area.clientWidth) || innerWidth, h = (area && area.clientHeight) || (innerHeight - 52);
+        this._atlasZoom = full
+            ? Math.max(.18, Math.min(1.2, Math.min(w / 1440, h / 830)))
+            : Math.max(.22, Math.min(1.2, Math.min(w / 1440 * 2.1, h / 830)));
+        this._atlasPanX = (w - 1440 * this._atlasZoom) / 2;
+        this._atlasPanY = (h - 830 * this._atlasZoom) / 2;
+        this._applyAtlasTransform();
     }
     showLoader(mode) {
         this._loaderMode = mode === "tag" ? "tag" : "data",

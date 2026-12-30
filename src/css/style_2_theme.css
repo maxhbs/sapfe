@@ -42,10 +42,22 @@
 }
 
 /* ---- 来源：sapfe-paper ---- */
-:root.light{--bg-primary: #EDE4CE;   --bg-secondary: #E4DAC1;   --bg-card: #F9F4E4;   --bg-hover: #E2D7BC;   --bg-header: rgba(239, 232, 214, 0.90);   --bg-panel: #F9F4E4;   --bg-panel-secondary: #F2EAD6;   --bg-card-elevated: rgba(252, 248, 238, 0.96);   --bg-raise: #FCF8EE;   --bg-glass: rgba(250, 246, 237, 0.62);   --bg-ambient: none;       --text-primary: #1B1913;   --text-secondary: #4E4636;   --text-muted: #6E6555;   --text-on-accent: #FBF7EC;   --on-highlight: #FBF7EC;       --border-color: #C0B18E;   --border-light: #D3C6A4;       --accent-blue: #8A2620;   --accent-blue-light: rgba(138, 38, 32, 0.12);   --num-highlight: #8A2620;   --c-num-hl: #8A2620;   --sel-color: #8A2620;   --sel-bg-dark: #1B1913;   --connection-badge-fill: #8A2620;   --connection-badge-stroke: #F8F3E5;   --flow-line: #8A2620;       --accent-green: #2E6B34;   --accent-purple: #6B3FA0;   --accent-orange: #8A5A00;   --accent-pink: #A03A6E;   --accent-cyan: #0F6B70;   --c-cornerstone: #9A6C14;          --shadow-sm: 0 1px 2px rgba(58, 46, 28, 0.08);   --shadow-md: 0 3px 10px rgba(58, 46, 28, 0.10);   --shadow-lg: 0 10px 26px rgba(58, 46, 28, 0.14);   --scn-entry-shadow: 0 1px 3px rgba(58, 46, 28, 0.10);   --ckp-cap-shadow: var(--shadow-md);       --bg-scrollbar: rgba(201, 188, 156, 0.45);   --bg-scrollbar-thumb: rgba(110, 101, 85, 0.32);   --bg-scrollbar-thumb-hover: rgba(110, 101, 85, 0.5);       --c-el-md: #4880C5;      --c-el-td: #8D7D2A;      --c-el-ra: #C35A91;      --c-scan-note: #8B7E3B;      --c-scan-note-primary: #917B08;      --c-grp-finance: #BB6569;      --c-grp-finance-primary: #F1333D;      --c-grp-industry: #B36783;      --c-grp-industry-primary: #E43D79;      --c-grp-logistics: #5A8868;      --c-grp-logistics-primary: #368E4F;      --c-grp-cloud: #7E7E7E;      --c-grp-cloud-primary: #7E7E7E;      --c-scn-impact-in: #8970BE;      --c-scn-impact-frosted: #AA714A;      --c-el-md-primary: #207DEF;      --c-el-td-primary: #917B08;      --c-el-ip-primary: #128E65;      --c-el-ra-primary: #E73391;}
+:root.light{--bg-primary: #EDE4CE;   --bg-secondary: #E4DAC1;   --bg-card: #F9F4E4;   --bg-hover: #E2D7BC;   --bg-header: rgba(239, 232, 214, 0.90);   --bg-panel: #F9F4E4;   --bg-panel-secondary: #F2EAD6;   --bg-card-elevated: rgba(252, 248, 238, 0.96);   --bg-raise: #FCF8EE;   --bg-glass: rgba(250, 246, 237, 0.62);   --bg-ambient: none;       --text-primary: #1B1913;   --text-secondary: #4E4636;   --text-muted: #6E6555;   --text-on-accent: #FBF7EC;   --on-highlight: #FBF7EC;       --border-color: #C0B18E;   --border-light: #D3C6A4;       --accent-blue: #8A2620;   --accent-blue-light: rgba(138, 38, 32, 0.12);   --num-highlight: #8A2620;   --c-num-hl: #8A2620;   --sel-color: #8A2620;   --sel-bg-dark: #1B1913;   --connection-badge-fill: #8A2620;   --connection-badge-stroke: #F8F3E5;   --flow-line: #8A2620;       --accent-green: #2E6B34;   --accent-purple: #6B3FA0;   --accent-orange: #8A5A00;   --accent-pink: #A03A6E;   --accent-cyan: #0F6B70;   --c-cornerstone: #9A6C14;          --shadow-sm: 0 1px 2px rgba(58, 46, 28, 0.08);   --shadow-md: 0 3px 10px rgba(58, 46, 28, 0.10);   --shadow-lg: 0 10px 26px rgba(58, 46, 28, 0.14);   --scn-entry-shadow: inset 0 1px 0 rgba(255,255,255,.70), 0 1px 3px rgba(58, 46, 28, 0.10);   --ckp-cap-shadow: var(--shadow-md);       --bg-scrollbar: rgba(201, 188, 156, 0.45);   --bg-scrollbar-thumb: rgba(110, 101, 85, 0.32);   --bg-scrollbar-thumb-hover: rgba(110, 101, 85, 0.5);       --c-scan-note: #8B7E3B;      --c-scan-note-primary: #917B08;
+  /* §C90（2026-12-30）素笺补齐两处「主色换了、配套色没换」：
+     ① Atlas Graph 连线/徽标：原先走 JS 里写死的商务黑蓝，纸面上是荧光蓝线 + 深黑圆点；
+        改墨褐低饱和（朱砂系外的中性暖褐，不与朱砂强调撞），徽标底改朱砂，数字沿用 --c-graph-badge-fg。
+     ② 商务黑蓝的配套软色：--accent-blue 早已换成朱砂 #8A2620，但下面这批 12%/20% 淡蓝、
+        深蓝、浅蓝文字、选中底、树形连接线仍是商务黑蓝，导致选中态/徽标/缩进线在纸面上泛蓝。
+        统一按朱砂同族重算，alpha 层级沿用原比例，只换色相不换浓淡。 */
+  --c-graph-edge-hi: rgba(96,76,48,.88); --c-graph-edge-mid: rgba(96,76,48,.58); --c-graph-edge-low: rgba(96,76,48,.38); --c-graph-badge-bg: #8A2620;
+  --accent-blue-soft: rgba(138,38,32,0.10); --accent-blue-strong: #6E1E19; --accent-blue-soft-text: #8A2620;
+  --pill-bg: rgba(138,38,32,0.10); --pill-count-bg: rgba(138,38,32,0.16);
+  --sel-color-soft: rgba(138,38,32,0.10); --c-line-l2: rgba(138,38,32,.45); --c-line-l3: rgba(138,38,32,.26);
+  --ckp-dot-empty: #B7A886; /* Module Map 空状态点：原 #313a44 近黑，纸面上过重；改中性暖褐，仍明显区别于实心彩点 */}
 :root.light header{border-bottom-color:transparent;   background-image:     linear-gradient(90deg,       transparent 0%,       color-mix(in srgb, var(--accent-blue) 62%, transparent) 28%,       color-mix(in srgb, var(--c-cornerstone) 58%, transparent) 72%,       transparent 100%),     linear-gradient(180deg,       color-mix(in srgb, var(--bg-primary) 98%, transparent),       color-mix(in srgb, var(--bg-primary) 88%, transparent));   background-repeat:no-repeat;   background-size:100% 1px, auto;   background-position:0 100%, 0 0;}
 :root.light .ckp-zone{background:color-mix(in srgb, var(--bg-card) 62%, transparent);}
-:root.light .ckp-el-card{background:color-mix(in srgb, var(--c) 30%, transparent);}
+/* 六要素胶囊浓度回商务黑基线 16%，与 .ckp-elbar 同档；文字色由 ColorDerive.sujian ink 档派生 */
+:root.light .ckp-el-card{background:color-mix(in srgb, var(--c) 16%, transparent);}
 
 /* ---- 来源：sapfe-skin-fullpower ---- */
 :root.hud{--fp-cyan:#22E0E8;   --fp-mag:#FF2E88;   --fp-vio:#6E5BFF;   --fp-ink:#0A0E13;}
@@ -82,29 +94,45 @@
 :root.hud:not(.light) .ckp-ring::after{background:var(--fp-ink);   box-shadow:inset 0 0 0 1px rgba(34,224,232,.22),inset 0 0 22px rgba(34,224,232,.10);}
 :root.hud:not(.light) header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;   background:linear-gradient(180deg,rgba(6,8,12,.26),rgba(6,8,12,.52));}
 :root.hud:not(.light) header{box-shadow:0 1px 0 rgba(34,224,232,.38),0 0 24px rgba(34,224,232,.16);}
-:root.hud:not(.light) .ckp-el-card{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 0 10px color-mix(in srgb,var(--c) 12%,transparent);}
+/* §C59：删除豆包遗留的 .ckp-el-card 单独描边——基线 .ckp-el-card 与 .ckp-elbar 声明逐字相同，
+   六要素四处统一走基线胶囊（无外框），见 §C51。 */
 
 /* ---- 来源：sapfe-skin-sujian ---- */
-:root.light .ckp-sbar{filter:saturate(.70) brightness(.97)}
+/* 状态条不过滤降饱和：一档状态色保持最高饱和/最强辨识（2026-12-29） */
 :root.light .ckp-cap-ct,
 :root.light .ckp-chip small{color:var(--text-secondary)}
-:root.light .ckp-el-card .ckp-el-nm{color:color-mix(in srgb,var(--c) 64%,#1B1913)!important}
-:root.light .ckp-el-ct{color:color-mix(in srgb,var(--text-secondary) 88%,#1B1913)}
-:root.light .ckp-cap{background:#FDFAF1;   border-right-color:#C9BA96;   border-bottom-color:#C9BA96;   border-left-color:#C9BA96;}
-:root.light .ckp-chip{background:#FDFAF1;   border-top-color:#C9BA96;   border-right-color:#C9BA96;   border-bottom-color:#C9BA96;}
+:root.light .ckp-el-card .ckp-el-nm{color:var(--c)!important}
+:root.light .ckp-el-ct{color:var(--text-secondary)}
+/* 模块/场景卡纸白底与三边中性色统一由纸色板 token 派生，不再各写一套 */
+:root.light .ckp-cap{background:var(--bg-card);   border-right-color:var(--border-color);   border-bottom-color:var(--border-color);   border-left-color:var(--border-color);}
+:root.light .ckp-chip{background:var(--bg-card);   border-top-color:var(--border-color);   border-right-color:var(--border-color);   border-bottom-color:var(--border-color);}
 
 /* ---- 来源：sapfe-087e ---- */
 :root.light header{background-image:          linear-gradient(180deg,       #F8F0DB 0%,       #F2E7CC 46%,       #E7D8B6 88%,       #E2D1AC 100%),          linear-gradient(90deg,       transparent 0%,       color-mix(in srgb, var(--accent-blue) 55%, transparent) 24%,       color-mix(in srgb, var(--c-cornerstone) 52%, transparent) 76%,       transparent 100%),     linear-gradient(90deg,       color-mix(in srgb, #1B1913 14%, transparent) 0%,       color-mix(in srgb, #1B1913 8%, transparent) 100%);   background-repeat:no-repeat;   background-size:auto, 100% 1px, 100% 1px;   background-position:0 0, 0 100%, 0 calc(100% - 3px);   border-bottom-color:transparent;   box-shadow:0 1px 0 rgba(154,108,20,.16), 0 8px 16px -12px rgba(58,46,28,.5);}
-:root.light .ckp-cfg-seg{color:#5C4406;   background-color:transparent;   box-shadow:inset 0 0 0 1px rgba(154,108,20,.30), inset 0 1px 0 rgba(255,255,255,.60);}
-:root.light .ckp-cfg-seg.cfg{background-image:linear-gradient(180deg,#F3E6C4,#E7D4A7)}
-:root.light .ckp-cfg-seg.enh{background-image:linear-gradient(180deg,#EBD9AE,#DCC492)}
-:root.light .ckp-cfg-seg{font-weight:var(--fw-bold)}
-:root.light{--c-lab-tcode:#164E8C;   --c-lab-tcode-bg:rgba(22,78,140,.12);}
-:root.light .ckp-ring{background:conic-gradient(from var(--ring-angle),     #9C2A22, #B87C18, #2F7A3A, #2C6470, #7A3A5E, #9C2A22);   box-shadow:     inset 0 0 0 1px rgba(27,25,19,.12),     inset 0 2px 3px rgba(255,255,255,.40),     inset 0 -2px 4px rgba(58,46,28,.18),     0 2px 6px rgba(58,46,28,.12);}
+/* 两基石 CFG/ENH：与商务黑基线同构——主页实底梯形、标准 Codex 14% 半透明标签；
+   素笺专属用宣纸浅金压印渐变（由 --c-cornerstone 混 --bg-card 派生，零硬编码），
+   字色由 --c-lab-cfg 与 --text-primary 45/55 混出深墨金，浅底对比 ≥7.2。 */
+:root.light .ckp-cfg-seg{color:color-mix(in srgb,var(--c-lab-cfg) 45%,var(--text-primary));   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-cornerstone) 32%,transparent), inset 0 1px 0 rgba(255,255,255,.60);   font-weight:var(--fw-bold)}
+:root.light .ckp-cfg-seg.cfg{background:linear-gradient(180deg,color-mix(in srgb,var(--c-cornerstone) 10%,var(--bg-card)) 0%,color-mix(in srgb,var(--c-cornerstone) 26%,var(--bg-card)) 100%)}
+:root.light .ckp-cfg-seg.enh{background:linear-gradient(180deg,color-mix(in srgb,var(--c-cornerstone) 17%,var(--bg-card)) 0%,color-mix(in srgb,var(--c-cornerstone) 32%,var(--bg-card)) 100%)}
+/* Label 4 项语义色由 SUJIAN_MAP 派生，底色统一由派生色 14% 生成，与字色同源 */
+:root.light{--c-lab-tcode-bg:color-mix(in srgb,var(--c-lab-tcode) 14%,transparent);   --c-lab-table-bg:color-mix(in srgb,var(--c-lab-table) 14%,transparent);   --c-lab-sub-bg:color-mix(in srgb,var(--c-lab-sub) 14%,transparent);   --c-lab-cfg-bg:color-mix(in srgb,var(--c-lab-cfg) 14%,transparent);}
+/* §C86（2026-12-30）素笺 Scan Now 环：状态色环 → 矿物彩虹。
+   §C8 原先把这个环的五连色从商务黑的审美色（蓝→紫→粉→橙→绿）换成了五个状态色
+   （new 红 / conflicted 黄 / ok 绿 / outdated 蓝 / unmatched 紫）。两个问题叠在一起：
+     1) 色相在色轮上不连续，conic-gradient 插值必须横跨整段色轮，插出黄绿、青、蓝紫这些
+        既不是状态色也不好看的中间色——这才是「不伦不类」的根因，不是饱和度问题；
+     2) 材质没换：仍留着商务黑的球面高光（inset 0 2px 3px 白 + inset 0 -2px 4px 暗边
+        + 0 2px 6px 投影），在纸底上读起来像一块塑料。
+   改为中国传统矿物颜料五连：花青 #3F6382 → 石绿 #5F8C6E → 藤黄 #C39A2E → 赭石 #B26B3C
+   → 朱砂 #A8402F → 回花青。色相重新连续，插值恢复自然；暖段与纸底同调，朱砂段接回
+   工具栏朱砂。球面高光撤掉，只留 1px 轮廓 + 顶部一道极淡纸光，环读起来是「印」不是「塑料」。
+   环宽 17px、中心孔 #FBF6E7、::after 孔洞阴影、--ring-angle 驱动方式全部未动。 */
+:root.light .ckp-ring{background:conic-gradient(from var(--ring-angle), #3F6382, #5F8C6E, #C39A2E, #B26B3C, #A8402F, #3F6382);   box-shadow:     inset 0 0 0 1px rgba(27,25,19,.14),     inset 0 1px 0 rgba(255,255,255,.30);}
 :root.light .ckp-ring::after{background:#FBF6E7;   box-shadow:inset 0 0 0 1px #C0B18E, inset 0 -6px 14px rgba(58,46,28,.06);}
 
 /* ---- 来源：sapfe-087f ---- */
-:root.light .ckp-zone-title{text-transform:uppercase;letter-spacing:.15em}
+/* 区块标题字距回商务黑基线 .8px（素笺旧 .15em 与基线不一致，且 uppercase 基线已有） */
 :root.cyber:not(.light) .ckp-ring-txt b, :root.hud:not(.light) .ckp-ring-txt b, :root.light .ckp-ring-txt b{font-size:16px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important}
 :root.hud:not(.light) .ckp-zone-head{padding-left:8px}
 
@@ -274,7 +302,6 @@
 :root.hud:not(.light) .ckp-chip{border-radius:2px;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
 :root.hud:not(.light) .ckp-sbar{border-radius:3px;overflow:hidden}
-:root.hud:not(.light) .ckp-el-card{border-radius:3px}
 
 /* 3.3 撤两条被判定「给错」的数线：标题下 132px 刻度尺 + 标题左竖标。
    想恢复：把下面两行的 content 改回 "" 即可（两处都是纯伪元素，不占位）。 */
@@ -350,45 +377,44 @@
 /* 3.10 素笺下的标准 Codex：面板原来是 1px 近黑硬边（商务黑继承来的），在纸底上太硬，
    改成「界栏 + 压印」的纸面处理。同样只动颜色/投影，不动尺寸内距。 */
 :root.light .detail-panel{
-  background:#F9F4E4;
-  border:1px solid #C9BA96;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.66),0 10px 26px rgba(58,46,28,.14);
+  background:var(--bg-card);
+  border:1px solid var(--border-color);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.66),var(--shadow-lg);
 }
 :root.light .detail-panel .panel-header{
-  background:#F2EAD6;
-  border-bottom:1px solid rgba(138,38,32,.28);
+  background:var(--bg-panel-secondary);
+  border-bottom:1px solid color-mix(in srgb,var(--accent-blue) 28%,transparent);
   box-shadow:0 1px 0 rgba(255,255,255,.62);
 }
 :root.light .detail-panel .panel-title{
-  color:#1B1913;
+  color:var(--text-primary);
   text-shadow:0 -.6px 0 rgba(27,25,19,.13),0 .6px 0 rgba(255,255,255,.9);
 }
 :root.light .detail-panel .item-card,
 :root.light .detail-panel .detail-sec{
-  background:#F3EBD8;
-  border-color:#C9BA96;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.70),0 1px 3px rgba(58,46,28,.10);
+  background:color-mix(in srgb,var(--bg-panel-secondary) 78%,var(--bg-card));
+  border-color:var(--border-color);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.70),var(--shadow-sm);
 }
 
 /* 3.11 素笺可读性补丁（只改颜色，不动尺寸/字重/位置）
    ① 选中态不再跳青柠绿：基线 --sel-lt-* 是青柠系（#EBF6DA 底 / #4B671E 字 / #7FBB1B 环），
       在纸底上一跳绿、字还发闷。改成朱砂浅底 + 深朱砂字 + 暖调描边，对比约 8。
    ② 弱字整体提一档（-text-muted 6E6555 → 5B5342），8~10px 的小字在纸底上才读得住。
-   ③ 状态条上的字改墨色：原来白字压饱和红/黄，两套主题都只有 1.1~1.3。
-   ④ CFG/ENH 签条改深褐字 + 一道白描边，压住柠檬黄底。 */
+   ③ 状态条字色回商务黑同构：走 --on-highlight 反白；七档状态色由 ColorDerive.sujian
+      seal 档派生，反白对比 ≥4.6（旧墨字压状态色仅 2.70–3.87，小字发糊）。
+   ④ 两基石 CFG/ENH 与基线同构：主页实底浅金压印、Codex 14% 半透明，字色同源派生，见上方 .ckp-cfg-seg。 */
 :root.light{
   --sel-lt-bg:#F0E2DA;
   --sel-lt-fg:#7C1F19;
   --sel-lt-ring:#B06E5B;
   --text-muted:#5B5342;
 }
-:root.light .ckp-sbar-txt{color:#1B1913!important}
-/* ⑤ 顶栏 Atlas / Radar 切换：选中胶囊原来是近白底 + 浅褐字（8px 级的小字 + 大
-      字距，实测 8.3 但视觉发虚）。改成与选中态同一语汇：纸红底 + 深朱砂字。 */
-:root.light .mode-switcher .category-group{background:#F0E2DA;border-color:#C0907C}
-:root.light .mode-switcher .category-label{color:#7C1F19}
-:root.light .mode-switcher .title-mode{color:#5B5342}
-:root.light .ckp-cfg-seg{color:#3A2A06}
+:root.light .ckp-sbar-txt{color:var(--on-highlight)!important}
+/* ⑤ 顶栏 Atlas / Radar 切换：与选中态同色源（--sel-lt-bg / --sel-lt-fg / --border-color） */
+:root.light .mode-switcher .category-group{background:var(--sel-lt-bg);border-color:var(--border-color)}
+:root.light .mode-switcher .category-label{color:var(--sel-lt-fg)}
+:root.light .mode-switcher .title-mode{color:var(--text-muted)}
 
 /* 3.12 赛博 banner：豆包 9 层背景原样保留（外链位图 → 本地内嵌 PNG，其余 8 层渐变遮罩/光晕/彩虹带/高光线不动）
    此前只留底图、丢了下面 8 层叠加，导致光束发糊、缺细线；本次只把第 1 层位图换成本地 data URI。 */
@@ -476,11 +502,6 @@
 }
 :root.hud:not(.light) .item-card-title{color:#EAF7FA}
 :root.hud:not(.light) .desc-text{color:#9FB4BD}
-:root.hud:not(.light) .tag-tcode,
-:root.hud:not(.light) .tag-table{
-  border:1px solid rgba(34,224,232,.24);
-  color:#BFEFF4;
-}
 :root.hud:not(.light) .section-block{border-color:rgba(34,224,232,.16)}
 
 /* 3.15 非主页视图的底纹：面板给一层 22px 仪表格线（叠在底色上、在子元素之下），
@@ -498,21 +519,23 @@
    var(--text-on-accent)，在商务黑里卡底会变深、白字成立；但素笺的 --text-on-accent
    是近白 #FBF7EC、卡底仍是纸白，白字压白底直接看不见；赛博的 --text-on-accent 反过来
    是深黑，压深底同样糊。两个主题各自钉死 hover 字色。 */
-:root.light .ckp-cap:hover .ckp-cap-ab{color:#7C1F19}
-:root.light .ckp-cap:hover .ckp-cap-ct{color:#5B5342;opacity:1}
+:root.light .ckp-cap:hover .ckp-cap-ab{color:var(--text-primary)}
+:root.light .ckp-cap:hover .ckp-cap-ct{color:var(--text-muted);opacity:1}
 :root.cyber:not(.light) .ckp-cap:hover .ckp-cap-ab,
 :root.hud:not(.light) .ckp-cap:hover .ckp-cap-ab{color:#EAFBFF}
 :root.cyber:not(.light) .ckp-cap:hover .ckp-cap-ct,
 :root.hud:not(.light) .ckp-cap:hover .ckp-cap-ct{color:#9FE8F0;opacity:1}
 
-/* 3.17 素笺里最后一批"看不清的小字"（9~11px，颜色是 JS 逐元素内联派生的元素语义色）。
-   不换色相：把元素色与墨色按 58/42 混一档，色相还在，对比从 1.0~1.5 提到 4.5 上下。 */
-:root.light .ckp-elbar-nm{color:color-mix(in srgb,var(--c,#8A2620) 42%,#1B1913)!important}
-:root.light .rdr-echip-abbr{color:color-mix(in srgb,var(--ec,#8A2620) 42%,#1B1913)!important}
-:root.light .pill-name{color:color-mix(in srgb,var(--pill-color,#8A2620) 42%,#1B1913)!important}
-:root.light .pill-count{color:#7C1F19}
-:root.light .scn-notes-body{color:color-mix(in srgb,var(--c-scan-note,#8B7E3B) 40%,#1B1913)!important}
-:root.light .avs-btn.active{color:#1B1913!important}
+/* 3.17 素笺 9~11px 小字：语义色已由 ColorDerive.sujian ink 档派生（纸底 ≥6.0），
+   字色直接走派生结果，不再各写一份 42%/40% 混墨；标注色按墨色混一档保住对比。 */
+:root.light .ckp-elbar-nm{color:var(--c)!important}
+:root.light .rdr-echip-abbr{color:var(--ec)!important}
+:root.light .pill-name{color:var(--pill-color)!important}
+:root.light .pill-count{color:var(--sel-lt-fg)}
+:root.light .scn-notes-body{color:var(--hdr-note-fg)!important}
+/* 滑块为朱砂实底（--accent-blue #8A2620），须用 --text-on-accent 反白；
+   旧 #1B1913!important 墨字压朱砂仅 1.99:1，已撤。 */
+:root.light .avs-btn.active{color:var(--text-on-accent)!important}
 :root.hud:not(.light) .ckp-cfg-seg{color:#120E02!important}
 :root.hud:not(.light) .ckp-cfg-seg{color:#120E02}
 /* ===== §3.18 补齐 Atlas 视图 + Tag Store 分组 + 两根箭头拉齐（问题来自用户逐条验收） ===== */
@@ -531,8 +554,8 @@
 :root.hud:not(.light) .detail-panel .back-btn,:root.hud:not(.light) .detail-panel .close-btn,
 :root.hud:not(.light) .back-btn,:root.hud:not(.light) .close-btn{color:#9FB3BE;border-color:rgba(34,224,232,.20);background:rgba(255,255,255,.04)}
 :root.hud:not(.light) .back-btn:hover,:root.hud:not(.light) .close-btn:hover{color:#E9ECF2;border-color:rgba(34,224,232,.42);background:rgba(34,224,232,.10)}
-:root.light .back-btn,:root.light .close-btn{color:#4A4234;border-color:#C0B18E;background:#F1E9D8}
-:root.light .back-btn:hover,:root.light .close-btn:hover{color:#1B1913;border-color:#8E7F60;background:#E7DCC4}
+:root.light .back-btn,:root.light .close-btn{color:var(--text-secondary);border-color:var(--border-color);background:var(--bg-panel-secondary)}
+:root.light .back-btn:hover,:root.light .close-btn:hover{color:var(--text-primary);border-color:color-mix(in srgb,var(--border-color) 80%,var(--text-primary));background:var(--bg-hover)}
 /* 18.3 Atlas 视图（图同上 .atlas-graph-wrap + canvas，右上角胶囊 .atlas-view-switch 含 Grid/Graph） */
 :root.hud:not(.light) .atlas-graph-wrap{background-color:#08080C;background-image:linear-gradient(rgba(34,224,232,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(34,224,232,.055) 1px,transparent 1px);background-size:22px 22px}
 :root.hud:not(.light) .atlas-view-switch{background:rgba(12,16,22,.92);border-color:rgba(34,224,232,.30);box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 0 0 1px rgba(34,224,232,.08)}
@@ -541,18 +564,18 @@
 :root.hud:not(.light) .atlas-view-switch .avs-btn.active{color:#04090B;background:#22E0E8;box-shadow:0 0 14px -4px rgba(34,224,232,.7)}
 :root.hud:not(.light) .atlas-graph-tip{background:#11161D;border-color:rgba(34,224,232,.22);color:#E9ECF2}
 :root.hud:not(.light) .atlas-graph-hint{color:#8FA0AC;letter-spacing:.06em}
-:root.light .atlas-graph-wrap{background-color:#EFE7D6;background-image:linear-gradient(rgba(27,25,19,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(27,25,19,.055) 1px,transparent 1px);background-size:22px 22px}
-:root.light .atlas-view-switch{background:rgba(249,244,228,.94);border-color:#C0B18E;box-shadow:inset 0 1px 2px rgba(60,47,32,.10),0 1px 3px rgba(60,47,32,.10)}
-:root.light .atlas-view-switch .avs-btn{color:#5B5342}
-:root.light .atlas-view-switch .avs-btn:hover{color:#1B1913}
-:root.light .atlas-view-switch .avs-btn.active{color:#FBF7EC}
-:root.light .atlas-graph-tip{background:#F9F4E4;border-color:#C0B18E;color:#1B1913}
-:root.light .atlas-graph-hint{color:#6B6250}
+:root.light .atlas-graph-wrap{background-color:var(--bg-panel-secondary);background-image:linear-gradient(rgba(27,25,19,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(27,25,19,.055) 1px,transparent 1px);background-size:22px 22px}
+:root.light .atlas-view-switch{background:color-mix(in srgb,var(--bg-card) 94%,transparent);border-color:var(--border-color);box-shadow:var(--shadow-sm)}
+:root.light .atlas-view-switch .avs-btn{color:var(--text-muted)}
+:root.light .atlas-view-switch .avs-btn:hover{color:var(--text-primary)}
+:root.light .atlas-view-switch .avs-btn.active{color:var(--text-on-accent)}
+:root.light .atlas-graph-tip{background:var(--bg-card);border-color:var(--border-color);color:var(--text-primary)}
+:root.light .atlas-graph-hint{color:var(--text-muted)}
 /* 18.4 Tag Store 分组外框：基线 .all-scn-group 本身无边界，赛博的深底 + 网格线让它散架 */
 :root.hud:not(.light) .all-scn-group-h{color:#CFE9EE;letter-spacing:.08em}
 :root.hud:not(.light) .all-scn-gcount{color:#8FA0AC}
-:root.light .all-scn-group-h{color:#3A3427}
-:root.light .all-scn-gcount{color:#6B6250}
+:root.light .all-scn-group-h{color:var(--text-secondary)}
+:root.light .all-scn-gcount{color:var(--text-muted)}
 
 /* 3.19 实底强调件上的字用深色（青 #22E0E8 底上压白字只有 1.6:1）。--text-on-accent 保持白，
    因为它还兼着「压深底」的用途（雷达环中心 .ckp-ring-txt b 就是压 .ckp-ring::after 的深圆）。 */
@@ -565,7 +588,7 @@
 :root.hud:not(.light) .loader-btn-primary{color:var(--on-accent-solid)}
 /* 场景/标签卡在纯黑底上几乎看不见：抬一档底色 + 一条极细青边，保住"卡片"存在感 */
 :root.hud:not(.light) .ckp-chip{background:#11141C;border-top-color:#1E2A31;border-right-color:#1E2A31;border-bottom-color:#1E2A31}
-:root.light .ckp-chip{box-shadow:0 1px 2px rgba(60,47,32,.07)}
+:root.light .ckp-chip{box-shadow:var(--ckp-cap-shadow)}
 
 /* ===== §3.20 赛博朋克形制：非主页视图补齐同一套"仪表盘"语汇 =====
    只用 background-image 画四角 L 刻线 + inset 内发光（不用 clip-path / 不用绝对定位伪元素，
@@ -583,8 +606,8 @@
   box-shadow:inset 0 0 44px -22px rgba(34,224,232,.35),inset 0 0 0 1px rgba(34,224,232,.07);
   border-color:#1E2A31;
 }
-/* Radar 表头：基线是中性灰底，赛博下拉成深青玻璃 + 青色大写表头 */
-:root.hud:not(.light) .rdr-tbl thead th{background:#0D1218;color:#7FB3BD;border-bottom:1px solid rgba(34,224,232,.22);letter-spacing:.06em;text-transform:uppercase}
+/* Radar 表头：基线是中性灰底 + 首字母大写；§C71 撤赛博 .06em 字间距与全大写（ELEMENT/MODULE/LEVEL 超列宽），回正常字间距 */
+:root.hud:not(.light) .rdr-tbl thead th{background:#0D1218;color:#7FB3BD;border-bottom:1px solid rgba(34,224,232,.22);letter-spacing:normal;text-transform:none}
 :root.hud:not(.light) .rdr-tbl tbody tr:hover td{background:rgba(34,224,232,.055)}
 :root.hud:not(.light) .rdr-tbl tbody td{border-bottom-color:rgba(34,224,232,.08)}
 /* 面板抬头：底部一条青光分隔 + 标题字距，让 Codex / Tag Store 与主页同一精度 */
@@ -649,15 +672,16 @@
    做法照账册，不照网页表格：表头压印底 + 朱砂细线压边，行间淡格 + 极淡的偶数行底色。
    注意：基线 .rdr-tbl td 本来就有 1px border（--border-color），这里只是把颜色/底色调准，不加第二条线。 */
 :root.light .rdr-tbl thead th{
-  background:#F2EAD6!important;
-  border-color:rgba(192,177,142,.95)!important;
-  box-shadow:inset 0 -1px 0 rgba(138,38,32,.20)!important;
+  background:var(--hdr-note-bg)!important;
+  color:var(--hdr-note-fg)!important;
+  border-color:var(--hdr-note-line)!important;
+  box-shadow:var(--hdr-note-shadow)!important;
 }
-:root.light .rdr-tbl td{border-color:rgba(192,177,142,.58)!important}
+:root.light .rdr-tbl td{border-color:color-mix(in srgb,var(--border-color) 58%,transparent)!important}
 :root.light .rdr-tbl tbody tr:nth-child(even) td{background:rgba(199,183,150,.085)}
 /* Tag Store 的分组框：赛博那边已有同语汇（§3.18），素笺这里补一条纸线 */
-:root.light .all-scn-group{border:1px solid rgba(192,177,142,.72);border-radius:6px}
-:root.light .all-scn-group-h{border-bottom:1px solid rgba(138,38,32,.20)}
+:root.light .all-scn-group{border:1px solid var(--border-color);border-radius:var(--radius-sm)}
+:root.light .all-scn-group-h{border-bottom:1px solid color-mix(in srgb,var(--accent-blue) 20%,transparent)}
 
 /* 3.26 状态点压饱和：Module Map 卡内的彩点是元素色，靠 JS 内联给色，
    主题层改不到色值，但可以用 filter 整体降饱和——不影响布局尺寸。 */
@@ -682,28 +706,24 @@
   box-shadow:var(--scn-entry-shadow);
 }
 
-/* 3.29 【修】Comparison 场景（Strategy Group 那张矩阵）的表头与差异格（素笺）。
-   现象一：行头/列头是一片灰。根因是表头取 var(--wide-header)=var(--c-grp-cloud)
-   = #8d8d8d，那是配暗色底的 IBM 灰；压在米黄纸上像贴了补丁。
-   现象二：差异格 --mx-diff-bg 是 color-mix(--c-scan-note 30%) 的土黄，
-   宣纸本身淡黄，淡黄底上压土黄，几乎分不出来。
-   修法：表头按纸册语汇 = 纸色底 + 朱砂下边线（与 Radar 表头同一套）；
-   差异格改用**淡墨填格**——界栏里标格用淡墨，不用黄，黄在宣纸上没有对比度。
+/* 3.29 【修】Comparison 场景（Strategy Group 那张矩阵）的表头与差异格（素笺，2026-12-29 二校）。
+   表头：纸色底与单元格容器 #E2D7BC 只差 1.19:1，且字色比内容字更淡，表头/单元格糊成一片；
+   改为淡墨纸褐（--bg-secondary 60% 混 --text-muted）+ 深墨字，与 Radar 表头同一套，
+   对标商务黑磨砂灰表头的分层作用，色相仍走纸褐不贴灰补丁。
+   差异格：推翻旧「淡墨填格 + 左侧 2px 朱线」——竖线不是用户要的语汇，
+   改为纸底淡朱填格（--accent-blue 32% 混 --bg-card），纯靠颜色区分差异格，深墨字压住。
    作用域全部锁在 .scn-matrix 内，不动全局 --wide-header，
    因为那个 token 还被 .rdr-ftbl 的特定列当"刻意灰列"用着，动它会误伤。 */
-:root.light{ --mx-diff-bg:rgba(58,52,44,.13); }
+:root.light{ --mx-diff-bg:color-mix(in srgb,var(--accent-blue) 32%,var(--bg-card)); }
 :root.light .scn-matrix thead th,
 :root.light .scn-matrix .scn-mrow-h,
 :root.light .scn-mx-corner{
-  background:#F2EAD6;
-  color:#3B3428;
-  border-bottom:1px solid rgba(138,38,32,.26);
+  background:color-mix(in srgb,var(--bg-secondary) 60%,var(--text-muted));
+  color:var(--text-primary);
+  border-bottom:1px solid color-mix(in srgb,var(--accent-blue) 32%,transparent);
 }
-/* 差异格自身再补两条：深墨字压住底色，左侧一条朱砂细线当"朱笔点格"。
-   这样强调靠"加深 + 一条朱线"，而不是靠朱红铺面——17/30 格铺朱就成了满表圈红。 */
 :root.light .scn-matrix td.scn-mx-diff{
-  color:#2A2418;
-  box-shadow:inset 2px 0 0 rgba(138,38,32,.45);
+  color:var(--text-primary);
 }
 
 /* ===== SAPFE banner：山脊 + 太阳 =====
@@ -793,8 +813,16 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
     repeating-linear-gradient(90deg, rgba(78,245,192,.045) 1px, transparent 1px 288px),
     radial-gradient(140% 100% at 50% 45%, transparent 56%, rgba(0,0,0,.55) 100%);
 
-  /* 字：荧光屏的白绿 */
-  --text-primary:#CFFAEB; --text-secondary:#6F9E90; --text-muted:#4E7568;
+  /* 字：荧光屏的白绿 → §C77 去青（2026-12-30）
+     原样三档全落在 H159-163 同一青绿色相，chroma 43/55/46，只差明度不差色相，
+     眼睛读到的是一整片绿、深浅不同——这是主页"还绿"的唯一大源（弱字 62 处、次级 35 处）。
+     现把 chroma 压到 7/10/8（≈商务黑主字 #E6EDF3 的 13/255 更收敛），
+     色相统一收到 H165-171 近乎中性，三档只按明度分层：
+       primary  L.931 CR16.5   ┐ 26 点大跳 —— 主/次必须一眼分开
+       secondary L.671 CR8.5   ┘
+       muted    L.612 CR7.1     6 点小跳 —— 第三档只退半档，不塌成虚字
+     明度节奏与商务黑 #E6EDF3/#A3ADB9/#95A0AC（92/68/63）同构，只是把 H 从 210 蓝收到 165 青。 */
+  --text-primary:#F1F7F5; --text-secondary:#A9B4B1; --text-muted:#8F9794;
   --border-color:#1A342D; --border-light:#0F231E;
 
   /* 信号色 */
@@ -813,29 +841,27 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 
   --shadow-sm:none; --shadow-md:inset 0 0 0 1px rgba(78,245,192,.10);
   --shadow-lg:inset 0 0 0 1px rgba(78,245,192,.16);
-  --ckp-cap-shadow:inset 0 0 0 1px rgba(78,245,192,.07);
-  --scn-entry-shadow:inset 0 0 0 1px rgba(78,245,192,.09);
-  --mx-hdr-shadow:inset 0 -1px 0 #1A342D;
-  --radius-sm:2px;
+  /* §C70 凸起回商务黑口径：白色 8% 顶高光 + 黑影，不靠绿、无光晕；
+     模块/场景底 --cyber-card-bg 用中性蓝灰黑 #242B34（与商务黑卡片同值，比面板底 #151A20 亮一档），
+     条目 #2B333D 再亮一档；绿只留顶彩条、青角标与点阵点缀，不铺卡底 */
+  --ckp-cap-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.5);
+  --scn-entry-shadow:0 2px 6px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  --cyber-card-bg:#242B34;
+  --cyber-hdr-bg:#275144;
+  --mx-hdr-shadow:inset 0 1px 0 rgba(78,245,192,.30),0 -2px 8px rgba(0,0,0,.35);
+  --radius-sm:0;
 
   --pill-bg:rgba(78,245,192,.08); --pill-count-bg:rgba(78,245,192,.16);
   --c-num-hl:#4EF5C0; --c-line-l2:rgba(78,245,192,.50); --c-line-l3:rgba(78,245,192,.24);
   --c-cornerstone:#D9A93A; --c-scan-note-primary:#FFD166; --c-scan-note:#B39A4E;
   --c-graph-label-stroke:#05090A; --flow-line:#4EF5C0; --c-tag-chip:#4EF5C0;
+  --c-graph-edge-hi:rgba(78,245,192,.88); --c-graph-edge-mid:rgba(78,245,192,.50); --c-graph-edge-low:rgba(78,245,192,.22); --c-graph-badge-bg:rgba(4,16,12,.96); /* §C90 连线改青绿；原商务黑蓝在青绿体系里发灰 */
   --connection-badge-fill:#0B1714; --connection-badge-stroke:rgba(78,245,192,.22);
-  /* 状态语义：只有 New 用洋红，其余琥珀 / 荧光 / 降噪灰绿 */
-  --c-st-unmatched:#9C7BFF; --c-st-new:#E02864; --c-st-missing:#FFA23A;
-  --c-st-conflicted:#FFD166; --c-st-outdated:#6FB6D8; --c-st-ok:#4EF5C0; --c-st-unscanned:#46685E;
+  /* 状态语义 / 六要素 / 模块组 / 场景 / 模块 / Label：§C53 起不再写死 hex，
+     全部由 main.js CYBER_MAP 调用 ColorDerive.cyber(商务黑真源, tier) 运行期派生注入。
+     CSS 继承商务黑 :root 真源作 JS 失效兜底；信号色族与机柜环境色仍为本段自足例外色。 */
   --scan-grad-pink:#E02864;
   --scan-green:#4EF5C0; --scan-green-tint:rgba(78,245,192,.10);
-
-  /* 对象色：色相不动，统一压进"暗房发光"亮度带，给主信号色让位 */
-  --c-el-os-primary:#E2574F; --c-el-os:#B85F58;
-  --c-el-md-primary:#5E93D6; --c-el-md:#5A83B0;
-  --c-el-td-primary:#D8C24E; --c-el-td:#AE9F55;
-  --c-el-bp-primary:#9C7BFF; --c-el-bp:#8371C4;
-  --c-el-ip-primary:#4EF5C0; --c-el-ip:#4FA98A;
-  --c-el-ra-primary:#E02864; --c-el-ra:#B4476A;
 }
 
 /* ==================== §C1 环境层：机柜底色、通栏导引、CRT 暗角 ==================== */
@@ -880,7 +906,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
   color:#8CFFD9!important;
   text-shadow:-1px 0 rgba(224,40,100,.45),1px 0 rgba(78,245,192,.55),0 0 14px rgba(78,245,192,.35)!important;
 }
-:root.cyber:not(.light) .title-mode, :root.hud:not(.light) .title-mode{color:#4E7568!important;background:transparent!important;box-shadow:none!important}
+:root.cyber:not(.light) .title-mode, :root.hud:not(.light) .title-mode{color:var(--text-muted)!important;background:transparent!important;box-shadow:none!important}
 :root.cyber:not(.light) .title-mode:hover, :root.hud:not(.light) .title-mode:hover{background:rgba(78,245,192,.10)!important;color:#B9E8D8!important}
 :root.cyber:not(.light) .title-mode.active, :root.hud:not(.light) .title-mode.active{
   background:rgba(78,245,192,.14)!important;color:#D8FFF1!important;
@@ -932,16 +958,49 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 }
 :root.cyber:not(.light) .ckp-zone-head, :root.hud:not(.light) .ckp-zone-head{box-shadow:inset 0 -1px 0 rgba(26,52,45,.85)!important}
 
+/* ==================== §C83 面板左管线：坏灯管偶发启辉（2026-12-30 二稿） ====================
+   §C3 已给每个面板左边一根 2px 高的静态「高压管线」（background-image 第一层），
+   但它不会动，读起来像一条普通描边。这里给同一位置叠一个白热覆盖层，每 17s 启辉一次：
+   亮 → 掉一下 → 再亮 → 灭 → 余闪 → 灭（0.5s 内完成），四个面板用不同 animation-delay 错开相位。
+   只用 ::before，作用域锁 :root.cyber —— hud 的 ::before/::after 都被角标占着（1449/1450、2996 禁用），
+   不往里塞东西。ckp-radarscan 是容器（无底无边无管线），排除。
+   管线宽 3px 落在 zone 的 padding 区（--sp-3=12px），不盖内容，绝对定位不占位，零位移。 */
+:root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan){position:relative}
+:root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan)::before{
+  content:""; position:absolute; left:0; top:0; width:3px; height:100%; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg,#E8FFFA 0%,#8CFFD9 45%,#4EF5C0 100%);
+  box-shadow:0 0 14px 1px rgba(78,245,192,.92), 0 0 38px 7px rgba(78,245,192,.42);
+  opacity:0; animation:lampStrike 17s linear infinite;
+}
+:root.cyber:not(.light) .ckp-datahealth::before{animation-delay:0s}
+:root.cyber:not(.light) .ckp-modulemap::before{animation-delay:-4.5s}
+:root.cyber:not(.light) .ckp-attention::before{animation-delay:-9.2s}
+:root.cyber:not(.light) .ckp-tagtags::before{animation-delay:-13.6s}
+@keyframes lampStrike{
+  0%,86%{opacity:0}
+  86.3%{opacity:1}
+  87.0%{opacity:.06}
+  87.4%{opacity:.92}
+  88.1%{opacity:0}
+  88.7%{opacity:.70}
+  89.2%{opacity:0}
+  100%{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  :root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan)::before{animation:none;opacity:0}
+}
+
 /* ==================== §C4 模块卡：暗房刻度盘 ==================== */
 :root.cyber:not(.light) .ckp-cap, :root.hud:not(.light) .ckp-cap{
-  background:#091311!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.10),inset 0 -16px 20px -20px rgba(78,245,192,.55)!important;
+  background:var(--cyber-card-bg)!important;
+  box-shadow:var(--ckp-cap-shadow)!important;
 }
 :root.cyber:not(.light) .ckp-cap:hover, :root.hud:not(.light) .ckp-cap:hover{
   background:#0F201C!important;
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.65),inset 0 0 24px -6px rgba(78,245,192,.55)!important;
 }
-:root.cyber:not(.light) .ckp-cap-ab, :root.hud:not(.light) .ckp-cap-ab{color:#B9E8D8!important}
+/* §C66：主页模块安静态字色撤显式青绿 #B9E8D8，改走 --text-primary，与主页场景卡 .ckp-chip-txt b 同档 */
+:root.cyber:not(.light) .ckp-cap-ab, :root.hud:not(.light) .ckp-cap-ab{color:var(--text-primary)!important}
 :root.cyber:not(.light) .ckp-cap:hover .ckp-cap-ab, :root.hud:not(.light) .ckp-cap:hover .ckp-cap-ab{color:#D8FFF1!important}
 /* 彩点降饱和：色相保留，亮度统一，别和信号色抢位 */
 :root.cyber:not(.light) .ckp-cap-dots, :root.hud:not(.light) .ckp-cap-dots{filter:saturate(.60) brightness(1.08)}
@@ -952,7 +1011,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
   color:#8CFFD9!important;
   text-shadow:-1px 0 rgba(224,40,100,.55),1px 0 rgba(78,245,192,.65),0 0 18px rgba(78,245,192,.35)!important;
 }
-:root.cyber:not(.light) .ckp-dh-lbl, :root.hud:not(.light) .ckp-dh-lbl{color:#4E7568!important}
+:root.cyber:not(.light) .ckp-dh-lbl, :root.hud:not(.light) .ckp-dh-lbl{color:var(--text-muted)!important}
 
 /* ==================== §C6 状态条：警示胶带（斜纹 + 压暗两端） ==================== */
 :root.cyber:not(.light) .ckp-sbar, :root.hud:not(.light) .ckp-sbar{background:#030807!important}
@@ -969,48 +1028,83 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 :root.cyber:not(.light) .ckp-cfg-seg, :root.hud:not(.light) .ckp-cfg-seg{color:#1A1204!important}
 
 /* ==================== §C7 表格：终端点线 ==================== */
+/* §C66：Radar 表头与 Notes 共用 --hdr-note-*，撤旧 #07100E 黑绿压底 */
 :root.cyber:not(.light) .rdr-tbl thead th, :root.hud:not(.light) .rdr-tbl thead th{
-  background:#07100E!important; color:#7FF7CE!important;
-  box-shadow:inset 0 -1px 0 rgba(78,245,192,.42)!important; text-shadow:none!important;
+  background:var(--hdr-note-bg)!important; color:var(--hdr-note-fg)!important;
+  box-shadow:var(--hdr-note-shadow)!important; text-shadow:none!important;
 }
 :root.cyber:not(.light) .rdr-tbl tbody tr:hover, :root.hud:not(.light) .rdr-tbl tbody tr:hover{background:rgba(78,245,192,.07)!important}
 :root.cyber:not(.light) .rdr-tbl tbody td, :root.hud:not(.light) .rdr-tbl tbody td{box-shadow:inset 0 -1px 0 rgba(26,52,45,.65)!important}
 
-/* ==================== §C8 扫描环：暗环 + 一段荧光弧 + 外圈螺柱刻度 ==================== */
+/* ==================== §C8 扫描环：刻度分层 + 彗尾 + 常驻扫描头（2026-12-30 二稿） ====================
+   一稿只做了「暗环 + 108° 光弧 + 30 根 12° 刻度」，实测 70% 环面积是 #050B0A
+   与卡片底 #091311 几乎同色，等于一块空转的面积。二稿三层改进：
+     1. 次刻度 12° → 6°（60 根），主刻度每 30° 一根加粗加亮（0.34deg→0.95deg、α.17→.52），
+        形成「每 5 根亮 1 根」的仪表盘节奏，把暗区的面积读成刻度而不是空白；
+     2. 光弧前端补白热高光 #C8FFF0，向后（252-292°）拖出彗尾；
+     3. 玫红段 28°(314-342) → 40°(317-352)，α .55→.80 —— 原来太窄，肉眼几乎看不见。
+   4. 暗环 #050B0A → #0E1C18：原值与卡片底 #091311 几乎同色，环读起来像「缺口」而不是环；
+      提到只比底亮 40% 后，环成为实体，刻度也有承托面。
+   5. 白热高光 #C8FFF0 → #8CFFD9：原来最亮处已经是近白，扫描头（#E6FFF6）叠上去白上叠白看不见；
+      把环的最亮压回青绿，白点才成为唯一的白。
+   外框尺寸 130/96 一分未动，环宽仍 17px，RADAR 面板右侧文字区零位移。 */
 :root.cyber:not(.light) .ckp-ring, :root.hud:not(.light) .ckp-ring{
   background-image:
-    repeating-conic-gradient(from 0deg, rgba(78,245,192,.20) 0deg 0.5deg, rgba(0,0,0,0) 0.5deg 12deg),
+    repeating-conic-gradient(from 0deg, rgba(78,245,192,.52) 0deg 0.95deg, rgba(0,0,0,0) 0.95deg 30deg),
+    repeating-conic-gradient(from 0deg, rgba(78,245,192,.17) 0deg 0.34deg, rgba(0,0,0,0) 0.34deg 6deg),
     conic-gradient(from var(--ring-angle),
-      #050B0A 0deg, #050B0A 198deg,
-      rgba(78,245,192,.14) 234deg, #4EF5C0 290deg, #B6FFE6 302deg,
-      rgba(224,40,100,.55) 314deg, #050B0A 342deg, #050B0A 360deg)!important;
+      #0E1C18 0deg, #0E1C18 184deg,
+      rgba(78,245,192,.10) 212deg,
+      rgba(78,245,192,.42) 252deg,
+      #4EF5C0 290deg, #8CFFD9 302deg,
+      rgba(224,40,100,.82) 317deg, rgba(224,40,100,.26) 352deg,
+      #0E1C18 360deg)!important;
   box-shadow:
-    inset 0 0 0 1px rgba(78,245,192,.28),
-    inset 0 0 26px -8px rgba(78,245,192,.55),
+    inset 0 0 0 1px rgba(78,245,192,.30),
+    inset 0 0 26px -8px rgba(78,245,192,.50),
     0 0 28px -12px rgba(78,245,192,.55)!important;
 }
+/* 扫描头：光弧前端的白热点，常驻同相位转（老板明确要一直转、要好看）。
+   @property --ring-angle 声明 inherits:false，伪元素读不到宿主动画后的值（实测拿到 initial 0deg），
+   所以用独立的同参数 animation 复刻相位：10s linear、无 delay、起点对齐光弧高光的绝对角 302deg。 */
+:root.cyber:not(.light) .ckp-ring::before, :root.hud:not(.light) .ckp-ring::before{
+  content:""; display:block!important; position:absolute; width:7px; height:7px; border-radius:50%;
+  background:#E6FFF6; box-shadow:0 0 10px 3px rgba(78,245,192,.85), 0 0 22px 8px rgba(78,245,192,.35);
+  top:50%; left:50%; margin:-3.5px 0 0 -3.5px; z-index:2; pointer-events:none;
+  /* 基础 transform 必须写：keyframes 里也有同一句，作用是动画被停掉（减少动态偏好/截图）
+     时点仍停在光弧前沿，不会退回圆心。 */
+  transform:rotate(302deg) translateY(-56px);
+  animation:ringHead 10s linear infinite;
+}
+@keyframes ringHead{
+  from{transform:rotate(302deg) translateY(-56px)}
+  to{transform:rotate(662deg) translateY(-56px)}
+}
+/* 中心孔与读字：原 §C8 块里的这两条在二稿重写时被连带删掉过一版，
+   导致内圆落回 var(--bg-card)、"Scan Now" 落回 --text-on-accent（深墨压深底，读不出）。
+   原样恢复：内圆 #05090A 比暗环 #0E1C18 更暗，环才有凸起的实体感；
+   读字钉 #D8FFF1 加青绿光晕。 */
 :root.cyber:not(.light) .ckp-ring::after, :root.hud:not(.light) .ckp-ring::after{background:#05090A!important}
 :root.cyber:not(.light) .ckp-ring-txt b, :root.hud:not(.light) .ckp-ring-txt b{
   color:#D8FFF1!important; text-shadow:0 0 12px rgba(78,245,192,.55)!important;
 }
-
 /* ==================== §C9 图谱 / 场景 / 子导航 ==================== */
 :root.cyber:not(.light) .category-group.atlas-expanded.active,
 :root.hud:not(.light) .category-group.atlas-expanded.active{
   background:rgba(78,245,192,.16)!important;
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.55),inset 0 0 22px -8px rgba(78,245,192,.50)!important;
 }
-:root.cyber:not(.light) .category-group.atlas-expanded.active *,
-:root.hud:not(.light) .category-group.atlas-expanded.active *{color:#D8FFF1!important}
-:root.cyber:not(.light) .subnav-item, :root.hud:not(.light) .subnav-item{background:transparent!important;color:#6F9E90!important}
+:root.cyber:not(.light) .category-group.atlas-expanded.active :is(.category-label,.subnav-item:not(.active)),
+:root.hud:not(.light) .category-group.atlas-expanded.active :is(.category-label,.subnav-item:not(.active)){color:#D8FFF1!important}
+:root.cyber:not(.light) .subnav-item, :root.hud:not(.light) .subnav-item{background:transparent!important;color:var(--text-secondary)!important}
 :root.cyber:not(.light) .subnav-item.active, :root.hud:not(.light) .subnav-item.active{background:rgba(78,245,192,.20)!important;color:#D8FFF1!important}
-:root.cyber:not(.light) .atlas-view-switch .avs-btn, :root.hud:not(.light) .atlas-view-switch .avs-btn{color:#6F9E90!important;background:transparent!important}
+:root.cyber:not(.light) .atlas-view-switch .avs-btn, :root.hud:not(.light) .atlas-view-switch .avs-btn{color:var(--text-secondary)!important;background:transparent!important}
 :root.cyber:not(.light) .atlas-view-switch .avs-btn.active,
 :root.hud:not(.light) .atlas-view-switch .avs-btn.active{
   background:rgba(78,245,192,.16)!important;color:#D8FFF1!important;
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.50)!important;
 }
-:root.cyber:not(.light) .atlas-graph-hint, :root.hud:not(.light) .atlas-graph-hint{color:#4E7568!important}
+:root.cyber:not(.light) .atlas-graph-hint, :root.hud:not(.light) .atlas-graph-hint{color:var(--text-muted)!important}
 :root.cyber:not(.light) .all-scn-group-h, :root.hud:not(.light) .all-scn-group-h{color:#8CFFD9!important}
 
 /* ==================== §C10 零碎 ==================== */
@@ -1137,7 +1231,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 }
 :root.cyber:not(.light) .detail-panel .all-scn-seg button,
 :root.hud:not(.light) .detail-panel .all-scn-seg button{
-  background:#0B1512!important; color:#6F9E90!important;
+  background:#0B1512!important; color:var(--text-secondary)!important;
   box-shadow:inset 0 0 0 1px rgba(26,52,45,.9)!important;
 }
 :root.cyber:not(.light) .detail-panel .all-scn-seg button:hover,
@@ -1150,13 +1244,13 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.55),inset 0 0 14px -6px rgba(78,245,192,.45)!important;
 }
 :root.cyber:not(.light) .detail-panel .scn-graph-legend,
-:root.hud:not(.light) .detail-panel .scn-graph-legend{color:#6F9E90!important}
+:root.hud:not(.light) .detail-panel .scn-graph-legend{color:var(--text-secondary)!important}
 :root.cyber:not(.light) .detail-panel .scn-graph-legend .ckp-tag-leg,
 :root.hud:not(.light) .detail-panel .scn-graph-legend .ckp-tag-leg{color:#7FAE9F!important}
 :root.cyber:not(.light) .detail-panel .scn-graph-hint,
 :root.hud:not(.light) .detail-panel .scn-graph-hint{color:#456B60!important}
 :root.cyber:not(.light) .detail-panel .panel-subtitle,
-:root.hud:not(.light) .detail-panel .panel-subtitle{color:#6F9E90!important}
+:root.hud:not(.light) .detail-panel .panel-subtitle{color:var(--text-secondary)!important}
 :root.cyber:not(.light) .detail-panel .all-scn-label,
 :root.hud:not(.light) .detail-panel .all-scn-label{color:#5C8478!important}
 
@@ -1193,7 +1287,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 /* 2) 分区（section-tab）：未选是暗槽；选中保留赛博自己的要素底色（§C0/派生 --c-el-*），
    只在外圈加赛博荧光环 + 下划光，不改写语义底色、不改成商务黑 */
 :root.cyber:not(.light) .detail-panel .section-tab:not(.active), :root.hud:not(.light) .detail-panel .section-tab:not(.active){
-  background:#0B1512!important; color:#6F9E90!important;
+  background:#0B1512!important; color:var(--text-secondary)!important;
   border-color:rgba(26,52,45,.95)!important; box-shadow:none!important;
 }
 :root.cyber:not(.light) .detail-panel .section-tab:not(.active):hover, :root.hud:not(.light) .detail-panel .section-tab:not(.active):hover{
@@ -1228,24 +1322,15 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 :root.cyber:not(.light) .detail-panel .item-card-desc-row, :root.hud:not(.light) .detail-panel .item-card-desc-row{color:#5F8B7E!important}
 /* 4) 卡片 hover：加一圈荧光边，明确"可点" */
 :root.cyber:not(.light) .detail-panel .item-card:hover, :root.hud:not(.light) .detail-panel .item-card:hover{
-  background:#0F201C!important;
+  background:var(--scn-entry-bg)!important;
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.45),inset 0 0 22px -10px rgba(78,245,192,.45)!important;
 }
-/* 5) 徽标：CFG 用琥珀（原 #FFD60A 太跳），tcode / table 标签保留 SAP 蓝与棕的语义，只压亮度 */
-:root.cyber:not(.light) .detail-panel .tag-config, :root.hud:not(.light) .detail-panel .tag-config{
-  background:rgba(255,209,102,.12)!important; color:#FFD166!important; border-color:rgba(255,209,102,.32)!important;
-}
-:root.cyber:not(.light) .detail-panel .tag-tcode, :root.hud:not(.light) .detail-panel .tag-tcode{
-  background:rgba(88,166,255,.10)!important; border-color:rgba(88,166,255,.26)!important;
-}
-:root.cyber:not(.light) .detail-panel .tag-table, :root.hud:not(.light) .detail-panel .tag-table{
-  background:rgba(199,127,78,.10)!important; border-color:rgba(199,127,78,.26)!important;
-}
+/* 5) 徽标：CFG / tcode / table 语义色统一回到商务黑 -primary 锚点 + ColorDerive.cyber() 派生（§C52） */
 /* 6) 宽版列表视图（Type / Importance / Module 分组）：组头与卡片 hover / 选中 */
 :root.cyber:not(.light) .detail-panel .all-scn-group, :root.hud:not(.light) .detail-panel .all-scn-group{
   border-color:rgba(26,52,45,.9)!important;
 }
-:root.cyber:not(.light) .detail-panel .all-scn-gcount, :root.hud:not(.light) .detail-panel .all-scn-gcount{color:#4E7568!important}
+:root.cyber:not(.light) .detail-panel .all-scn-gcount, :root.hud:not(.light) .detail-panel .all-scn-gcount{color:var(--text-muted)!important}
 :root.cyber:not(.light) .detail-panel .all-scn-grid .ckp-chip:hover,
 :root.hud:not(.light) .detail-panel .all-scn-grid .ckp-chip:hover{
   box-shadow:inset 0 0 0 1px rgba(78,245,192,.55)!important;
@@ -1367,478 +1452,6 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 }
 :root.cyber:not(.light) .theme-toggle, :root.hud:not(.light) .theme-toggle{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(78,245,192,.22)!important;color:#8CFFD9!important}
 
-/* ==================== §C3 面板：机柜角标 + 左侧管线（替掉切角） ==================== */
-:root.cyber:not(.light) .ckp-zone, :root.hud:not(.light) .ckp-zone{
-  clip-path:none!important;
-  /* 注意：border 宽度必须留着（只把颜色改成透明），否则内容区位移 1px */
-  border-color:transparent!important;
-  border-radius:0!important;
-  background-color:rgba(9,17,15,.86)!important;
-  background-image:
-    /* 左侧高压管线：上亮下暗 */
-    linear-gradient(180deg,#4EF5C0 0%,rgba(78,245,192,.55) 16%,rgba(78,245,192,.18) 60%,rgba(78,245,192,.05) 100%),
-    /* 四角 L 形角标（横 14px / 竖 14px） */
-    linear-gradient(#4EF5C0,#4EF5C0), linear-gradient(#4EF5C0,#4EF5C0),
-    linear-gradient(#4EF5C0,#4EF5C0), linear-gradient(#4EF5C0,#4EF5C0),
-    linear-gradient(#4EF5C0,#4EF5C0), linear-gradient(#4EF5C0,#4EF5C0),
-    linear-gradient(#4EF5C0,#4EF5C0), linear-gradient(#4EF5C0,#4EF5C0)!important;
-  background-size:2px 100%, 14px 1px,1px 14px, 14px 1px,1px 14px, 14px 1px,1px 14px, 14px 1px,1px 14px!important;
-  background-position:0 0, 0 0,0 0, 100% 0,100% 0, 0 100%,0 100%, 100% 100%,100% 100%!important;
-  background-repeat:no-repeat!important;
-  box-shadow:
-    inset 0 0 0 1px rgba(26,52,45,.85),
-    inset 0 0 70px -34px rgba(78,245,192,.40),
-    0 0 0 1px rgba(0,0,0,.60),
-    0 26px 52px -38px #000!important;
-  filter:none!important;
-  backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
-}
-/* Attention：警示斜纹只作为顶部一条"工业标签带"，不满铺 */
-:root.cyber:not(.light) .ckp-zone.ckp-attention, :root.hud:not(.light) .ckp-zone.ckp-attention{
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255,209,102,.075) 0 5px, rgba(0,0,0,0) 5px 11px),
-    linear-gradient(180deg,#4EF5C0 0%,rgba(78,245,192,.55) 16%,rgba(78,245,192,.18) 60%,rgba(78,245,192,.05) 100%),
-    linear-gradient(#4EF5C0,#4EF5C0), linear-gradient(#4EF5C0,#4EF5C0),
-    linear-gradient(#4EF5C0,#4EF5C0), linear-gradient(#4EF5C0,#4EF5C0),
-    linear-gradient(#4EF5C0,#4EF5C0), linear-gradient(#4EF5C0,#4EF5C0),
-    linear-gradient(#4EF5C0,#4EF5C0), linear-gradient(#4EF5C0,#4EF5C0)!important;
-  background-size:auto 78px, 2px 100%, 14px 1px,1px 14px, 14px 1px,1px 14px, 14px 1px,1px 14px, 14px 1px,1px 14px!important;
-  background-position:0 0, 0 0, 0 0,0 0, 100% 0,100% 0, 0 100%,0 100%, 100% 100%,100% 100%!important;
-  background-repeat:repeat-x,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat!important;
-}
-:root.cyber:not(.light) .ckp-zone-title, :root.hud:not(.light) .ckp-zone-title{
-  color:#8CFFD9!important; text-shadow:0 0 10px rgba(78,245,192,.45)!important;
-}
-:root.cyber:not(.light) .ckp-zone-head, :root.hud:not(.light) .ckp-zone-head{box-shadow:inset 0 -1px 0 rgba(26,52,45,.85)!important}
-
-/* ==================== §C4 模块卡：暗房刻度盘 ==================== */
-:root.cyber:not(.light) .ckp-cap, :root.hud:not(.light) .ckp-cap{
-  background:#091311!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.10),inset 0 -16px 20px -20px rgba(78,245,192,.55)!important;
-}
-:root.cyber:not(.light) .ckp-cap:hover, :root.hud:not(.light) .ckp-cap:hover{
-  background:#0F201C!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.65),inset 0 0 24px -6px rgba(78,245,192,.55)!important;
-}
-:root.cyber:not(.light) .ckp-cap-ab, :root.hud:not(.light) .ckp-cap-ab{color:#B9E8D8!important}
-:root.cyber:not(.light) .ckp-cap:hover .ckp-cap-ab, :root.hud:not(.light) .ckp-cap:hover .ckp-cap-ab{color:#D8FFF1!important}
-/* 彩点降饱和：色相保留，亮度统一，别和信号色抢位 */
-:root.cyber:not(.light) .ckp-cap-dots, :root.hud:not(.light) .ckp-cap-dots{filter:saturate(.60) brightness(1.08)}
-
-/* ==================== §C5 数字与标题：色差重影 ==================== */
-:root.cyber:not(.light) .ckp-big, :root.hud:not(.light) .ckp-big,
-:root.cyber:not(.light) .ckp-dh-big, :root.hud:not(.light) .ckp-dh-big{
-  color:#8CFFD9!important;
-  text-shadow:-1px 0 rgba(224,40,100,.55),1px 0 rgba(78,245,192,.65),0 0 18px rgba(78,245,192,.35)!important;
-}
-:root.cyber:not(.light) .ckp-dh-lbl, :root.hud:not(.light) .ckp-dh-lbl{color:#4E7568!important}
-
-/* ==================== §C6 状态条：警示胶带（斜纹 + 压暗两端） ==================== */
-:root.cyber:not(.light) .ckp-sbar, :root.hud:not(.light) .ckp-sbar{background:#030807!important}
-:root.cyber:not(.light) .ckp-sbar-seg, :root.hud:not(.light) .ckp-sbar-seg{
-  background-image:
-    repeating-linear-gradient(45deg, rgba(0,0,0,.26) 0 4px, rgba(0,0,0,0) 4px 9px),
-    linear-gradient(180deg,color-mix(in srgb,var(--c) 58%,#000),var(--c) 76%,color-mix(in srgb,var(--c) 42%,#000))!important;
-  box-shadow:0 0 14px color-mix(in srgb,var(--c) 26%,transparent),inset 0 1px 0 rgba(255,255,255,.18)!important;
-}
-:root.cyber:not(.light) .ckp-sbar-seg::after, :root.hud:not(.light) .ckp-sbar-seg::after{background:none!important}
-:root.cyber:not(.light) .ckp-sbar-txt, :root.hud:not(.light) .ckp-sbar-txt{
-  color:#04120D!important; text-shadow:0 0 6px rgba(255,255,255,.35)!important;
-}
-:root.cyber:not(.light) .ckp-cfg-seg, :root.hud:not(.light) .ckp-cfg-seg{color:#1A1204!important}
-
-/* ==================== §C7 表格：终端点线 ==================== */
-:root.cyber:not(.light) .rdr-tbl thead th, :root.hud:not(.light) .rdr-tbl thead th{
-  background:#07100E!important; color:#7FF7CE!important;
-  box-shadow:inset 0 -1px 0 rgba(78,245,192,.42)!important; text-shadow:none!important;
-}
-:root.cyber:not(.light) .rdr-tbl tbody tr:hover, :root.hud:not(.light) .rdr-tbl tbody tr:hover{background:rgba(78,245,192,.07)!important}
-:root.cyber:not(.light) .rdr-tbl tbody td, :root.hud:not(.light) .rdr-tbl tbody td{box-shadow:inset 0 -1px 0 rgba(26,52,45,.65)!important}
-
-/* ==================== §C8 扫描环：暗环 + 一段荧光弧 + 外圈螺柱刻度 ==================== */
-:root.cyber:not(.light) .ckp-ring, :root.hud:not(.light) .ckp-ring{
-  background-image:
-    repeating-conic-gradient(from 0deg, rgba(78,245,192,.20) 0deg 0.5deg, rgba(0,0,0,0) 0.5deg 12deg),
-    conic-gradient(from var(--ring-angle),
-      #050B0A 0deg, #050B0A 198deg,
-      rgba(78,245,192,.14) 234deg, #4EF5C0 290deg, #B6FFE6 302deg,
-      rgba(224,40,100,.55) 314deg, #050B0A 342deg, #050B0A 360deg)!important;
-  box-shadow:
-    inset 0 0 0 1px rgba(78,245,192,.28),
-    inset 0 0 26px -8px rgba(78,245,192,.55),
-    0 0 28px -12px rgba(78,245,192,.55)!important;
-}
-:root.cyber:not(.light) .ckp-ring::after, :root.hud:not(.light) .ckp-ring::after{background:#05090A!important}
-:root.cyber:not(.light) .ckp-ring-txt b, :root.hud:not(.light) .ckp-ring-txt b{
-  color:#D8FFF1!important; text-shadow:0 0 12px rgba(78,245,192,.55)!important;
-}
-
-/* ==================== §C9 图谱 / 场景 / 子导航 ==================== */
-:root.cyber:not(.light) .category-group.atlas-expanded.active,
-:root.hud:not(.light) .category-group.atlas-expanded.active{
-  background:rgba(78,245,192,.16)!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.55),inset 0 0 22px -8px rgba(78,245,192,.50)!important;
-}
-:root.cyber:not(.light) .category-group.atlas-expanded.active *,
-:root.hud:not(.light) .category-group.atlas-expanded.active *{color:#D8FFF1!important}
-:root.cyber:not(.light) .subnav-item, :root.hud:not(.light) .subnav-item{background:transparent!important;color:#6F9E90!important}
-:root.cyber:not(.light) .subnav-item.active, :root.hud:not(.light) .subnav-item.active{background:rgba(78,245,192,.20)!important;color:#D8FFF1!important}
-:root.cyber:not(.light) .atlas-view-switch .avs-btn, :root.hud:not(.light) .atlas-view-switch .avs-btn{color:#6F9E90!important;background:transparent!important}
-:root.cyber:not(.light) .atlas-view-switch .avs-btn.active,
-:root.hud:not(.light) .atlas-view-switch .avs-btn.active{
-  background:rgba(78,245,192,.16)!important;color:#D8FFF1!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.50)!important;
-}
-:root.cyber:not(.light) .atlas-graph-hint, :root.hud:not(.light) .atlas-graph-hint{color:#4E7568!important}
-:root.cyber:not(.light) .all-scn-group-h, :root.hud:not(.light) .all-scn-group-h{color:#8CFFD9!important}
-
-/* ==================== §C10 零碎 ==================== */
-:root.cyber:not(.light) ::selection, :root.hud:not(.light) ::selection{background:rgba(78,245,192,.28)}
-:root.cyber:not(.light) .ckp-tags-legend, :root.hud:not(.light) .ckp-tags-legend,
-:root.cyber:not(.light) #headerSearch, :root.hud:not(.light) #headerSearch{background-color:transparent!important}
-:root.cyber:not(.light) .hud-scan, :root.hud:not(.light) .hud-scan{opacity:.50!important}
-
-/* ==================== §C11 收束：把最亮的两块压回"指示"级别 ==================== */
-/* 基石条（CFG/ENH）：从亮琥珀面改成暗琥珀槽 + 琥珀字，不再当第二光源 */
-:root.cyber:not(.light), :root.hud:not(.light){--c-cornerstone:#6E5314; --c-scan-note-primary:#E8B94E}
-:root.cyber:not(.light) .ckp-cfg-seg, :root.hud:not(.light) .ckp-cfg-seg{
-  color:#F0CC78!important;
-  box-shadow:inset 0 0 0 1px rgba(217,169,58,.35),inset 0 -10px 16px -14px rgba(217,169,58,.55)!important;
-}
-
-/* 面板内部空白处补极淡点阵（20px，.035），让空区不像"没画完" */
-:root.cyber:not(.light) .ckp-zone-body, :root.hud:not(.light) .ckp-zone-body{
-  background-image:radial-gradient(circle, rgba(78,245,192,.10) .8px, transparent 1px);
-  background-size:20px 20px;
-}
-/* 图谱画布：点阵提一点对比，底部加一层"机房地平线"冷光 */
-:root.cyber:not(.light) .atlas-graph-wrap, :root.hud:not(.light) .atlas-graph-wrap{
-  background-image:
-    radial-gradient(120% 60% at 50% 108%, rgba(78,245,192,.10), transparent 62%),
-    radial-gradient(circle, rgba(78,245,192,.22) 1px, transparent 1.2px),
-    linear-gradient(rgba(78,245,192,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(78,245,192,.045) 1px, transparent 1px);
-  background-size:auto,24px 24px,120px 120px,120px 120px;
-}
-/* 场景卡：加一道顶部内描边，卡片从"平贴"变"插槽" */
-:root.cyber:not(.light) .scn-entry, :root.hud:not(.light) .scn-entry{
-  box-shadow:inset 0 0 0 1px rgba(26,52,45,.85),inset 0 1px 0 rgba(78,245,192,.16)!important;
-}
-
-/* §C12 基石条二次收束：不做"铜牌面"，做"暗槽 + 琥珀字" */
-:root.cyber:not(.light) .ckp-cfg-seg.cfg, :root.hud:not(.light) .ckp-cfg-seg.cfg,
-:root.cyber:not(.light) .ckp-cfg-seg.enh, :root.hud:not(.light) .ckp-cfg-seg.enh{
-  background:linear-gradient(180deg,rgba(28,22,8,.92),rgba(18,14,5,.92))!important;
-  color:#E8B94E!important;
-  box-shadow:inset 0 0 0 1px rgba(217,169,58,.30),inset 0 1px 0 rgba(217,169,58,.45)!important;
-  text-shadow:0 0 10px rgba(232,185,78,.35)!important;
-}
-
-/* ==================== §C13 Radar Scan 区块：保持基线"不给面板" ====================
-   基线里这块是透明特例（商务黑、旧赛博都不给边框/底色），
-   本层若按通用 .ckp-zone 上角标+管线，会在容器裁切处显出"被切掉一块"。
-   所以这里显式退回：无底、无框、无角标、无管线、无投影。
-   ========================================================================== */
-/* 2026-12 定稿 V3「灯管格栅」：五色保留满高，叠 3px 斜纹格栅（multiply）压暗成工业灯管，
-   顶边加一线 10% 高光。用户从四版（细谱线 / 断续谱 / 灯管格栅 / 光谱窗）里选的这一版。 */
-:root.cyber:not(.light) .ckp-radarscan, :root.hud:not(.light) .ckp-radarscan{
-  background:transparent!important;
-  background-image:none!important;
-  box-shadow:none!important;
-  border-color:transparent!important;
-  filter:none!important;
-}
-
-/* ==================== §C14 详情面板（标准 Codex / 宽版 Tag Store / 弹窗） ====================
-   这两类面板此前只吃旧赛博的规则（青色边 + 旧底色），与本层不同源，画面会"两代混搭"。
-   这里统一成同一套终端语汇：左缘 1px 荧光边、内描边、暗槽卡片。
-   ========================================================================== */
-:root.cyber:not(.light) .detail-panel, :root.hud:not(.light) .detail-panel{
-  background:rgba(8,15,13,.985)!important;
-  border-left:1px solid rgba(78,245,192,.45)!important;
-  box-shadow:inset 1px 0 0 rgba(78,245,192,.16),-28px 0 64px -44px #000!important;
-  backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
-}
-:root.cyber:not(.light) .detail-panel .panel-header, :root.hud:not(.light) .detail-panel .panel-header{
-  background:rgba(5,11,9,.98)!important;
-  box-shadow:inset 0 -1px 0 rgba(78,245,192,.28)!important;
-}
-:root.cyber:not(.light) .detail-panel .panel-title, :root.hud:not(.light) .detail-panel .panel-title{
-  color:#8CFFD9!important; text-shadow:0 0 12px rgba(78,245,192,.40)!important;
-}
-:root.cyber:not(.light) .detail-panel .back-btn, :root.hud:not(.light) .detail-panel .back-btn,
-:root.cyber:not(.light) .detail-panel .close-btn, :root.hud:not(.light) .detail-panel .close-btn{
-  color:#8CFFD9!important; background:transparent!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.22)!important;
-}
-:root.cyber:not(.light) .detail-panel .back-btn:hover, :root.hud:not(.light) .detail-panel .back-btn:hover,
-:root.cyber:not(.light) .detail-panel .close-btn:hover, :root.hud:not(.light) .detail-panel .close-btn:hover{
-  background:rgba(78,245,192,.14)!important; color:#D8FFF1!important;
-}
-:root.cyber:not(.light) .detail-panel .item-card, :root.hud:not(.light) .detail-panel .item-card,
-:root.cyber:not(.light) .detail-panel .detail-sec, :root.hud:not(.light) .detail-panel .detail-sec{
-  background:#0A1211!important;
-  border-color:rgba(26,52,45,.9)!important;
-  box-shadow:inset 0 0 0 1px rgba(26,52,45,.85),inset 0 1px 0 rgba(78,245,192,.12)!important;
-}
-:root.cyber:not(.light) .detail-panel .section-tabs, :root.hud:not(.light) .detail-panel .section-tabs{
-  background:rgba(5,11,9,.98)!important;
-  box-shadow:inset 0 -1px 0 rgba(26,52,45,.9)!important;
-}
-:root.cyber:not(.light) .detail-panel .section-tab.active, :root.hud:not(.light) .detail-panel .section-tab.active{
-  color:#D8FFF1!important;
-  box-shadow:none!important;
-}
-/* 两个全屏弹窗（扫描 / 载入）：压成同一层暗，别留宿主的灰 */
-:root.cyber:not(.light) .scanner-modal, :root.hud:not(.light) .scanner-modal,
-:root.cyber:not(.light) .loader-modal, :root.hud:not(.light) .loader-modal{
-  background:rgba(3,7,6,.92)!important;
-  backdrop-filter:blur(2px)!important;
-}
-:root.cyber:not(.light) .scanner-modal *, :root.hud:not(.light) .scanner-modal *,
-:root.cyber:not(.light) .loader-modal *, :root.hud:not(.light) .loader-modal *{text-shadow:none!important}
-
-/* Radar Scan 区块底部那条 1px 分隔（伪元素画的）+ 折叠箭头：旧赛博是亮青，这里压到 .22 当安静的分区线 */
-:root.cyber:not(.light) .ckp-radarscan::after, :root.hud:not(.light) .ckp-radarscan::after{
-  border-color:rgba(78,245,192,.22)!important;
-}
-
-/* ==================== §C16 宽版 Codex（Tag Store）细化 ====================
-   结构事实：Store 里的关系图、节点标签、右上"Import file / LLM scan"卡
-   全部画在 <canvas class="scn-graph-canvas"> 里，CSS 够不到，
-   所以本段只接管"能被 CSS 碰到"的三样：画布外框、Group by 切换条、图例与副标题。
-   ========================================================================== */
-:root.cyber:not(.light) .detail-panel .scn-graph-canvas-box,
-:root.hud:not(.light) .detail-panel .scn-graph-canvas-box{
-  background:linear-gradient(180deg,rgba(78,245,192,.035),rgba(0,0,0,0) 22%),#060F0D!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.16),inset 0 1px 0 rgba(78,245,192,.22)!important;
-  border-color:rgba(26,52,45,.9)!important;
-}
-:root.cyber:not(.light) .detail-panel .all-scn-seg button,
-:root.hud:not(.light) .detail-panel .all-scn-seg button{
-  background:#0B1512!important; color:#6F9E90!important;
-  box-shadow:inset 0 0 0 1px rgba(26,52,45,.9)!important;
-}
-:root.cyber:not(.light) .detail-panel .all-scn-seg button:hover,
-:root.hud:not(.light) .detail-panel .all-scn-seg button:hover{
-  background:#12241F!important; color:#B9E8D8!important;
-}
-:root.cyber:not(.light) .detail-panel .all-scn-seg button.active,
-:root.hud:not(.light) .detail-panel .all-scn-seg button.active{
-  background:rgba(78,245,192,.14)!important; color:#D8FFF1!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.55),inset 0 0 14px -6px rgba(78,245,192,.45)!important;
-}
-:root.cyber:not(.light) .detail-panel .scn-graph-legend,
-:root.hud:not(.light) .detail-panel .scn-graph-legend{color:#6F9E90!important}
-:root.cyber:not(.light) .detail-panel .scn-graph-legend .ckp-tag-leg,
-:root.hud:not(.light) .detail-panel .scn-graph-legend .ckp-tag-leg{color:#7FAE9F!important}
-:root.cyber:not(.light) .detail-panel .scn-graph-hint,
-:root.hud:not(.light) .detail-panel .scn-graph-hint{color:#456B60!important}
-:root.cyber:not(.light) .detail-panel .panel-subtitle,
-:root.hud:not(.light) .detail-panel .panel-subtitle{color:#6F9E90!important}
-:root.cyber:not(.light) .detail-panel .all-scn-label,
-:root.hud:not(.light) .detail-panel .all-scn-label{color:#5C8478!important}
-
-/* ==================== §C17 详情面板的"细枝末节" ====================
-   上一版只给了面板壳与卡片，面板内部的 选中态 / 分区线 / 说明字 / 徽标 还是旧配色。
-   尤其是 IP 对象药丸的选中框：商务黑用钢蓝 #60A5FA 画一圈，
-   本层此前没接管，所以在赛博下"选中了看不出来"。
-   ========================================================================== */
-/* 1) IP 对象药丸：外框始终用 partner 模块色（基线语义），赛博只加暗底与同色微光，不涂绿 */
-:root.cyber:not(.light) .detail-panel .ip-partner-pill, :root.hud:not(.light) .detail-panel .ip-partner-pill{
-  background:var(--bg-secondary)!important;
-  border-color:color-mix(in srgb,var(--pill-color) 42%,transparent)!important;
-  box-shadow:none!important;
-}
-:root.cyber:not(.light) .detail-panel .ip-partner-pill:hover,
-:root.hud:not(.light) .detail-panel .ip-partner-pill:hover{
-  background:var(--pill-bg)!important;
-  border-color:color-mix(in srgb,var(--pill-color) 70%,transparent)!important;
-  box-shadow:0 0 10px -4px color-mix(in srgb,var(--pill-color) 55%,transparent)!important;
-  transform:translateY(-1px);
-}
-:root.cyber:not(.light) .detail-panel .ip-partner-pill.active,
-:root.hud:not(.light) .detail-panel .ip-partner-pill.active{
-  background:var(--pill-bg)!important;
-  border-color:var(--pill-color)!important;
-  color:var(--pill-color)!important;
-  box-shadow:0 0 0 1px var(--pill-color),0 0 14px -4px color-mix(in srgb,var(--pill-color) 65%,transparent)!important;
-}
-:root.cyber:not(.light) .detail-panel .ip-partner-pill.active .pill-count,
-:root.hud:not(.light) .detail-panel .ip-partner-pill.active .pill-count{
-  background:var(--pill-count-bg)!important;
-  color:var(--pill-color)!important;
-}
-/* 2) 分区（section-tab）：未选是暗槽；选中保留赛博自己的要素底色（§C0/派生 --c-el-*），
-   只在外圈加赛博荧光环 + 下划光，不改写语义底色、不改成商务黑 */
-:root.cyber:not(.light) .detail-panel .section-tab:not(.active), :root.hud:not(.light) .detail-panel .section-tab:not(.active){
-  background:#0B1512!important; color:#6F9E90!important;
-  border-color:rgba(26,52,45,.95)!important; box-shadow:none!important;
-}
-:root.cyber:not(.light) .detail-panel .section-tab:not(.active):hover, :root.hud:not(.light) .detail-panel .section-tab:not(.active):hover{
-  background:#12241F!important; color:#B9E8D8!important;
-}
-:root.cyber:not(.light) .detail-panel .section-tab.active, :root.hud:not(.light) .detail-panel .section-tab.active{
-  box-shadow:none!important;
-}
-:root.cyber:not(.light) .detail-panel .section-tab.active .tab-count,
-:root.hud:not(.light) .detail-panel .section-tab.active .tab-count{color:#D8FFF1!important}
-/* 2b) 六要素激活态：底色用赛博自己的要素色（同色相，不取商务黑）；
-   选中态不加任何框线/光影（box-shadow:none，豆包2 的 1px 内环与底部 2px 绿线一并去掉，
-   2026-12-27 23:05 修订），只留纯色底 + 深色字 */
-:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem]{
-  background:var(--tab-el-c,#4EF5C0)!important;
-  color:#04120D!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-}
-:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem] .tab-count, :root.hud:not(.light) .detail-panel .section-tab.active[data-elem] .tab-count{color:#04120D!important}
-:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="os"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="os"]{--tab-el-c:var(--c-el-os)}
-:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="md"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="md"]{--tab-el-c:var(--c-el-md)}
-:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="td"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="td"]{--tab-el-c:var(--c-el-td)}
-:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="bp"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="bp"]{--tab-el-c:var(--c-el-bp)}
-:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="ip"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="ip"]{--tab-el-c:var(--c-el-ip)}
-:root.cyber:not(.light) .detail-panel .section-tab.active[data-elem="ra"], :root.hud:not(.light) .detail-panel .section-tab.active[data-elem="ra"]{--tab-el-c:var(--c-el-ra)}
-/* 3) 分区外框与说明字：旧赛博的青色线 → 荧光薄荷；说明字从偏蓝灰 → 薄荷灰 */
-:root.cyber:not(.light) .detail-panel .section-block, :root.hud:not(.light) .detail-panel .section-block{
-  border-color:rgba(78,245,192,.14)!important;
-}
-:root.cyber:not(.light) .detail-panel .desc-text, :root.hud:not(.light) .detail-panel .desc-text{color:#9FBDB2!important}
-:root.cyber:not(.light) .detail-panel .item-card-desc-row, :root.hud:not(.light) .detail-panel .item-card-desc-row{color:#5F8B7E!important}
-/* 4) 卡片 hover：加一圈荧光边，明确"可点" */
-:root.cyber:not(.light) .detail-panel .item-card:hover, :root.hud:not(.light) .detail-panel .item-card:hover{
-  background:#0F201C!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.45),inset 0 0 22px -10px rgba(78,245,192,.45)!important;
-}
-/* 5) 徽标：CFG 用琥珀（原 #FFD60A 太跳），tcode / table 标签保留 SAP 蓝与棕的语义，只压亮度 */
-:root.cyber:not(.light) .detail-panel .tag-config, :root.hud:not(.light) .detail-panel .tag-config{
-  background:rgba(255,209,102,.12)!important; color:#FFD166!important; border-color:rgba(255,209,102,.32)!important;
-}
-:root.cyber:not(.light) .detail-panel .tag-tcode, :root.hud:not(.light) .detail-panel .tag-tcode{
-  background:rgba(88,166,255,.10)!important; border-color:rgba(88,166,255,.26)!important;
-}
-:root.cyber:not(.light) .detail-panel .tag-table, :root.hud:not(.light) .detail-panel .tag-table{
-  background:rgba(199,127,78,.10)!important; border-color:rgba(199,127,78,.26)!important;
-}
-/* 6) 宽版列表视图（Type / Importance / Module 分组）：组头与卡片 hover / 选中 */
-:root.cyber:not(.light) .detail-panel .all-scn-group, :root.hud:not(.light) .detail-panel .all-scn-group{
-  border-color:rgba(26,52,45,.9)!important;
-}
-:root.cyber:not(.light) .detail-panel .all-scn-gcount, :root.hud:not(.light) .detail-panel .all-scn-gcount{color:#4E7568!important}
-:root.cyber:not(.light) .detail-panel .all-scn-grid .ckp-chip:hover,
-:root.hud:not(.light) .detail-panel .all-scn-grid .ckp-chip:hover{
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.55)!important;
-}
-:root.cyber:not(.light) .detail-panel .all-scn-grid .ckp-chip.active,
-:root.cyber:not(.light) .detail-panel .all-scn-grid .ckp-chip.selected,
-:root.hud:not(.light) .detail-panel .all-scn-grid .ckp-chip.active,
-:root.hud:not(.light) .detail-panel .all-scn-grid .ckp-chip.selected{
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.85),0 0 14px -6px rgba(78,245,192,.55)!important;
-}
-/* 7) 面板内滚动条 */
-:root.cyber:not(.light) .detail-panel::-webkit-scrollbar,
-:root.hud:not(.light) .detail-panel::-webkit-scrollbar{width:8px}
-:root.cyber:not(.light) .detail-panel::-webkit-scrollbar-thumb,
-:root.hud:not(.light) .detail-panel::-webkit-scrollbar-thumb{
-  background:rgba(78,245,192,.26); border-radius:0;
-}
-
-/* ==================== §C18 顶栏五色光带（banner） ====================
-   用户选定：就要前任那条"青→紫→洋红→橙→绿"的五色光带（他觉得漂亮）。
-   采用，但做三处工程修正，颜色照旧：
-     1) 不挂外链位图（旧版那张 2368×180 压进 53px 顶栏，取不到图整条就空）——改为纯渐变横向着色，
-        纵向不再被压扁，1440 与 390 都是同一条带子。
-     2) 左端（字标）与右端（Atlas / Radar 两个按钮）各压一层同底色遮罩：五色里最亮的橙/绿正好落在
-        右侧按钮区，不压会让灰字直接糊掉。
-     3) 下沿 14% 渐隐到页面底色，接缝不硬；顶边只收一点暗，保住色相饱和度。
-   底部 8px 刻度尺保留，压在最上层。
-   ========================================================================== */
-:root.cyber:not(.light) #header, :root.hud:not(.light) #header{
-  background-image:
-    /* 1 底沿刻度尺（1px 细齿，压在最上） */
-    repeating-linear-gradient(90deg, rgba(78,245,192,.34) 0 1px, transparent 1px 9px),
-    /* 2 斜纹格栅：把色带做成"灯管"而不是彩虹贴纸 */
-    repeating-linear-gradient(45deg, rgba(0,0,0,.34) 0 2px, rgba(0,0,0,0) 2px 5px),
-    /* 3 左端遮罩（字标区） */
-    linear-gradient(90deg, rgba(5,9,10,.96) 0%, rgba(5,9,10,.72) 11%, rgba(5,9,10,.20) 24%, transparent 34%),
-    /* 4 右端遮罩（Atlas / Radar / 图标区） */
-    linear-gradient(270deg, rgba(5,9,10,.96) 0%, rgba(5,9,10,.80) 9%, rgba(5,9,10,.30) 20%, transparent 32%),
-    /* 5 顶线一线高光 + 下沿渐隐 */
-    linear-gradient(180deg, rgba(255,255,255,.10) 0%, transparent 8%, transparent 70%, rgba(5,9,10,.55) 100%),
-    /* 6 五色带本体（满高，靠格栅压暗） */
-    linear-gradient(90deg, #2BF0F5 0%, #8B6BFF 24%, #FF3D9E 46%, #FF8A3D 66%, #4CF0A0 84%, #2BF0F5 100%)!important;
-  background-size:100% 1px, auto, auto, auto, auto, 100% 100%!important;
-  background-position:0 100%, 0 0, 0 0, 0 0, 0 0, 0 0!important;
-  background-repeat:no-repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat!important;
-  background-blend-mode:normal, multiply, normal, normal, normal, normal!important;
-  background-color:rgba(4,9,9,.94)!important;
-}
-/* ==================== §C19 交互霓虹（hover / 选中）· 对齐 + 去白雾 ====================
-   静态一律不动：霓虹预算全部花在指针到达的位置。覆盖对象：
-     · 主页 Module Map 模块卡 .ckp-cap
-     · 主页 / Tag Store 场景卡 .ckp-chip，及场景分组 .ckp-tag-grp
-     · Atlas Grid 子视图模块卡 .module-card（与主页同一套语汇）
-     · Atlas 页签 .avs-btn / .subnav-item、顶栏视图切换、Codex 条目卡 / IP 药丸
-   本轮口径（2026-12-27 22:45 修订）：
-     1) 去白雾：删掉卡片 hover 铺底的两层半透明彩色渐变与大面积 inset 内发光，
-        卡底压到 --sel-bg-dark（#030807，接近商务黑纯黑），只留描边 +
-        同色系内晕 + 彩色外霓虹光晕 + 子元素发光，观感干净通透、不再泛白起雾。
-     2) 对齐：Atlas Grid 模块卡与主页模块卡用同一套 hover 视觉
-        （1px 环 + 内晕 28px/-4px 72% + 10/26/48px 三层外光）；Atlas 页签 /
-        子导航只保留 §C9 底色 + 1px 内环。
-     3) 不加左竖条：模块卡 / 场景卡 / 页签 / 子导航 / Codex 条目卡一律不加 3px 左竖条——
-        竖线在 BP 里有 Level 1/2 层级含义，强调只用描边 + 光晕。
-   明确不做：Atlas Graph 与 Tag Store 的 Graph —— 节点、连线画在 canvas，CSS 够不到；
-     且它们自带"悬停聚焦"（描环 + 点亮连线 + 压暗其余），再叠霓虹会把
-     "连线粗细 = IP 集成点数量"这条编码搅成装饰。顶栏 V3 灯管格栅不动。
-   只用 background / box-shadow / border-color / clip-path，不新增元素、不动 position，
-   故零几何位移；过渡 .18s，移开即复原。
-   ====================================================================== */
-
-/* —— 主页 Module Map 模块卡：去白雾后的基准语汇 —— */
-:root.cyber:not(.light) .ckp-cap, :root.hud:not(.light) .ckp-cap{transition:box-shadow .18s ease,border-color .18s ease,background-color .18s ease,filter .18s ease}
-:root.cyber:not(.light) .ckp-cap:hover, :root.hud:not(.light) .ckp-cap:hover{
-  border-color:color-mix(in srgb,var(--mc) 78%,transparent)!important;
-  border-top-color:var(--mc)!important;
-  background:var(--sel-bg-dark)!important;
-  background-image:none!important;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb,var(--mc) 85%,transparent),
-    inset 0 0 28px -4px color-mix(in srgb,var(--mc) 72%,transparent)!important;
-  /* 切角 clip-path 会裁掉 box-shadow 外光晕；用 drop-shadow 按豆包2 原值还原 10/26/48px 三层外光
-     （1px 实环留在 box-shadow；白雾渐变底按去白雾口径不恢复） */
-  filter:drop-shadow(0 0 10px color-mix(in srgb,var(--mc) 80%,transparent))
-         drop-shadow(0 0 26px color-mix(in srgb,var(--mc) 55%,transparent))
-         drop-shadow(0 0 48px color-mix(in srgb,color-mix(in srgb,var(--mc) 60%,#7B5BFF) 34%,transparent))!important;
-}
-:root.cyber:not(.light) .ckp-cap:hover .ckp-cap-ab, :root.hud:not(.light) .ckp-cap:hover .ckp-cap-ab{color:#FFFFFF!important;text-shadow:0 0 10px color-mix(in srgb,var(--mc) 90%,transparent),0 0 22px color-mix(in srgb,var(--mc) 55%,transparent)!important}
-:root.cyber:not(.light) .ckp-cap:hover .ckp-cap-ct, :root.hud:not(.light) .ckp-cap:hover .ckp-cap-ct{color:#EAF6FF!important;opacity:1!important;text-shadow:0 0 8px color-mix(in srgb,var(--mc) 70%,transparent)!important}
-:root.cyber:not(.light) .ckp-cap:hover .ckp-cap-dots i, :root.hud:not(.light) .ckp-cap:hover .ckp-cap-dots i{box-shadow:0 0 5px currentColor,0 0 12px color-mix(in srgb,currentColor 55%,transparent)!important}
-
-/* —— 主页 / Tag Store 场景卡：同套去白雾口径 —— */
-:root.cyber:not(.light) .ckp-chip, :root.hud:not(.light) .ckp-chip{transition:box-shadow .18s ease,border-color .18s ease,filter .18s ease}
-:root.cyber:not(.light) .ckp-chip:hover, :root.hud:not(.light) .ckp-chip:hover{
-  border-color:color-mix(in srgb,var(--tc) 72%,transparent)!important;
-  background:var(--sel-bg-dark)!important;
-  background-image:none!important;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb,var(--tc) 70%,transparent),
-    inset 0 0 28px -4px color-mix(in srgb,var(--tc) 68%,transparent)!important;
-  /* 同主页模块卡：drop-shadow 按豆包2 原值还原 14/34/58px 三层外光 */
-  filter:saturate(1.1)
-         drop-shadow(0 0 14px color-mix(in srgb,var(--tc) 62%,transparent))
-         drop-shadow(0 0 34px color-mix(in srgb,var(--tc) 40%,transparent))
-         drop-shadow(0 0 58px color-mix(in srgb,color-mix(in srgb,var(--tc) 55%,#00D5F0) 30%,transparent))!important;
-}
-:root.cyber:not(.light) .ckp-chip:hover *, :root.hud:not(.light) .ckp-chip:hover *{text-shadow:0 0 9px color-mix(in srgb,var(--tc) 65%,transparent)}
-:root.cyber:not(.light) .ckp-tag-grp:hover, :root.hud:not(.light) .ckp-tag-grp:hover{border-left-color:var(--tc)!important;box-shadow:-1px 0 14px -6px var(--tc)}
-:root.cyber:not(.light) .ckp-chip.active, :root.cyber:not(.light) .ckp-chip.selected,
-:root.hud:not(.light) .ckp-chip.active, :root.hud:not(.light) .ckp-chip.selected{
-  border-color:color-mix(in srgb,var(--tc) 80%,transparent)!important;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--tc) 55%,transparent),0 0 18px color-mix(in srgb,var(--tc) 50%,transparent),0 0 42px color-mix(in srgb,var(--tc) 22%,transparent)!important;
-}
-
-/* —— Atlas 页签 / 子导航：回到豆包2 基线（不切角、不加左竖条与外光；选中只保留 §C9 的底色与 1px 内环） —— */
 :root.cyber:not(.light) .title-mode:hover, :root.hud:not(.light) .title-mode:hover{box-shadow:0 0 0 1px rgba(78,245,192,.45),0 0 16px rgba(78,245,192,.35),0 0 34px rgba(224,40,100,.18)!important}
 
 /* —— Atlas Grid：与主页模块卡完全同一套语汇（6px 右下切角 + 同色霓虹），用模块自身颜色 —— */
@@ -1889,7 +1502,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 /* —— Codex 条目卡 / IP 药丸：深色底 + 彩色外晕同一套 hover（条目卡不加左竖条，避免与 BP Level 线混淆） —— */
 :root.cyber:not(.light) .detail-panel .item-card:hover, :root.hud:not(.light) .detail-panel .item-card:hover{
   border-color:color-mix(in srgb,var(--c,var(--accent-blue)) 58%,transparent)!important;
-  background:var(--sel-bg-dark)!important;
+  background:var(--scn-entry-bg)!important;
   box-shadow:0 0 0 1px color-mix(in srgb,var(--c,var(--accent-blue)) 38%,transparent)!important;
   /* 豆包2 条目卡 hover：无内晕，外光 16px 40% + 34px 18% 两层（用 drop-shadow 绕过切角裁切） */
   filter:drop-shadow(0 0 16px color-mix(in srgb,var(--c,var(--accent-blue)) 40%,transparent))
@@ -1903,10 +1516,10 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
    新赛博 §C0 未覆盖 --scn-entry-bg 与矩阵表头 token，宽版 Codex 条目/矩阵会沿用商务黑
    的蓝灰块（#384555 / #8d8d8d），与终端暗绿底不搭。按赛博语汇补齐，不改几何与字号。 */
 :root.cyber:not(.light), :root.hud:not(.light){
-  --scn-entry-bg:#0A1211;
-  --wide-header:#07120F;
-  --wide-header-fg:#7FF7CE;
-  --wide-header-border:rgba(78,245,192,.28);
+  --scn-entry-bg:#172D27;  /* §C70b 条目回 §C68 已确认的绿底：与中性黑模块/场景拆档，条目悬停不压黑、凸起口径不变 */
+  --wide-header:var(--cyber-hdr-bg);
+  --wide-header-fg:#D8C68F;
+  --wide-header-border:rgba(78,245,192,.34);
 }
 
 /* ==================== §C20 放开尺度·赛博终端氛围强化（丰富霓虹版） ====================
@@ -1942,14 +1555,20 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 }
 
 /* —— 8. 慢速横向 CRT 扫描线动画：柔光带缓慢下移，14s/轮，无频闪 —— */
+/* §C82（2026-12-30 二稿）：14s 连续扫 → 20s 偶发一次。
+   原 keyframes 0→100% 是匀速扫过整屏，等于「一直在扫」。改成前 8% 走完全程、
+   其余 92% 停在 100vh（屏外）——扫一次用 1.6s，之后静默 18.4s。
+   静态横纹 .hud-scan（0deg 1px/3px 材质）不动，它负责 CRT 质感，不是动的部分。
+   配套新增 §C83 灯管偶发启辉，两者相位错开，界面读起来是「活的机器」而不是「一直在喷」。 */
 @keyframes cyber-crt-scan{
   0%{transform:translateY(-180px)}
+  8%{transform:translateY(100vh)}
   100%{transform:translateY(100vh)}
 }
 :root.cyber:not(.light) body::after, :root.hud:not(.light) body::after{
   content:"";position:fixed;left:0;top:0;right:0;height:180px;z-index:9999;pointer-events:none;
   background:linear-gradient(180deg,transparent 0%,rgba(78,245,192,.055) 46%,rgba(140,255,217,.09) 50%,rgba(78,245,192,.055) 54%,transparent 100%);
-  animation:cyber-crt-scan 14s linear infinite;
+  animation:cyber-crt-scan 20s linear infinite;
 }
 @media (prefers-reduced-motion:reduce){
   :root.cyber:not(.light) body::after, :root.hud:not(.light) body::after{animation:none;opacity:0}
@@ -1967,7 +1586,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
     0 0 14px -4px rgba(78,245,192,.32),
     0 26px 52px -38px #000!important;
 }
-:root.cyber:not(.light) .rdr-tbl thead th, :root.hud:not(.light) .rdr-tbl thead th,
+/* §C66：thead th 阴影交回 --hdr-note-shadow，此处仅留 tbody td 点线 */
 :root.cyber:not(.light) .rdr-tbl tbody td, :root.hud:not(.light) .rdr-tbl tbody td{
   box-shadow:inset 0 -1px 0 rgba(78,245,192,.34),0 1px 6px -3px rgba(78,245,192,.28)!important;
 }
@@ -2004,14 +1623,10 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
     0 8px 26px rgba(0,0,0,.60)!important;
 }
 
-/* —— 5. Tcode / 表名 / 步骤编号：RGB 色彩偏移故障，静态可见、hover 加强；正文不加 —— */
-:root.cyber:not(.light) .tag-tcode, :root.hud:not(.light) .tag-tcode,
-:root.cyber:not(.light) .tag-table, :root.hud:not(.light) .tag-table,
+/* —— 5. 步骤编号：RGB 色彩偏移故障，静态可见、hover 加强；Label（tcode/table）不重影，见 §C52 —— */
 :root.cyber:not(.light) .step-num, :root.hud:not(.light) .step-num{
   text-shadow:-1px 0 rgba(224,40,100,.62),1px 0 rgba(78,245,192,.62),0 0 8px rgba(78,245,192,.26)!important;
 }
-:root.cyber:not(.light) .tag-tcode:hover, :root.hud:not(.light) .tag-tcode:hover,
-:root.cyber:not(.light) .tag-table:hover, :root.hud:not(.light) .tag-table:hover,
 :root.cyber:not(.light) .step-num:hover, :root.hud:not(.light) .step-num:hover{
   text-shadow:-1.6px 0 rgba(224,40,100,.90),1.6px 0 rgba(78,245,192,.90),0 0 12px rgba(78,245,192,.50)!important;
 }
@@ -2150,7 +1765,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 :root.cyber:not(.light) .ckp-chip, :root.hud:not(.light) .ckp-chip{position:relative!important}
 :root.cyber:not(.light) .ckp-cap, :root.hud:not(.light) .ckp-cap{
   clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)!important;
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.10),inset 0 -16px 20px -20px rgba(78,245,192,.55)!important;
+  box-shadow:var(--ckp-cap-shadow)!important;
 }
 :root.cyber:not(.light) .ckp-chip, :root.hud:not(.light) .ckp-chip{
   clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)!important;
@@ -2187,7 +1802,7 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 :root.cyber:not(.light) :is(.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node,.scn-build-card):hover,
 :root.hud:not(.light) :is(.detail-panel .item-card,.ra-report-item,.scn-step,.scn-list-row,.scn-hub-node,.scn-build-card):hover{
   border-color:var(--cyber-entry-hover-border)!important;
-  background:var(--sel-bg-dark)!important;
+  background:var(--scn-entry-bg)!important;
   box-shadow:var(--cyber-entry-hover-ring)!important;
   filter:var(--cyber-entry-hover-glow)!important;
 }
@@ -2416,15 +2031,17 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
    Last Scan 原先只取 --scn-entry-shadow，少了标准条目那条顶部白高光，显得更平。
    直接沿用 §3.10 标准条目的同一套阴影，零新增色值，不动基线 / JS / 商务黑。 */
 :root.light .rdr-ls{
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.70),0 1px 3px rgba(58,46,28,.10);
+  box-shadow:var(--scn-entry-shadow);
 }
 
-/* ==================== §C27 Last Scan 与标准 Codex 条目凸起统一（2026-12-28） ====================
-   只动主题层，不动基线 / JS / 商务黑；直接沿用 §C20 标准条目的同一套内描边 + 内发光，
-   不带 §C20 的切角（Last Scan 保持原矩形），零新增色值。 */
+/* ==================== §C27 Last Scan 与标准 Codex 条目凸起统一（§C64 重定稿） ====================
+   商务黑下 .rdr-ls 与标准 Codex 条目共用 --scn-entry-shadow（外影 + 顶高光），凸起明显；
+   赛博 §C20 时期的纯内描边已过时。§C64 起改用 §C63 条目级同一套 --scn-entry-bg
+   + --scn-entry-shadow，矩形保持，静态凸起与标准/宽版 Codex 完全同档。 */
 :root.cyber:not(.light) .rdr-ls,
 :root.hud:not(.light) .rdr-ls{
-  box-shadow:inset 0 0 0 1px rgba(78,245,192,.24),inset 0 0 18px -10px rgba(78,245,192,.30);
+  background:var(--scn-entry-bg)!important;
+  box-shadow:var(--scn-entry-shadow)!important;
 }
 
 /* ==================== §C28 三层氛围（背景氛围 / 信息静态 / 交互霓虹） 2026-12-28 ====================
@@ -2550,17 +2167,12 @@ html.cyber:not(.light) #header .hdr-sun{display:none!important}
 :root.light .ckp-zone{
   background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(138,106,74,.045) 27px 28px)!important;
 }
-/* —— 朱文方印：两处点睛，只占标题右端留白，不压字 —— */
-:root.light .ckp-datahealth .ckp-zone-title{
+/* —— 朱文方印：只在主页 Module Map 标题行右端留白盖一枚，方正规整、不压字；
+   Codex / 宽版面板标题与 Meta Stats 的印章已撤（每版都有且会落到叉旁，观感像多余标志） —— */
+:root.light .ckp-modulemap .ckp-zone-head{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='2' fill='none' stroke='%238A2620' stroke-opacity='.52' stroke-width='2.2'/%3E%3Cg fill='none' stroke='%238A2620' stroke-opacity='.52' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M10 12h20M20 9v22M12 21h16M14 29h12M13 12v9M27 12v9'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat:no-repeat;
-  background-position:calc(100% + 8px) center;
-  background-size:20px 20px;
-}
-:root.light .panel-title{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='2' fill='none' stroke='%238A2620' stroke-opacity='.52' stroke-width='2.2'/%3E%3Cg fill='none' stroke='%238A2620' stroke-opacity='.52' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M10 12h20M20 9v22M12 21h16M14 29h12M13 12v9M27 12v9'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat:no-repeat;
-  background-position:right center;
+  background-position:right 14px center;
   background-size:20px 20px;
 }
 /* —— banner：远山一层 + 淡雾一抹，压在现有山脊之下 —— */
@@ -2884,7 +2496,7 @@ background-image:
     linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
     linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat,
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20132%2092%27%3E%20%3Cg%20transform%3D%27rotate%2832%2066%2046%29%27%3E%20%3Cpath%20d%3D%27M20%2028%20L108%2028%20L116%2034%20L108%2042%20L118%2050%20L104%2060%20L20%2060%20L26%2052%20L20%2044%20L26%2036%20Z%27%20fill%3D%27%23162024%27%20fill-opacity%3D%27.92%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%271%27%2F%3E%20%3Cpath%20d%3D%27M20%2028%20L26%2036%20L20%2044%20L26%2052%20L20%2060%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%27.8%27%2F%3E%20%3Ctext%20x%3D%2730%27%20y%3D%2743%27%20font-family%3D%27monospace%27%20font-size%3D%279%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.85%27%3ESEC-07%20%2F%20CHK%3C%2Ftext%3E%20%3Cg%20fill%3D%27%234ef5c0%27%20fill-opacity%3D%27.55%27%3E%20%3Crect%20x%3D%2730%27%20y%3D%2749%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2734%27%20y%3D%2749%27%20width%3D%274%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2740%27%20y%3D%2749%27%20width%3D%271%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2744%27%20y%3D%2749%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2750%27%20y%3D%2749%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2755%27%20y%3D%2749%27%20width%3D%275%27%20height%3D%277%27%2F%3E%20%3Crect%20x%3D%2763%27%20y%3D%2749%27%20width%3D%272%27%20height%3D%277%27%2F%3E%3Crect%20x%3D%2768%27%20y%3D%2749%27%20width%3D%273%27%20height%3D%277%27%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%2799%27%20cy%3D%2748%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%27.9%27%2F%3E%20%3Ctext%20x%3D%2799%27%20y%3D%2751%27%20text-anchor%3D%27middle%27%20font-family%3D%27monospace%27%20font-size%3D%277%27%20font-weight%3D%27bold%27%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.7%27%3EOK%3C%2Ftext%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") calc(100% - 122px) 40px/116px 82px no-repeat!important;
-  filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
+  filter:drop-shadow(0 0 2px rgba(78,245,192,.30))!important;
   pointer-events:none!important;z-index:9!important;
 }
 /* —— ② Module Map：撤右下分叉屏裂，右下沿放崩块 B；线束（0 74%）与铆钉不动 —— */
@@ -3128,4 +2740,1236 @@ background-image:
     linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat!important;
   filter:drop-shadow(0 0 3px rgba(78,245,192,.45))!important;
   pointer-events:none!important;z-index:9!important;
+}
+/* ==================== §C44 赛博 Banner 铺满精修（后置覆盖 §C29） 2026-12-28 ====================
+     按 Max 验收：保留五色带铺满整条 53px 顶栏（不做上暗下亮的一半一半）；
+     · 斜纹格栅 45deg .34/2px-5px → .20/2px-6px，色带更顺滑不显粗条纹贴纸；
+     · 48% 处叠一层玫红局部光晕，玫红段更集中提亮；
+     · 底沿刻度尺补每 45px 一根主刻度，中部上方 10px 放两颗极小 HUD 状态灯（青 / 粉）；
+     · 顶线高光与底沿渐隐保留，左右遮罩照旧压住字标 / Atlas·Radar 按钮可读性。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph / 战损装饰；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) #header, :root.hud:not(.light) #header{
+  background-color:rgba(4,9,9,.96)!important;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(78,245,192,.42) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, rgba(196,255,236,.78) 0 1px, transparent 1px 45px),
+    radial-gradient(circle 2px at 50% 10px, rgba(78,245,192,.95) 0 60%, transparent 100%),
+    radial-gradient(circle 2px at calc(50% + 10px) 10px, rgba(255,46,136,.90) 0 60%, transparent 100%),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.20) 0 2px, transparent 2px 6px),
+    linear-gradient(90deg, rgba(5,9,10,.96) 0%, rgba(5,9,10,.74) 11%, rgba(5,9,10,.22) 24%, transparent 34%),
+    linear-gradient(270deg, rgba(5,9,10,.96) 0%, rgba(5,9,10,.80) 9%, rgba(5,9,10,.30) 20%, transparent 32%),
+    linear-gradient(180deg, rgba(255,255,255,.14) 0%, transparent 8%, transparent 66%, rgba(4,9,9,.52) 100%),
+    radial-gradient(38% 180% at 48% 66%, rgba(255,46,136,.45), transparent 72%),
+    linear-gradient(90deg, #2BF0F5 0%, #8B6BFF 18%, #FF2E9A 36%, #FF58B4 48%, #FF2E9A 58%, #FF8A3D 74%, #4CF0A0 88%, #2BF0F5 100%)!important;
+  background-size:100% 1px, 100% 3px, 100% 100%, 100% 100%, auto, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%!important;
+  background-position:0 100%, 0 100%, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0!important;
+  background-repeat:repeat-x, repeat-x, no-repeat, no-repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat!important;
+  background-blend-mode:normal, normal, normal, normal, multiply, normal, normal, normal, screen, normal!important;
+  box-shadow:
+    inset 0 1px 0 rgba(196,255,236,.22),
+    inset 0 -1px 0 rgba(78,245,192,.48),
+    0 8px 26px rgba(0,0,0,.60)!important;
+}
+
+/* ==================== §C45 赛博 Banner 立体层次对齐 + A 档双向菱格编织（后置覆盖 §C44） 2026-12-28 ====================
+     按 Max 验收：赛博顶栏立体感对齐商务黑同一套层次，条纹改为与商务黑 A 档同几何的双向菱格编织。
+     · 立体：顶高光 + 内底暗槽 + 1px 接触硬影 + 两层软投影，并保留赛博青色底沿发光；
+     · 纹理：单向 45° 2px/6px → 45° + 135° 双向交叉 2px/4px（A 档几何，赛博五色带用既有黑色 multiply 格栅，确保亮带上可辨）；
+     · 五色带铺满、玫红局部光晕、底沿刻度尺、两颗 HUD 状态灯、左右遮罩照旧；
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph / 战损装饰；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) #header, :root.hud:not(.light) #header{
+  background-color:rgba(4,9,9,.96)!important;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(78,245,192,.42) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, rgba(196,255,236,.78) 0 1px, transparent 1px 45px),
+    radial-gradient(circle 2px at 50% 10px, rgba(78,245,192,.95) 0 60%, transparent 100%),
+    radial-gradient(circle 2px at calc(50% + 10px) 10px, rgba(255,46,136,.90) 0 60%, transparent 100%),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.20) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 2px, transparent 2px 4px),
+    linear-gradient(90deg, rgba(5,9,10,.96) 0%, rgba(5,9,10,.74) 11%, rgba(5,9,10,.22) 24%, transparent 34%),
+    linear-gradient(270deg, rgba(5,9,10,.96) 0%, rgba(5,9,10,.80) 9%, rgba(5,9,10,.30) 20%, transparent 32%),
+    linear-gradient(180deg, rgba(255,255,255,.14) 0%, transparent 8%, transparent 66%, rgba(4,9,9,.52) 100%),
+    radial-gradient(38% 180% at 48% 66%, rgba(255,46,136,.45), transparent 72%),
+    linear-gradient(90deg, #2BF0F5 0%, #8B6BFF 18%, #FF2E9A 36%, #FF58B4 48%, #FF2E9A 58%, #FF8A3D 74%, #4CF0A0 88%, #2BF0F5 100%)!important;
+  background-size:100% 1px, 100% 3px, 100% 100%, 100% 100%, auto, auto, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%!important;
+  background-position:0 100%, 0 100%, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0!important;
+  background-repeat:repeat-x, repeat-x, no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat!important;
+  background-blend-mode:normal, normal, normal, normal, multiply, multiply, normal, normal, normal, screen, normal!important;
+  box-shadow:
+    inset 0 1px 0 rgba(196,255,236,.30),
+    inset 0 -2px 0 rgba(0,0,0,.55),
+    inset 0 -1px 0 rgba(78,245,192,.48),
+    0 1px 0 rgba(0,0,0,.85),
+    0 6px 12px rgba(0,0,0,.75),
+    0 16px 30px rgba(0,0,0,.55)!important;
+}
+
+/* ==================== §C46 赛博 Banner 下拉 6px 凸起（后置覆盖 §C45 定位） 2026-12-28 ====================
+     按 Max 验收：赛博与商务黑同步下拉 6px，露出页面底色缝 + 顶高光线，凸起更像一块抬起的板；
+     只加 margin-top / top，§C45 的五色带、格栅、刻度尺、HUD 灯、立体光影全部不动；
+     sticky 滚动时同样保持 6px 顶缝；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) #header, :root.hud:not(.light) #header{
+  margin-top:6px!important;
+  top:6px!important;
+}
+
+/* ==================== §C47 赛博 Banner 下拉 4px + 底沿线内缩上提 3px（后置覆盖 §C45/§C46） 2026-12-28 ====================
+     按 Max 反馈：下拉 6px 后底沿那根线跟着进了下面内容区——下拉改为 4px，底沿刻度尺 / 青色发光线 / 内底暗槽
+     在 header 盒内上提 3px，让线留在 Banner 里、不压内容；五色带、格栅、HUD 灯、立体高光与投影不动；
+     border-bottom 透明，底口交给内缩后的青色线；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) #header, :root.hud:not(.light) #header{
+  margin-top:4px!important;
+  top:4px!important;
+  border-bottom-color:transparent!important;
+  background-position:0 calc(100% - 3px), 0 calc(100% - 3px), 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0!important;
+  box-shadow:
+    inset 0 1px 0 rgba(196,255,236,.30),
+    inset 0 -5px 0 rgba(0,0,0,.55),
+    inset 0 -4px 0 rgba(78,245,192,.48),
+    0 1px 0 rgba(0,0,0,.85),
+    0 6px 12px rgba(0,0,0,.75),
+    0 16px 30px rgba(0,0,0,.55)!important;
+}
+
+/* ==================== §C48 赛博 Banner 底沿线放回底部（覆盖 §C47 内缩） 2026-12-28 ====================
+     按 Max 验收：之前把底沿线内缩上提 3px 是误判（内容区那条线是 .ckp-radar-row 自带虚线，已另行撤掉）；
+     赛博与商务黑同步把刻度尺 / 青色底沿发光线 / 内底暗槽放回 Banner 底部（内缩 0px），
+     刻度尺回到 0 100%、青线回 inset 0 -1px、暗槽回 2px 板厚；五色带 / 格栅 / HUD 灯 / 高光 / 投影不动；
+     下拉 4px 不变；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) #header, :root.hud:not(.light) #header{
+  background-position:0 100%, 0 100%, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0!important;
+  box-shadow:
+    inset 0 1px 0 rgba(196,255,236,.30),
+    inset 0 -2px 0 rgba(0,0,0,.55),
+    inset 0 -1px 0 rgba(78,245,192,.48),
+    0 1px 0 rgba(0,0,0,.85),
+    0 6px 12px rgba(0,0,0,.75),
+    0 16px 30px rgba(0,0,0,.55)!important;
+}
+
+/* ==================== §C49 状态条：半透明分段灯格（覆盖 §C6，2026-12-29） ====================
+     按 Max 验收：§C6 警示胶带（实色暗渐变 + 26% 黑斜纹 + 近黑字）黑字斜纹区对比仅 1.1–1.6；
+     §C49 首版 3px 实心顶条又与 .ckp-cap / .module-card 的 border-top-color:var(--mc) 撞风格，撤掉。
+     试版五（§C60）：撤掉外框与每段四周亮描边、撤掉 45° 斜线；状态色底定在 54%→36%
+     （48%→30% 偏暗、72%→52% 近似实体，取中段保住半透明机柜语汇），外晕 30%；
+     仍留 2px 暗缝 + #EAF6FF 亮白字与暗投影，不画方框、不画斜线。
+     色值全部走 §C53 派生，作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) .ckp-sbar, :root.hud:not(.light) .ckp-sbar{
+  background:rgba(3,8,7,.72)!important;
+  padding:2px!important;
+  gap:2px!important;
+  box-shadow:none!important;
+}
+:root.cyber:not(.light) .ckp-sbar-seg, :root.hud:not(.light) .ckp-sbar-seg{
+  position:relative;
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--c) 54%, transparent) 0%,
+      color-mix(in srgb, var(--c) 36%, transparent) 100%)!important;
+  box-shadow:0 0 10px color-mix(in srgb, var(--c) 30%, transparent)!important;
+}
+:root.cyber:not(.light) .ckp-sbar-seg::after, :root.hud:not(.light) .ckp-sbar-seg::after{
+  background:none!important;
+}
+:root.cyber:not(.light) .ckp-sbar-txt, :root.hud:not(.light) .ckp-sbar-txt{
+  color:#EAF6FF!important;
+  text-shadow:0 0 6px color-mix(in srgb, var(--c) 45%, transparent), 0 1px 2px rgba(0,0,0,.90)!important;
+}
+
+/* ==================== §C50 两基石 CFG/ENH：主页 Meta Stats 与标准 Codex 统一（2026-12-29） ====================
+     现状：主页 .ckp-cfg-seg 被 §C28 写死亮琥珀实底 + 深墨字；标准 Codex .config-enh-label /
+     .tag-config 仍走基线 --c-lab-cfg-bg 柠檬黄半透明，两处对不上（且都不在赛博半透明语汇内）。
+     定稿：单一色源 --c-cornerstone（赛博琥珀 #FFD166，与状态色 --c-st-conflicted 同源），
+     主页与标准 Codex 共用 §C49 同一套「底半透明、边实、字亮」：
+       20%→9% 半透明琥珀底透出暗场 + 55% 琥珀亮描边 + #EAF6FF 亮白字 + 暗投影；
+     撤销 §C11/§C12 暗槽、§C28 亮琥珀实底，不再写死渐变；hover 保留点亮反馈。
+     作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light), :root.hud:not(.light){
+  --c-cornerstone:#FFD166;
+}
+:root.cyber:not(.light) .ckp-cfg-seg.cfg, :root.hud:not(.light) .ckp-cfg-seg.cfg,
+:root.cyber:not(.light) .ckp-cfg-seg.enh, :root.hud:not(.light) .ckp-cfg-seg.enh,
+:root.cyber:not(.light) .detail-panel .config-enh-label, :root.hud:not(.light) .detail-panel .config-enh-label,
+:root.cyber:not(.light) .detail-panel .tag-config, :root.hud:not(.light) .detail-panel .tag-config{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--c-cornerstone) 20%, transparent) 0%,
+    color-mix(in srgb, var(--c-cornerstone) 9%, transparent) 100%)!important;
+  color:#EAF6FF!important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--c-cornerstone) 55%, transparent),
+    0 0 10px color-mix(in srgb, var(--c-cornerstone) 22%, transparent)!important;
+  text-shadow:0 0 6px color-mix(in srgb, var(--c-cornerstone) 45%, transparent), 0 1px 2px rgba(0,0,0,.90)!important;
+}
+:root.cyber:not(.light) .detail-panel .config-enh-label .gear, :root.hud:not(.light) .detail-panel .config-enh-label .gear{
+  color:var(--c-cornerstone)!important;
+}
+:root.cyber:not(.light) .detail-panel .tag-config:hover, :root.hud:not(.light) .detail-panel .tag-config:hover{
+  /* §C59：不再给宿主加实色背景（§C58 已清宿主 clip-path，加了会变方），点亮交给 ::after 梯形 */
+  /* §C85：§C59 只挪了实色背景，把 14px 外发光留在了宿主上；宿主 clip-path 已为 none（矩形），
+     box-shadow 按矩形盒绘制 → 悬停时琥珀梯形外箍一圈方角光晕，斜角两侧露出矩形底（用户实录）。
+     改为 drop-shadow：宿主自身透明、alpha 轮廓 = 两层梯形伪元素，阴影自然跟随梯形斜边，
+     既有外发光又不出方角。box-shadow 同时清零，防止两者叠加。 */
+  color:#1A1204!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 0 5px color-mix(in srgb, var(--c-cornerstone) 46%, transparent))!important;
+  text-shadow:none!important;
+}
+
+/* ==================== §C51 六要素胶囊：三处统一回基线 --radius-pill（2026-12-29） ====================
+     基线 style_0.css:149 / 246 的 .ckp-el-card（Cockpit 六要素）与 .ckp-elbar（Meta Stats 六要素）
+     声明逐字相同，同为 var(--radius-pill) 胶囊；Radar Scan 的 .rdr-echip / .rdr-sc-chip[data-el]
+     （radar-view.js:4685 / 5008）也统一 var(--radius-pill)。六要素在语义上都是胶囊。
+     豆包 §3.2（style_2_theme.css:277）单独给 .ckp-el-card 加 border-radius:3px 造成方角割裂，
+     已删除该行；本段把四处写在一起统一守护，商务黑与素笺零命中，不改底色 / 描边 / 交互。
+   ================================================================================== */
+:root.cyber:not(.light) .ckp-el-card,
+:root.cyber:not(.light) .ckp-elbar,
+:root.cyber:not(.light) .rdr-echip,
+:root.cyber:not(.light) .rdr-sc-chip[data-el],
+:root.hud:not(.light) .ckp-el-card,
+:root.hud:not(.light) .ckp-elbar,
+:root.hud:not(.light) .rdr-echip,
+:root.hud:not(.light) .rdr-sc-chip[data-el]{
+  border-radius:var(--radius-pill)!important;
+}
+
+/* ==================== §C52 Codex Label：样式回基线 + 语义色由商务黑函数派生（2026-12-29） ====================
+     体检结论：豆包对 Label 的改动并非赛博必需——§3.14 把 tcode/table 的字色抹成青白 #BFEFF4 并加青边、
+     §C20 给 10px 小字叠红青重影、§C0 把 --radius-sm 6px→2px 使 Label 变近直角，属于只追赛博感的误伤。
+     定稿：
+       样式：.tag-tcode / .tag-table / .tag-submodule 圆角回商务黑基线 6px（--radius-sm 原值），
+             去青色硬边与 RGB 重影；CFG/ENH 保持 §C50 的梯形与半透明亮字。
+       颜色：商务黑 style_1.css 的 --c-lab-*-primary 为唯一真源，赛博运行期由
+             ColorDerive.cyber()（锁 H，S×0.95、L+0.08、上限 .78）派生 --c-lab-*，
+             底色 --c-lab-*-bg 由派生色 14% 透明生成；不再写死 hex / rgba。
+       附带：--text-muted #4E7568 → #6C9687（暗底对比 3.66 → 5.71，WCAG 达标）。
+     作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light), :root.hud:not(.light){
+  --c-lab-tcode-bg:color-mix(in srgb, var(--c-lab-tcode) 14%, transparent);
+  --c-lab-table-bg:color-mix(in srgb, var(--c-lab-table) 14%, transparent);
+  --c-lab-sub-bg:color-mix(in srgb, var(--c-lab-sub) 14%, transparent);
+  --c-lab-cfg-bg:color-mix(in srgb, var(--c-lab-cfg) 14%, transparent);
+}
+/* §C77 去覆盖（2026-12-30）：本块原先还有一条 --text-muted:#8DBBAE，
+   与 §C0（2189）里的值完全同值，纯冗余——它是当年按 WCAG 5.71 单独补的，
+   现在 2189 一次给到位（#98A09E，CR 7.1），这条补丁就没有存在理由了。
+   赛博与 hud 共用 §C0 整套调色板（hud 就是赛博的完整装饰版），字色只留 2189 一处定义，
+   两个主题自然同步，不再有"两处打架、改一处漏一处"的隐患。 */
+:root.cyber:not(.light) .tag-tcode, :root.cyber:not(.light) .tag-table,
+:root.cyber:not(.light) .tag-submodule, :root.hud:not(.light) .tag-tcode,
+:root.hud:not(.light) .tag-table, :root.hud:not(.light) .tag-submodule{
+  border-radius:6px!important;
+  border:0!important;
+  text-shadow:none!important;
+}
+:root.cyber:not(.light) .detail-panel .config-enh-label .gear,
+:root.hud:not(.light) .detail-panel .config-enh-label .gear{
+  color:var(--c-lab-cfg)!important;
+}
+
+/* ==================== §C56 模块/场景卡圆角与静态边框回商务黑基线（2026-12-29） ====================
+     Max 验收：Atlas 模块卡 .module-card、主页模块卡 .ckp-cap、主页场景卡 .ckp-chip 三处
+     在赛博下被压成 2px 近直角（§C0 --radius-sm 6px→2px、§C19/§C20 border-radius:2px!important），
+     非赛博必需；且 §C20 给 .ckp-cap / .module-card 叠了静态荧光青内描边
+     rgba(78,245,192,.26) + 22px 内晕、§C14.6 给 .ckp-cap 叠了 16px 青色底光，
+     把商务黑「顶彩条=模块色、其余三边中性」的选中/相关态混成一片绿。
+     定稿（仅三处卡片，不动面板/全局赛博环境色与 hover/选中霓虹反馈）：
+       圆角回商务黑 6px；静态边框色回商务黑中性 #2E3945（顶彩条仍为 --mc / --tc）；
+       静态投影回商务黑 --shadow-sm / --ckp-cap-shadow，撤掉静态青描边与青底光。
+       边框色改覆 --border-color 变量而非 border-*-color，避免盖掉基线
+       .module-card.selected/related.module-* 的三边本模块色（§C57 校准）。
+     作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card),
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card){
+  border-radius:6px!important;
+  --border-color:#2E3945;
+}
+/* .ckp-cap / .ckp-chip 在 §3.14 / §3.21 等处被写死 border-*-color，
+   需直接覆回商务黑中性；.module-card 只覆 --border-color，
+   让基线 selected / related / conn-hover 的三边本模块色按原规则生效。 */
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip),
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip){
+  border-left-color:#2E3945;
+  border-right-color:#2E3945;
+  border-bottom-color:#2E3945;
+}
+:root.cyber:not(.light) .module-card, :root.hud:not(.light) .module-card{
+  box-shadow:0 1px 3px rgba(0,0,0,.3)!important;
+}
+:root.cyber:not(.light) .ckp-cap, :root.hud:not(.light) .ckp-cap{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.5)!important;
+}
+
+/* ==================== §C58 两基石梯形：补齐两条斜边线（2026-12-29） ====================
+     §C50 沿用 box-shadow inset 0 0 0 1px 画描边，但基线 .ckp-cfg-seg / .tag-config /
+     .config-enh-label 用 clip-path 切出梯形，inset 描边只覆盖水平/垂直直边，
+     两条斜边无线，看起来不像完整框。
+     定稿：改为双层梯形伪元素——::before 画 55% 琥珀整圈边框，::after 画内缩 1px 的
+     20%→9% 半透明琥珀底，四边（含两斜边）完整闭合；主页用 --ckp-shape(6px 切角)，
+     标准 Codex 用 --ckp-shape-tag(7.3px 切角)；hover 点亮仍保持实底深墨字。
+     作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) .ckp-cfg-seg.cfg, :root.hud:not(.light) .ckp-cfg-seg.cfg,
+:root.cyber:not(.light) .ckp-cfg-seg.enh, :root.hud:not(.light) .ckp-cfg-seg.enh,
+:root.cyber:not(.light) .detail-panel .config-enh-label, :root.hud:not(.light) .detail-panel .config-enh-label,
+:root.cyber:not(.light) .detail-panel .tag-config, :root.hud:not(.light) .detail-panel .tag-config{
+  position:relative;
+  isolation:isolate;
+  background:none!important;
+  box-shadow:none!important;
+  clip-path:none!important;
+  text-shadow:0 0 6px color-mix(in srgb, var(--c-cornerstone) 45%, transparent), 0 1px 2px rgba(0,0,0,.90)!important;
+}
+:root.cyber:not(.light) .ckp-cfg-seg.cfg::before, :root.hud:not(.light) .ckp-cfg-seg.cfg::before,
+:root.cyber:not(.light) .ckp-cfg-seg.enh::before, :root.hud:not(.light) .ckp-cfg-seg.enh::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:color-mix(in srgb, var(--c-cornerstone) 55%, transparent);
+  clip-path:var(--ckp-shape);
+}
+:root.cyber:not(.light) .ckp-cfg-seg.cfg::after, :root.hud:not(.light) .ckp-cfg-seg.cfg::after,
+:root.cyber:not(.light) .ckp-cfg-seg.enh::after, :root.hud:not(.light) .ckp-cfg-seg.enh::after{
+  /* §C79 斜边补齐：外层高 14、切角 6px → 斜边角 66.8°。
+     内层要跟外层「同角度 + 法向 1px」，不能直接用 inset:1px 配同一个 polygon
+     （那样高度变 12、角度变 63.4°，两条斜边不平行，厚度从 1px 渐变到 0，看起来就是"斜边没线"）。
+     几何解：内层切角 a' = a(H-2u)/H = 6×12/14 = 5.143px，
+             水平内缩 t 由「点 (t+a', u) 到外层斜边距离 = 1」解出 = 1.5166px。
+     这样上边/下边/两条斜边的法向厚度全是整 1px，四边真正闭合。
+     inset 里的 1.5166px 就是这一解，改动 H 或切角必须同步重算。 */
+  content:"";position:absolute;inset:1px 1.5166px;z-index:-1;
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--c-cornerstone) 20%, var(--bg-card)) 0%,
+    color-mix(in srgb, var(--c-cornerstone) 9%,  var(--bg-card)) 100%);
+  clip-path:polygon(5.143px 0, calc(100% - 5.143px) 0, 100% 100%, 0 100%);
+}
+:root.cyber:not(.light) .detail-panel .config-enh-label::before, :root.hud:not(.light) .detail-panel .config-enh-label::before,
+:root.cyber:not(.light) .detail-panel .tag-config::before, :root.hud:not(.light) .detail-panel .tag-config::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:color-mix(in srgb, var(--c-cornerstone) 55%, transparent);
+  clip-path:var(--ckp-shape-tag);
+}
+:root.cyber:not(.light) .detail-panel .config-enh-label::after, :root.hud:not(.light) .detail-panel .config-enh-label::after,
+:root.cyber:not(.light) .detail-panel .tag-config::after, :root.hud:not(.light) .detail-panel .tag-config::after{
+  /* §C79 tag 版（7.3px 切角，按 H=14 解）：a' = 7.3×12/14 = 6.257px，水平内缩 = 1.649px。 */
+  content:"";position:absolute;inset:1px 1.649px;z-index:-1;
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--c-cornerstone) 20%, var(--bg-card)) 0%,
+    color-mix(in srgb, var(--c-cornerstone) 9%,  var(--bg-card)) 100%);
+  clip-path:polygon(6.257px 0, calc(100% - 6.257px) 0, 100% 100%, 0 100%);
+}
+:root.cyber:not(.light) .detail-panel .tag-config:hover::before, :root.hud:not(.light) .detail-panel .tag-config:hover::before,
+:root.cyber:not(.light) .detail-panel .tag-config:hover::after, :root.hud:not(.light) .detail-panel .tag-config:hover::after{
+  background:var(--c-cornerstone)!important;
+}
+
+/* ==================== §C60 两基石：真 1px 梯形亮边 + 真半透明底（2026-12-29） ====================
+     Max 验收指出 §C58 的 ::before 是整块 55% 琥珀梯形、::after 再叠 20%→9%，
+     两层叠加实际底色约 64%→58%，把容器底纹盖死，看上去像实体而非半透明。
+     定稿：::before 加 box-sizing:border-box + padding:1px + mask-composite:exclude
+     只留 1px 梯形描边（含两条斜边），内部镂空；::after 的 20%→9% 半透明底直接透出
+     容器底纹（主页 Meta Stats 的横纹、Codex 的暗场），不再是双层叠底。
+     hover 点亮仍由 ::after 实色琥珀承担，形状不变方。
+     作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+/* §C79 撤除 §C60 的矩形 mask 环（2026-12-30）——这里是斜边丢失的真正原因。
+   §C60 给 ::before 加了 padding:1px + mask-composite:exclude，抠出的环边界是一个「矩形」
+   （外框 0..W × 0..H，内框 1..W-1 × 1..H-1），而 clip-path 切的是「梯形」。
+   矩形环 ∩ 梯形 = 只剩上边和下边；梯形的左右竖边被矩形内框裁掉、两条斜边根本不在环上。
+   所以视觉上永远是"上下有线、左右没线"，跟 ::before 透明不透明无关，是几何上就不可能闭合。
+   正确做法是回到 §C58 的双层梯形：::before 铺整块边框色，::after 用精确内缩的梯形盖住中间，
+   环自然沿斜边走。内缩量按「同角度 + 法向 1px」几何解出（见 §C58 ::after 注释）。
+   代价：::after 必须不透明才能挡住 ::before，所以底色改为 color-mix(琥珀%, --bg-card)。
+   视觉等价于原来的"半透明琥珀叠在卡片底上"，只是不再透出那 14px 高的横纹——
+   横纹本身周期 3px、透明度极低，在这条 14px 的条上肉眼几无差别。 */
+
+/* ==================== §C61 顶栏状态逻辑回商务黑同构 + 直角收口 + 暗字达标（2026-12-29） ====================
+     Max 复核：商务黑下 Atlas / Radar 选中态都是 --num-highlight 青柠实底 + 深色字，点开 Atlas
+     展开子项也不改底色；赛博 §C9 / §C19 把展开态与 Radar 选中态覆成半透明绿底 + 绿框 + 浅绿字，
+     且 Grid/Graph 滑块与 Atlas 撞成同色，导致框内字看不清、层级逻辑改变。
+     定稿：
+       1) 状态逻辑回商务黑同构：Atlas / Radar 选中一律实底 --sel-color + --on-highlight 深字，
+          展开不变透明、不加绿框；Grid/Graph 保留独立实体滑块（#22E0E8 电青蓝）+ 深字，
+          与 Atlas 的青绿实底分开；未选中给深底 + 达标 --text-secondary 字，压住五色 banner。
+       2) 几何：Banner 上 Atlas/Radar、主页模块/场景卡、Atlas 模块卡、Codex Label 统一真直角
+          （border-radius:0 + 撤 6px 切角）；六要素胶囊与两基石梯形不动。
+       3) 文字：§C9/§C19 的 #4E7568 / #6F9E90 硬编码已全部收进 --text-muted / --text-secondary。
+       4) 模块组 soft 档降饱和（S×0.52、L 收向 .52），不再压过状态/模块主信号。
+     作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) .title-mode:not(.active),
+:root.hud:not(.light) .title-mode:not(.active),
+:root.cyber:not(.light) .category-group:not(.active),
+:root.hud:not(.light) .category-group:not(.active){
+  background:rgba(4,10,9,.74)!important;
+  border-color:rgba(78,245,192,.22)!important;
+  box-shadow:none!important;
+}
+:root.cyber:not(.light) .title-mode:not(.active),
+:root.hud:not(.light) .title-mode:not(.active),
+:root.cyber:not(.light) .category-group:not(.active) .category-label,
+:root.hud:not(.light) .category-group:not(.active) .category-label{
+  color:var(--text-secondary)!important;
+}
+:root.cyber:not(.light) .title-mode:not(.active):hover,
+:root.hud:not(.light) .title-mode:not(.active):hover{
+  background:rgba(4,10,9,.88)!important;
+  color:var(--text-primary)!important;
+  box-shadow:none!important;
+}
+:root.cyber:not(.light) .category-group.active,
+:root.hud:not(.light) .category-group.active,
+:root.cyber:not(.light) .category-group.atlas-expanded.active,
+:root.hud:not(.light) .category-group.atlas-expanded.active,
+:root.cyber:not(.light) .title-mode.active,
+:root.hud:not(.light) .title-mode.active{
+  background:var(--sel-color)!important;
+  color:var(--on-highlight)!important;
+  border-color:var(--sel-color)!important;
+  box-shadow:0 0 10px color-mix(in srgb, var(--sel-color) 35%, transparent)!important;
+}
+:root.cyber:not(.light) .category-group.atlas-expanded.active :is(.category-label,.subnav-item:not(.active)),
+:root.hud:not(.light) .category-group.atlas-expanded.active :is(.category-label,.subnav-item:not(.active)){
+  color:var(--on-highlight)!important;
+}
+:root.cyber:not(.light) .category-group.active .category-label,
+:root.hud:not(.light) .category-group.active .category-label{
+  color:var(--on-highlight)!important;
+  border-right-color:rgba(0,0,0,.15)!important;
+}
+:root.cyber:not(.light) .category-group.active .subnav-item:not(.active),
+:root.hud:not(.light) .category-group.active .subnav-item:not(.active){
+  color:rgba(4,18,13,.72)!important;
+}
+:root.cyber:not(.light) .category-group.active .subnav-item:hover,
+:root.hud:not(.light) .category-group.active .subnav-item:hover,
+:root.cyber:not(.light) .category-group.atlas-expanded.active .subnav-item.active,
+:root.hud:not(.light) .category-group.atlas-expanded.active .subnav-item.active{
+  color:var(--on-highlight)!important;
+}
+:root.cyber:not(.light) .category-group.atlas-expanded.active .subnav-item.active,
+:root.hud:not(.light) .category-group.atlas-expanded.active .subnav-item.active{
+  background:var(--sel-bg-dark)!important;
+  color:var(--sel-color)!important;
+}
+:root.cyber:not(.light) .title-mode.active:hover,
+:root.hud:not(.light) .title-mode.active:hover{
+  background:var(--sel-color)!important;
+  color:var(--on-highlight)!important;
+  box-shadow:0 0 10px color-mix(in srgb, var(--sel-color) 35%, transparent)!important;
+}
+:root.cyber:not(.light) .atlas-view-switch,
+:root.hud:not(.light) .atlas-view-switch{
+  background:rgba(4,10,9,.94)!important;
+  border-color:rgba(34,224,232,.30)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.6)!important;
+}
+:root.cyber:not(.light) .atlas-view-switch .avs-thumb,
+:root.hud:not(.light) .atlas-view-switch .avs-thumb{
+  background:#22E0E8!important;
+  box-shadow:none!important;
+}
+:root.cyber:not(.light) .atlas-view-switch .avs-btn,
+:root.hud:not(.light) .atlas-view-switch .avs-btn{
+  color:var(--text-secondary)!important;
+  background:transparent!important;
+}
+:root.cyber:not(.light) .atlas-view-switch .avs-btn:hover,
+:root.hud:not(.light) .atlas-view-switch .avs-btn:hover{
+  color:var(--text-primary)!important;
+}
+:root.cyber:not(.light) .atlas-view-switch .avs-btn.active,
+:root.hud:not(.light) .atlas-view-switch .avs-btn.active{
+  color:var(--on-highlight)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+/* 直角收口：仅下列几何，不动六要素胶囊、基石梯形与面板装饰 */
+:root.cyber:not(.light) :is(.category-group,.category-label,.title-mode,.subnav-item,
+  .atlas-view-switch,.avs-thumb,.avs-btn,.ckp-cap,.ckp-chip,.scn-entry,.module-card,
+  .tag-tcode,.tag-table,.tag-submodule),
+:root.hud:not(.light) :is(.category-group,.category-label,.title-mode,.subnav-item,
+  .atlas-view-switch,.avs-thumb,.avs-btn,.ckp-cap,.ckp-chip,.scn-entry,.module-card,
+  .tag-tcode,.tag-table,.tag-submodule){
+  border-radius:0!important;
+  clip-path:none!important;
+}
+
+/* ==================== §C62 全站直角收口：小方角清零，仅留胶囊与梯形（2026-12-29） ====================
+    Max 定稿：赛博主题下不再保留 2px/3px/6px 小方角。§C0 把 --radius-sm 6px→0，
+    覆盖全部走 token 的次级控件（搜索框、kbd、Tag chips、Radar 筛选 chip、输入等）；
+    本段收掉剩余绕过 token 的硬编码微圆角（.ckp-sbar、.item-card、滚动条、tooltip/toast/
+    select、scanner/loader 弹窗）。胶囊（var(--radius-pill) / 50% 圆点圆环）、两基石梯形
+    （clip-path:var(--ckp-shape*)）与面板装饰切角均不动。
+    作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+ ================================================================================== */
+:root.cyber:not(.light) :is(.ckp-sbar,.item-card,.detail-panel .item-card,.scn-list-row,.scn-hub-node,
+  .tooltip,.toast,select,.scanner-modal,.loader-modal),
+:root.hud:not(.light) :is(.ckp-sbar,.item-card,.detail-panel .item-card,.scn-list-row,.scn-hub-node,
+  .tooltip,.toast,select,.scanner-modal,.loader-modal){
+  border-radius:0!important;
+}
+:root.cyber:not(.light) ::-webkit-scrollbar-thumb,
+:root.hud:not(.light) ::-webkit-scrollbar-thumb{
+  border-radius:0!important;
+}
+
+/* ==================== §C63 凸起层次恢复：模块/场景与条目分两类抬高（2026-12-29） ====================
+    Max 复核：商务黑下模块卡、场景卡、标准/宽版 Codex 条目都靠「比面板亮的底色 + 外影 + 顶高光」
+    从背景凸起；赛博 §C4/§C20/§C22 与 WB 合并补丁把它们压成近黑、阴影换成纯内描边，
+    静态时与面板融成一片。定稿按语义分两类：
+      A 模块/场景级（.ckp-cap/.ckp-chip/.module-card/.scn-entry）→ --cyber-card-bg #152824
+        + --ckp-cap-shadow（0 4px 12px 外影 + 赛博青顶高光），顶彩条 --mc 与中性三边沿用 §C56/§C57；
+      B 条目级（标准 .item-card、宽版 .scn-* 等，统一 --scn-entry-bg）→ #1B302A 再高一档
+        + --scn-entry-shadow（0 2px 6px 外影 + 赛博青顶高光），静态不恢复青描边与内晕；
+    另：§C61 展开框字色 * 已收窄为 :is(.category-label,.subnav-item:not(.active))，
+    SVG stroke=currentColor 现跟随 .subnav-item.active 亮色，四个组图标不再深墨隐身。
+    作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+ ================================================================================== */
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card,.scn-entry),
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card,.scn-entry){
+  background:var(--cyber-card-bg)!important;
+  box-shadow:var(--ckp-cap-shadow)!important;
+}
+:root.cyber:not(.light) :is(.detail-panel .item-card,.codex-entry,.ra-report-item,
+  .scn-aff-mod,.scn-build-card,.scn-diag-card,.scn-hub-node,.scn-list-row,
+  .scn-matrix-wrap,.scn-pnode-card,.scn-row,.scn-step),
+:root.hud:not(.light) :is(.detail-panel .item-card,.codex-entry,.ra-report-item,
+  .scn-aff-mod,.scn-build-card,.scn-diag-card,.scn-hub-node,.scn-list-row,
+  .scn-matrix-wrap,.scn-pnode-card,.scn-row,.scn-step){
+  background:var(--scn-entry-bg)!important;
+  box-shadow:var(--scn-entry-shadow)!important;
+}
+
+/* ==================== §C64 状态条实色还原 + Last Scan 凸起对齐（2026-12-29） ====================
+    Max 复核：状态条看上去已经近似实体，要求还原实际颜色看清「赛博正色」到底是什么。
+      · §C49 的 54%→36% 半透明状态色 + 72% 暗底会透出 main-canvas 22px 网格与
+        .hud-scan CRT 扫描线，形成误以为「状态条自带横纹」的错觉；
+        实测 .ckp-dh-body(Meta Stats) 与 .ckp-radar-body(Radar Scan) 的 backgroundImage
+        完全相同（同为 radial-gradient 点阵），横纹不是某一侧容器独有。
+      · 定稿：状态条改实色 var(--c)（bright 档派生色，不调半透明、不记例外），
+        容器底改不透明 #030807，仍留 2px 暗缝、无方框无斜线；字色由 #EAF6FF 改为
+        #04120D（5 个状态色对比 7.28–12.03，亮白字在实色上仅 1.45–2.40 不可用）。
+      · 同步 §C27 .rdr-ls 改用 --scn-entry-bg + --scn-entry-shadow，与标准/宽版
+        Codex 条目凸起完全同档。
+    作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中；字体字号字重不动。
+ ================================================================================== */
+:root.cyber:not(.light) .ckp-sbar, :root.hud:not(.light) .ckp-sbar{
+  background:#030807!important;
+}
+:root.cyber:not(.light) .ckp-sbar-seg, :root.hud:not(.light) .ckp-sbar-seg{
+  background:var(--c)!important;
+  background-image:none!important;
+  box-shadow:0 0 10px color-mix(in srgb, var(--c) 30%, transparent)!important;
+}
+:root.cyber:not(.light) .ckp-sbar-txt, :root.hud:not(.light) .ckp-sbar-txt{
+  color:#04120D!important;
+  text-shadow:none!important;
+}
+
+/* ==================== §C65 三类卡安静态/悬停态统一 + 次级字提亮（2026-12-29） ====================
+   Max 复核：主页模块 .ckp-cap、主页场景 .ckp-chip、Atlas 模块 .module-card 三处，
+   商务黑基线本就是三套写法（.ckp-cap 2px 顶彩条 + --ckp-cap-shadow；
+   .ckp-chip 无顶彩条、无安静态阴影、hover 上浮 2px + 类型色光晕；
+   .module-card 3px 顶彩条 + --shadow-sm、hover 三边蓝描边 + 上浮 2px）。
+   赛博 §C56/§C57/§C63 只统一了底色，仍留三处不统一：
+     · 安静态：chip 顶边被 §3.14/§3.21 写死 #1E2A31 且无顶彩条，凸起感最弱；
+               三卡 #152824 比条目级 #1B302A 暗一档，不如条目醒目。
+     · 悬停态：chip 光晕 14/34/58 + saturate(1.1)，cap / module 是 10/26/48。
+   定稿（仅赛博 / hud，商务黑与素笺零命中，字体字号字重不动）：
+     1) 安静态三卡同构：底色抬到 --cyber-card-bg #1B302A（与条目级同档），
+        统一阴影 --ckp-cap-shadow（双层外影 + 顶青高光 .18）、三边中性 #2E3945；
+        顶彩条沿商务黑语义：主页模块 2px --mc、主页场景不设顶条（类型色走分组左竖条）、
+        Atlas 模块特殊维持 3px 本模块色。
+     2) 悬停态三卡同构：同底色 --sel-bg-dark、同 1px 环 + 28px 内晕 +
+        10/26/48 三层 drop-shadow、同亮白字与同色光晕；chip 去 saturate(1.1)。
+        .module-card 绝对定位 + conn-hover 缩放，transform 沿用基线不动。
+     3) 选中态保留原差异：Atlas .module-card.selected scale(1.3) 与主页无放大不动。
+     4) 次级字提亮：--text-secondary #6F9E90 → #96CDBB、--text-muted #6C9687 → #8DBBAE；
+        在 #1B302A 上对比 7.82 / 6.56（旧 #6C9687 抬底后仅 4.23，低于 4.5）。
+        主字 #CFFAEB 保持 12.33，层次分明，不与主字同亮。
+   ================================================================================== */
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card),
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card){
+  background:var(--cyber-card-bg)!important;
+  box-shadow:var(--ckp-cap-shadow)!important;
+  --border-color:#2E3945;
+}
+/* .module-card 只覆 --border-color，保住基线 selected/related/conn-hover 的三边本模块色（§C57 口径）；
+   Atlas 模块特殊：安静态顶条维持商务黑 3px 本模块色，不动 */
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip),
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip){
+  border-left-color:#2E3945;
+  border-right-color:#2E3945;
+  border-bottom-color:#2E3945;
+}
+:root.cyber:not(.light) .ckp-cap, :root.hud:not(.light) .ckp-cap{
+  border-top-width:2px!important;
+  border-top-color:var(--mc)!important;
+}
+/* 主页场景卡：撤掉 §C65 首版的 2px 顶彩条，与商务黑一致，类型色只走分组左竖条 */
+:root.cyber:not(.light) .ckp-chip, :root.hud:not(.light) .ckp-chip{
+  border-top-width:1px!important;
+  border-top-color:#2E3945!important;
+}
+/* §C66：Atlas 模块的特殊性只在「尺寸大」与「选中态」，安静态顶条与主页模块卡 .ckp-cap 同构（2px 本模块色） */
+:root.cyber:not(.light) .module-card, :root.hud:not(.light) .module-card{
+  border-top-width:2px!important;
+  border-top-color:var(--mc)!important;
+}
+/* 商务黑基线新增 .ckp-chip:hover small{color:var(--text-on-accent)}，赛博该 token 为深墨 #04120D，
+   压在悬停黑底 #030807 上不可见；赛博覆回亮字，与 .ckp-cap:hover .ckp-cap-ct 同档 */
+:root.cyber:not(.light) .ckp-chip:hover .ckp-chip-txt small,
+:root.hud:not(.light) .ckp-chip:hover .ckp-chip-txt small{
+  color:#EAF6FF!important;
+  opacity:.75!important;
+}
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card):hover,
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card):hover{
+  background:var(--sel-bg-dark)!important;
+  background-image:none!important;
+  border-color:var(--c-amb-c,var(--mc,var(--tc,#4EF5C0)))!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--c-amb-c,var(--mc,var(--tc,#4EF5C0))) 85%,transparent),
+             inset 0 0 28px -4px color-mix(in srgb,var(--c-amb-c,var(--mc,var(--tc,#4EF5C0))) 72%,transparent)!important;
+  filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c-amb-c,var(--mc,var(--tc,#4EF5C0))) 80%,transparent))
+         drop-shadow(0 0 26px color-mix(in srgb,var(--c-amb-c,var(--mc,var(--tc,#4EF5C0))) 55%,transparent))
+         drop-shadow(0 0 48px color-mix(in srgb,color-mix(in srgb,var(--c-amb-c,var(--mc,var(--tc,#4EF5C0))) 60%,#7B5BFF) 34%,transparent))!important;
+}
+
+/* ===== 素笺三卡状态统一 + Atlas 模块本色修正（2026-12-29） =====
+   与商务黑基线同构的特效：安静态凸起 --ckp-cap-shadow，悬停上浮 2px + 本模块/类型色
+   三边描边 + 同色 10px 光晕；主页两卡另压深到 --sel-lt-bg 纸红浅底。颜色走素笺纸色板
+   与模块本色，不套赛博三层外光、不套基线纯黑变底。
+   修正：style_0.css 历史遗留 :root.light .module-card:hover 用 --accent-blue(朱砂)
+   染三边且权重压过 .selected.module-xxx，导致悬停与选中都被朱红盖住模块本色。 */
+:root.light .ckp-cap:hover{
+  background:var(--sel-lt-bg);
+  border-color:var(--mc);
+  transform:translateY(-2px);
+  box-shadow:0 0 10px color-mix(in srgb,var(--mc) 55%,transparent),0 0 22px color-mix(in srgb,var(--mc) 28%,transparent),var(--shadow-md);
+}
+:root.light .ckp-chip:hover{
+  background:var(--sel-lt-bg);
+  border-color:var(--tc);
+  transform:translateY(-2px);
+  box-shadow:0 0 10px color-mix(in srgb,var(--tc) 55%,transparent),0 0 22px color-mix(in srgb,var(--tc) 28%,transparent),var(--shadow-md);
+}
+:root.light .ckp-chip:hover .ckp-chip-txt b{color:var(--text-primary)}
+:root.light .ckp-chip:hover .ckp-chip-txt small{color:var(--text-muted);opacity:1}
+:root.light .module-card.module-afs{--mc:var(--c-mod-afs)}
+:root.light .module-card.module-arb{--mc:var(--c-mod-arb)}
+:root.light .module-card.module-co{--mc:var(--c-mod-co)}
+:root.light .module-card.module-cx{--mc:var(--c-mod-cx)}
+:root.light .module-card.module-ewm{--mc:var(--c-mod-ewm)}
+:root.light .module-card.module-fi{--mc:var(--c-mod-fi)}
+:root.light .module-card.module-fm{--mc:var(--c-mod-fm)}
+:root.light .module-card.module-fscm{--mc:var(--c-mod-fscm)}
+:root.light .module-card.module-gr{--mc:var(--c-mod-gr)}
+:root.light .module-card.module-gts{--mc:var(--c-mod-gts)}
+:root.light .module-card.module-ibp{--mc:var(--c-mod-ibp)}
+:root.light .module-card.module-im{--mc:var(--c-mod-im)}
+:root.light .module-card.module-mm{--mc:var(--c-mod-mm)}
+:root.light .module-card.module-plm{--mc:var(--c-mod-plm)}
+:root.light .module-card.module-pm{--mc:var(--c-mod-pm)}
+:root.light .module-card.module-pp{--mc:var(--c-mod-pp)}
+:root.light .module-card.module-ps{--mc:var(--c-mod-ps)}
+:root.light .module-card.module-qm{--mc:var(--c-mod-qm)}
+:root.light .module-card.module-re{--mc:var(--c-mod-re)}
+:root.light .module-card.module-ret{--mc:var(--c-mod-ret)}
+:root.light .module-card.module-sd{--mc:var(--c-mod-sd)}
+:root.light .module-card.module-tm{--mc:var(--c-mod-tm)}
+:root.light .module-card.module-tr{--mc:var(--c-mod-tr)}
+:root.light .module-card:not(.selected){box-shadow:var(--ckp-cap-shadow)}
+:root.light .module-card:hover:not(.selected){
+  transform:translate(-50%,-50%) translateY(-2px) scale(1.06);
+  border-left-color:var(--mc);border-right-color:var(--mc);border-bottom-color:var(--mc);
+  box-shadow:0 0 10px color-mix(in srgb,var(--mc) 55%,transparent),0 0 22px color-mix(in srgb,var(--mc) 28%,transparent),var(--shadow-md);
+}
+:root.light .module-card.selected{
+  border-left-color:var(--mc);border-right-color:var(--mc);border-bottom-color:var(--mc);
+}
+:root.light .module-card.related{
+  border-left-color:color-mix(in srgb,var(--mc) 50%,transparent);
+  border-right-color:color-mix(in srgb,var(--mc) 50%,transparent);
+  border-bottom-color:color-mix(in srgb,var(--mc) 50%,transparent);
+}
+:root.light .module-card.conn-hover{
+  border-left-color:color-mix(in srgb,var(--mc) 70%,transparent);
+  border-right-color:color-mix(in srgb,var(--mc) 70%,transparent);
+  border-bottom-color:color-mix(in srgb,var(--mc) 70%,transparent);
+}
+
+/* ===== §C66 三主题 Notes / 表头共用 token + 赛博条目拆档 + 主页去绿 + Atlas 同构（2026-12-29） =====
+   Max 定稿四条：
+     1) 赛博模块/场景与条目拆回两档：--cyber-card-bg #0C1A16（模块/场景/Atlas） vs
+        --scn-entry-bg #172D27（标准/宽版条目含 Comparison 矩阵），拉开亮度差消除 compare table 压黑；
+        阴影仍分 --ckp-cap-shadow / --scn-entry-shadow 两档。
+     2) 主页模块安静态字色撤显式青绿 #B9E8D8，走 --text-primary，与场景卡 .ckp-chip-txt b 同档；
+        Atlas 模块特殊性只保留「尺寸大」与「选中态」，安静态顶条 2px --mc 与主页模块卡同构。
+     3) Notes 与表头（Comparison / Radar）在同一主题内共用 --hdr-note-* 四枚 token：
+        · 商务黑取表头（--wide-header 磨砂灰 + --wide-header-fg 黑字 + --mx-hdr-shadow），原更清楚一侧；
+        · 素笺取表头（淡墨纸褐底 + 深墨字 + 纸褐压线），原更清楚一侧；
+        · 赛博取 Notes（--cyber-hdr-bg #275144 + #D8C68F 暖金字 + 顶青高光/外影），
+          原更清楚一侧，同时把表头青绿字换暖金字进一步降绿。
+     4) 赛博主页 Tag（.ckp-chip）悬停字色：基线取 --text-on-accent（赛博近黑）压黑底不可见，
+        主题层改回 #FFFFFF 主字 + #EAF6FF 副标，与主页模块卡悬停白字同档。
+     字体字号字重、内容/数字/模块卡与场景卡数据零改动。 */
+:root{
+  --hdr-note-bg:var(--hdr-accent-bg);
+  --hdr-note-fg:var(--wide-header-fg);
+  --hdr-note-line:var(--wide-header-border);
+  --hdr-note-shadow:var(--mx-hdr-shadow);
+}
+:root.light{
+  --hdr-note-bg:var(--hdr-accent-bg);
+  --hdr-note-fg:var(--text-primary);
+  --hdr-note-line:color-mix(in srgb,var(--accent-blue) 32%,transparent);
+  --hdr-note-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent-blue) 32%,transparent);
+}
+:root.cyber:not(.light), :root.hud:not(.light){
+  --hdr-note-bg:var(--hdr-accent-bg);
+  --hdr-note-fg:#F2E6C8;
+  --hdr-note-line:rgba(78,245,192,.34);
+  --hdr-note-shadow:inset 0 1px 0 rgba(78,245,192,.30),0 -2px 8px rgba(0,0,0,.35);
+  --mx-diff-bg:rgba(190,169,120,.28);
+}
+:root .scn-notes,
+:root .scn-matrix thead th,
+:root .scn-matrix .scn-mrow-h,
+:root .scn-mx-corner,
+:root .rdr-tbl thead th,
+:root .rdr-ls{
+  background:var(--hdr-note-bg)!important;
+  color:var(--hdr-note-fg)!important;
+  box-shadow:var(--hdr-note-shadow)!important;
+}
+:root .scn-notes-head, :root .scn-notes-body{color:inherit!important}
+:root .scn-notes{border-top-color:var(--hdr-note-line)!important}
+:root .scn-matrix thead th, :root .rdr-tbl thead th{border-bottom-color:var(--hdr-note-line)!important}
+:root .scn-matrix .scn-mrow-h{border-right-color:var(--hdr-note-line)!important}
+
+:root.cyber:not(.light) .ckp-chip:hover .ckp-chip-txt b,
+:root.hud:not(.light) .ckp-chip:hover .ckp-chip-txt b{color:#FFFFFF!important}
+:root.cyber:not(.light) .ckp-chip:hover .ckp-chip-txt small,
+:root.hud:not(.light) .ckp-chip:hover .ckp-chip-txt small{color:#EAF6FF!important}
+
+/* ===== 赛博 A 方案近黑立体 + 素笺方印移至 Module Map（2026-12-29） =====
+   Max 定稿：赛博主页「大片的绿」源于 §C63/§C65 把 --cyber-card-bg 抬到 #1B302A→#223B33，
+   明度比页面底高 15 个百分点，又与区块青内辉光同色系叠在一起导致边界发糊。
+   回 GitHub v0.8 近黑底逻辑，但保留并强化凸起：
+     · --cyber-card-bg #223B33 → #0C1A16（L 7.5%，页面 L 2.9%），--scn-entry-bg → #0E1D19；
+     · --ckp-cap-shadow / --scn-entry-shadow 改为「一层黑影 + 30% 青顶高光 +
+       1px 青细轮廓 + 底部青内晕」，黑底上立体清楚且不被青光吞边；
+     · 表头 / Notes 改走独立 --cyber-hdr-bg #275144，与卡底解耦，保留上轮青灰分层；
+     · 差异格 alpha .36 → .28，压近黑单元格后与商务黑差异对比同档（约 1.73:1）。
+   素笺：朱文方印由 Meta Stats 标题行移到 Module Map 标题行右端留白，方正规整、不压字。
+   商务黑零改动，内容与数字零改动。 */
+
+/* ===== 撤通体绿框 + 悬停主字三卡统一（2026-12-29） =====
+   Max 复核：赛博卡片不该靠通体青细轮廓做凸起（进 Atlas 一片绿框），安静态三边应回
+   商务黑中性 #2E3945、顶彩条为本模块本色，悬停三边为本模块/类型本色；立体继续由
+   一层黑影 + 30% 青顶高光 + 底部青内晕承担，故撤 --ckp-cap-shadow / --scn-entry-shadow
+   里的 inset 0 0 0 1px 青细内框。
+   悬停主字统一：赛博 .ckp-chip:hover .ckp-chip-txt b 由 --sel-lt-fg 青绿改回 #FFFFFF，
+   与 .ckp-cap:hover .ckp-cap-ab、Atlas .card-label:hover 同为白字；素笺
+   .ckp-cap:hover .ckp-cap-ab 由深朱改 --text-primary，与场景卡/Atlas 悬停深墨同档。
+   商务黑零改动，内容与数字零改动。 */
+
+/* ===== §C68 赛博凸起回商务黑口径：白顶高光 + 黑影，不靠绿；条目悬停不压黑（2026-12-29） =====
+   Max 复核：商务黑（及 7d）的安静态凸起 = 卡片底比面板亮一档 +
+   inset 0 1px 0 rgba(255,255,255,.08) 白顶高光 + 黑影，顶高光不是绿色、安静态无光晕。
+   §C66/§C67 把 --cyber-card-bg 压到 #0C1A16（与面板底 #09110F 几乎同亮）且把顶高光
+   换成 10% 青绿，导致主页模块/场景安静态完全看不到凸起。定稿：
+     1) --ckp-cap-shadow / --scn-entry-shadow 逐字对齐商务黑（白顶高光 + 黑影），
+        无青内晕、无外光晕、无通体绿框；
+     2) --cyber-card-bg 抬回 #152824（比面板底亮一档，条目 #172D27 再亮一档），
+        .ckp-cap 撤 §C4 写死 #091311，三类卡与条目共用同一套凸起手法；
+     3) 条目（标准 .item-card / 宽版 .scn-*）悬停/选中撤 --sel-bg-dark 压黑，
+        保持自身 --scn-entry-bg 底 + 类型色描边/外光，不再与模块/场景悬停压黑撞车。
+   商务黑与素笺零改动，字体字号字重、内容/数字零改动。 */
+:root.cyber:not(.light) :is(.ckp-cap,.ckp-chip,.module-card),
+:root.hud:not(.light) :is(.ckp-cap,.ckp-chip,.module-card){
+  background:var(--cyber-card-bg)!important;
+  box-shadow:var(--ckp-cap-shadow)!important;
+}
+:root.cyber:not(.light) :is(.detail-panel .item-card,.ra-report-item,
+  .scn-aff-mod,.scn-build-card,.scn-diag-card,.scn-hub-node,.scn-list-row,
+  .scn-pnode-card,.scn-row,.scn-step):hover,
+:root.hud:not(.light) :is(.detail-panel .item-card,.ra-report-item,
+  .scn-aff-mod,.scn-build-card,.scn-diag-card,.scn-hub-node,.scn-list-row,
+  .scn-pnode-card,.scn-row,.scn-step):hover{
+  background:var(--scn-entry-bg)!important;
+}
+/* §C68b：主页区块面板底抬到商务黑同一亮度层级（--bg-secondary #151A20），
+   让白顶高光 + 黑色外影真正显出来。原 rgba(5,9,10,.58) 与 body #05090A 几乎同亮，
+   黑影压在近黑底上不可见，卡片只能靠绿色光晕才显得凸起；抬底后无需任何绿光晕，
+   凸起、顶彩条、赛博点阵与青角标全部保留。 */
+:root.cyber:not(.light) :is(.main-canvas, .ckp-zone:not(.ckp-radarscan)),
+:root.hud:not(.light) :is(.main-canvas, .ckp-zone:not(.ckp-radarscan)){
+  background-color:rgba(21,26,32,.97)!important;
+}
+/* ===== §C89（2026-12-30）Atlas / Radar 打开环境层 =====
+   §C68b 的目标只是主页 6 个 .ckp-zone 面板（白顶高光 + 黑影把卡片凸起显出来），
+   但选择器把 .main-canvas 一起包住了。.main-canvas 是全站内容底，1600×878 铺满视口，
+   97% 不透明等于把 §C28 那整层 body::before（霓虹灯柱 / 招牌光晕 / 雨丝 / 透视网格 /
+   城市剪影 SVG / 地平线光带）压掉 97%，实测落屏不足 3%；并且覆盖了 §C28 自己写下的
+   「.main-canvas 降到 .58，让底部氛围透出」——两句 !important 打架，后写的赢。
+   处置：主页 97% 维持不动（主页现在是对的），只给 Atlas / Radar 两个视图换「上深下浅」盖板：
+     · 0–44%：95%，与现状同亮，模块卡区干净，可读性零变化；
+     · 44%–57%：过渡（城市 SVG 是 background-size 100% 42% 贴底，顶边落在视口 58% 处）；
+     · 100%：50%，城市 / 透视网格 / 地平线浮现，卡片仍是最前一层。
+   盖板放进 background-image 的最下层，原三项点阵与 22px 网格保留在其之上（网格不被压暗）；
+   background-color 置 transparent 让城市真正透出。
+   :has() 本项目已在用（现有 8 处）；不支持时整条规则失效，自动降级为现状，无副作用。 */
+:root.cyber:not(.light):has(.canvas-container.active) .main-canvas,
+:root.cyber:not(.light):has(.radar-view.active) .main-canvas,
+:root.hud:not(.light):has(.canvas-container.active) .main-canvas,
+:root.hud:not(.light):has(.radar-view.active) .main-canvas{
+  background-color:transparent!important;
+  background-image:
+    radial-gradient(circle, rgba(78,245,192,.20) 1px, transparent 1.2px),
+    linear-gradient(rgba(78,245,192,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78,245,192,.055) 1px, transparent 1px),
+    linear-gradient(180deg,
+      rgba(5,9,10,.95) 0%,
+      rgba(5,9,10,.95) 44%,
+      rgba(5,9,10,.63) 57%,
+      rgba(5,9,10,.50) 100%)!important;
+  background-size:auto,auto,auto,100% 100%!important;
+}
+/* ===== §C70 赛博卡底去绿：改中性蓝灰黑，凸起仍靠白顶高光 + 黑影（2026-12-29） =====
+   §C68 把 --cyber-card-bg 抬到 #152824（色相 167°/饱和 48%）、--scn-entry-bg #172D27
+   （164°/49%），虽然亮度差够了，但卡片实际呈深墨绿色块，不是黑卡凸起。
+   定稿：卡底改 #242B34（214°/31%，与商务黑卡片同值），面板底维持 #151A20（213°/34%），
+   阴影与底差不变，绿仅保留在顶彩条、青角标与点阵，不铺任何卡片底色。
+   §C70b 条目回退到 §C68 已确认的 #172D27（与黑卡拆档，条目悬停不压黑、凸起口径不变）；
+   黑底凸起成立的事实不变：底差 + 白顶高光 + 黑影即可，不依赖绿。
+   商务黑与素笺零改动，内容/数字零改动。 */
+
+/* ===== §C74 表头 / Notes / Last Scan 三主题定稿 + 枪色替代宽版灰 + 统一粉红区别色 =====
+   Max 定稿：
+     1) 例外色收敛：枪色 #55616C 替代 UIDesign §2.1 的「自编冷灰 / 宽版灰」#384555
+        （同冷灰蓝系、ΔE 12.3），商务黑 --scn-entry-bg 与表头统一用枪色，
+        配浅冷白字 #E8F1F8（CR 5.54），深枪 #4A5560 备用；表头靠 --mx-hdr-shadow 与压线分层。
+     2) 素笺：枪色放宣纸底 ΔE 53.9 太跳脱，磨砂黄 #CBBE79 平底无框色块感重；
+        §C75 改取 GitHub v0.8 素笺 Last Scan 的凸起框语汇——底 #E2D7BC（= --bg-hover）、
+        纸褐边 #C0B18E（= --border-color）、白顶高光 + 褐影（= --scn-entry-shadow），
+        配深墨字 #3B3428（CR 8.60，与单元格 #F9F4E4 ΔE 11.9，暖纸同系且凸起明显），
+        深一档 #D8C9A8 备用。
+     3) 赛博：回归 §C72b 派生绿 #2d6251（青绿母色 #4EF5C0 → ColorDerive.headerAccent(色, 3)），
+        配亮暖金字 #F2E6C8（CR 5.69），第 2 档 #1d5442 备用；运行期由 main.js 即时派生。
+   三主题表头 / Notes / 行头 / 角格 / Radar 表头 / Last Scan 共用 --hdr-note-* 四枚 token，
+   压线与阴影保留各主题质感；CSS hex 为 JS 未执行时的兜底值。
+   区别色仍为三主题统一粉红例外色 --diff-accent #E02864，不做二次派生。
+   内容/数字/几何/字号/模块卡与场景卡零改动。 */
+:root{
+  --hdr-exception-bg:#55616C;
+  --hdr-exception-bg-deep:#4A5560;
+  --hdr-exception-fg:#E8F1F8;
+  --hdr-accent-src:#55616C;
+  --hdr-accent-bg:#55616C;
+  --hdr-accent-bg-deep:#4A5560;
+  --hdr-note-fg:#E8F1F8;
+  --hdr-note-shadow:var(--mx-hdr-shadow);
+  --diff-accent:#E02864;
+  --mx-diff-bg:color-mix(in srgb,var(--diff-accent) 30%,transparent);
+}
+:root.light{
+  --hdr-exception-bg:#E2D7BC;
+  --hdr-exception-bg-deep:#D8C9A8;
+  --hdr-exception-fg:#3B3428;
+  --hdr-accent-src:#FDE047;
+  --hdr-accent-bg:#E2D7BC;
+  --hdr-accent-bg-deep:#D8C9A8;
+  --hdr-note-fg:#3B3428;
+  --hdr-note-line:#C0B18E;
+  --hdr-note-shadow:inset 0 1px 0 rgba(255,255,255,.70),0 1px 3px rgba(58,46,28,.10);
+  --mx-diff-bg:color-mix(in srgb,var(--diff-accent) 18%,var(--bg-card));
+}
+:root.cyber:not(.light), :root.hud:not(.light){
+  --hdr-exception-bg:#2d6251;
+  --hdr-exception-bg-deep:#1d5442;
+  --hdr-exception-fg:#F2E6C8;
+  --hdr-accent-src:#4EF5C0;
+  --hdr-accent-bg:#2d6251;
+  --hdr-accent-bg-deep:#1d5442;
+  --hdr-note-fg:#F2E6C8;
+  --hdr-note-shadow:inset 0 1px 0 rgba(78,245,192,.30),0 -2px 8px rgba(0,0,0,.35);
+  --mx-diff-bg:color-mix(in srgb,var(--diff-accent) 28%,transparent);
+}
+/* Last Scan Header 与 Notes / 表头完全同风格：覆盖 §C64 赛博写死的 --scn-entry-bg，
+   内文不再写死 --text-primary，分隔线走 token */
+:root.cyber:not(.light) .rdr-ls, :root.hud:not(.light) .rdr-ls{
+  background:var(--hdr-note-bg)!important;
+  color:var(--hdr-note-fg)!important;
+  box-shadow:var(--hdr-note-shadow)!important;
+}
+:root .rdr-ls-pfx, :root .rdr-ls-status, :root .rdr-ls-meta{color:inherit!important}
+:root .rdr-ls-sep{background:var(--hdr-note-line)!important}
+
+/* ===== §C76 表头 / 条目 / 矩阵内容面三岗归位（2026-12-29）=====
+   Max 定稿：宽版条目、矩阵内容面、表头三者各占一色，不再共用 --scn-entry-bg，
+   只动 .wide-matrix 作用域与商务黑 --scn-entry-bg，其余视图零改动。
+     1) 商务黑宽版条目 --scn-entry-bg 回例外灰 #384555（Tcode 对比 3.86；
+        枪色 #55616C 上仅 2.51），影响 9 类 .scn-* 元素，标准 .item-card 仍走 --bg-hover。
+     2) 矩阵内容面：商务黑 #242B34（仅矩阵内容面）、素笺 var(--bg-card) #F9F4E4、
+        赛博保持 #172D27；三主题表头 / Notes / Last Scan 仍为
+        #55616C / #E2D7BC / #2d6251，与内容面拉开 L 形框档差。
+     3) 差异格 --diff-accent 统一粉红 #E02864 不变，只调 .wide-matrix 内叠加比例：
+        商务黑 40% / 素笺 18% / 赛博 45%，避免内容面改深后压成暗酒红。
+   --hdr-accent-bg / --hdr-exception-bg / --hdr-note-fg / --hdr-note-line /
+   --hdr-note-shadow 一律不碰；内容/数字/几何/字号/模块卡与场景卡零改动。 */
+:root:not(.light):not(.cyber):not(.hud) .wide-matrix{ --scn-entry-bg:#242B34; }
+:root.light                          .wide-matrix{ --scn-entry-bg:var(--bg-card); }
+/* 赛博不写 --scn-entry-bg，保持 #172D27 */
+:root:not(.light):not(.cyber):not(.hud) .wide-matrix{ --mx-diff-bg:color-mix(in srgb,var(--diff-accent) 40%,transparent); }
+:root.light                          .wide-matrix{ --mx-diff-bg:color-mix(in srgb,var(--diff-accent) 18%,var(--bg-card)); }
+:root.cyber                          .wide-matrix{ --mx-diff-bg:color-mix(in srgb,var(--diff-accent) 45%,transparent); }
+/* ==================== §C91 灯光节律 / 屏扫解耦 / 碎玻璃电弧 / 红日右移 / Notes 下划线
+   2026-12-30 · 助手侧 · 全部为后置覆盖，不改基线任何原有声明
+   ① 灯管：由「四个各错开」改为「两两同闪」—— Attention + Module Map 一组，
+      Meta Stats + Tag 一组，两组相差半周期（17s / 2 = 8.5s）。同组同时启辉。
+   ② 屏扫：恢复 §C82 之前的扫速（14s 走完全程），之后 6s 停在屏外，周期仍 20s；
+      扫速与灯管相位彻底解耦，各走各的。
+   ③ 碎玻璃（Scenario Tag 右缘崩块 B）：74×118 → 94×150，断口主线加粗（1.5→1.9），
+      新增偶发电弧：@property 注册 --shard-arc，9s 周期在 86%~89% 内连闪两下
+      （brightness 2.6 → 3.4），青绿断口瞬间爆白，黑缺口仍是黑。
+   ④ 素笺红日：left 56% → 66%，从「第二座峰左肩」移到「峰间谷地上方」，天空更开阔。
+   ⑤ Notes 下划线：.scn-notes / .scn-impact-note 各补一条底边线（主题色），
+      标准 Codex 与宽版四视图（list / matrix / swimlane / hub）统一。
+   作用域：①②③ 锁 :root.cyber / :root.hud；④ 锁 html.light；⑤ 三主题各一值。
+   ====================================================================== */
+
+/* —— ① 灯管改两两同闪 —— */
+:root.cyber:not(.light) .ckp-attention:not(.ckp-radarscan)::before,
+:root.cyber:not(.light) .ckp-modulemap:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-attention:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-modulemap:not(.ckp-radarscan)::before{animation-delay:0s!important}
+:root.cyber:not(.light) .ckp-datahealth:not(.ckp-radarscan)::before,
+:root.cyber:not(.light) .ckp-tagtags:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-datahealth:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-tagtags:not(.ckp-radarscan)::before{animation-delay:-8.5s!important}
+
+/* —— ② 屏扫回到慢速：14s 扫完，余 6s 静默 —— */
+@keyframes cyber-crt-scan{
+  0%{transform:translateY(-180px)}
+  70%{transform:translateY(100vh)}
+  100%{transform:translateY(100vh)}
+}
+
+/* —— ③ 碎玻璃：放大 + 断口加粗 + 偶发电弧 —— */
+@property --shard-arc{syntax:"<number>";inherits:false;initial-value:1}
+@keyframes shardArc{
+  0%,86%{--shard-arc:1}
+  86.5%{--shard-arc:2.6}
+  87.1%{--shard-arc:1}
+  87.9%{--shard-arc:3.4}
+  88.6%{--shard-arc:1.9}
+  89.4%{--shard-arc:1}
+  100%{--shard-arc:1}
+}
+@media (prefers-reduced-motion:reduce){
+  :root.cyber:not(.light) .ckp-tagtags:not(.ckp-radarscan)::after,
+  :root.hud:not(.light) .ckp-tagtags:not(.ckp-radarscan)::after{animation:none}
+}
+
+/* ==================== §C43 精致版崩块 B 回归 + 三股线 + 缩小（后置覆盖 §C41） 2026-12-28 ====================
+     按 Max 十二轮口径：Scenario Tag 崩块 B 回到 §C40 的精致版（崩裂碎屑 + PCB 走线 / 过孔
+     + 2 枚焊盘 + 断线端子），整体缩小（88×140 → 74×118），电线由两股增至三股并补端子；
+     仍贴右缘去边框。Module Map 编号贴保持 §C42 不动，Attention / Meta Stats 保持 §C34 不动。
+     零新增 DOM、不动基线 / JS / 内容 / 数字 / 模块卡 / 场景卡 / 条目 hover 竖线规则 /
+     三处光晕差异 / Atlas Graph；作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。
+   ================================================================================== */
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;border:0!important;
+  background:
+    linear-gradient(#010304,#010304) calc(100% + 2px) 100px/8px 158px no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2088%20140%27%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%20L88%20140%20Z%27%20fill%3D%27%23010304%27%20fill-opacity%3D%27.99%27%2F%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%23102428%27%20stroke-width%3D%274.6%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M88%206%20L68%2014%20L60%2028%20L66%2042%20L46%2054%20L52%2070%20L32%2084%20L38%20100%20L22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.88%27%20stroke-width%3D%271.9%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cpath%20d%3D%27M68%2014%20L60%2028%20L66%2042%20M46%2054%20L52%2070%20L32%2084%20M22%20114%20L30%20140%27%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.92%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%20%3Cg%20fill%3D%27%23010304%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%27.85%27%20stroke-linejoin%3D%27round%27%3E%20%3Cpath%20d%3D%27M60%2028%20L51%2024%20L54%2032%20Z%27%2F%3E%3Cpath%20d%3D%27M46%2054%20L36%2050%20L40%2059%20Z%27%2F%3E%3Cpath%20d%3D%27M32%2084%20L22%2080%20L25%2089%20Z%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%232a8f84%27%20stroke-opacity%3D%27.7%27%20stroke-width%3D%27.8%27%3E%20%3Cpath%20d%3D%27M88%2026%20L72%2026%20L66%2034%20L66%2046%27%2F%3E%20%3Cpath%20d%3D%27M88%2076%20L70%2076%20L62%2084%20L54%2084%27%2F%3E%20%3Cpath%20d%3D%27M88%20116%20L68%20116%20L60%20124%20L48%20124%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%27.7%27%3E%20%3Ccircle%20cx%3D%2766%27%20cy%3D%2746%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%2784%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27124%27%20r%3D%271.5%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.8%27%20stroke-width%3D%27.8%27%3E%20%3Crect%20x%3D%2761%27%20y%3D%2743%27%20width%3D%278%27%20height%3D%275%27%20rx%3D%27.6%27%2F%3E%3Crect%20x%3D%2749%27%20y%3D%2781%27%20width%3D%278%27%20height%3D%275%27%20rx%3D%27.6%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%23c4ffec%27%20fill-opacity%3D%27.75%27%3E%20%3Ccircle%20cx%3D%2765%27%20cy%3D%2745.5%27%20r%3D%27.9%27%2F%3E%3Ccircle%20cx%3D%2753%27%20cy%3D%2783.5%27%20r%3D%27.9%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%20%3Cpath%20d%3D%27M88%2052%20C72%2064%2062%2072%2064%2090%20C66%20108%2050%20120%2044%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%273.2%27%2F%3E%20%3Cpath%20d%3D%27M88%2052%20C72%2064%2062%2072%2064%2090%20C66%20108%2050%20120%2044%20140%27%20stroke%3D%27%234ef5c0%27%20stroke-opacity%3D%27.72%27%20stroke-width%3D%271.3%27%2F%3E%20%3Cpath%20d%3D%27M88%2060%20C76%2072%2076%2086%2066%20100%20C58%20112%2062%20124%2056%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%272.6%27%2F%3E%20%3Cpath%20d%3D%27M88%2060%20C76%2072%2076%2086%2066%20100%20C58%20112%2062%20124%2056%20140%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.62%27%20stroke-width%3D%27.9%27%2F%3E%20%3Cpath%20d%3D%27M88%2043%20C74%2054%2056%2062%2058%2080%20C60%2098%2042%20112%2036%20140%27%20stroke%3D%27%23010304%27%20stroke-width%3D%273%27%2F%3E%20%3Cpath%20d%3D%27M88%2043%20C74%2054%2056%2062%2058%2080%20C60%2098%2042%20112%2036%20140%27%20stroke%3D%27%2322e0e8%27%20stroke-opacity%3D%27.6%27%20stroke-width%3D%271.4%27%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%27%230b1416%27%20stroke%3D%27%23c4ffec%27%20stroke-opacity%3D%27.75%27%20stroke-width%3D%27.7%27%3E%20%3Crect%20x%3D%2742%27%20y%3D%27130%27%20width%3D%274.5%27%20height%3D%278%27%20rx%3D%27.6%27%2F%3E%3Crect%20x%3D%2754%27%20y%3D%27132%27%20width%3D%274%27%20height%3D%277%27%20rx%3D%27.6%27%2F%3E%20%3Crect%20x%3D%2734.5%27%20y%3D%27130%27%20width%3D%274%27%20height%3D%278%27%20rx%3D%27.6%27%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") 100% 100px/94px 150px no-repeat,
+    linear-gradient(90deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/14px 2px no-repeat,
+    linear-gradient(180deg,rgba(78,245,192,.95) 0 14px,transparent 14px) 100% 0/2px 14px no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.45)) brightness(var(--shard-arc))!important;animation:shardArc 9s linear infinite;animation-delay:-3.4s;
+  pointer-events:none!important;z-index:9!important;
+}
+/* —— ④ 素笺红日：站到左峰头上，再右偏一点、再高一点，离开山脊线 —— */
+html.light #header .hdr-sun{left:65%!important;top:5px!important;width:13px!important;height:13px!important}
+
+/* —— ⑥ 顶栏刻度：按你的要求去掉（不是还回到「贴底被暗槽吃掉」的状态，是彻底不画）。
+   基线 header 的 background-image 前两层就是这道刻度（齿每 9px + 主刻度每 45px），
+   这里只把这两层的尺寸压成 0 高，五色带、格栅、两端遮罩、顶线高光一概不动。 */
+:root.cyber:not(.light) #header, :root.hud:not(.light) #header{
+  background-size:100% 0px, 100% 0px, 0px 0px, 0px 0px, auto, auto, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%!important;
+}
+
+/* —— ⑦ 顶缝：全局归零（三个主题都不留缝，凸起靠阴影与编织纹理） —— */
+#header#header{margin-top:0!important;top:0!important}
+html #header, :root #header{margin-top:0!important;top:0!important}
+
+/* —— ⑧ 三处战损：撤回上一版的「双灯 / 裂口 / 拧花」，回到 7f 基线原样——
+   Meta Stats 回到 §C34 两颗等亮铆钉、Attention 回到 §C37 清空、Module Map 回到三颗等样铆钉，
+   全部由基线规则接管，本块不再覆盖。 */
+
+/* —— ⑨ 面板左缘灯管的「刻度」：让它平时就看得见 ——
+   基线 §11 的刻度本来就是常显的，但它排在 background 层的最底下：
+     层1 1px 白亮芯（x=1）· 层2 2px 青描边（x=0..2）· 层3 3px 刻度齿（x=0..3，每 14px 一齿）
+   CSS 背景层谁在前谁在上，于是 3px 的刻度被 2px 不透明描边压掉 2/3、再被白芯压一道，
+   只在最右 1px 露一点边 —— 读起来就是「很干净，没有刻度」。不是被动画藏起来，也不是被谁删了。
+   改法：把刻度层提到最上面，齿形做成「1px 暗箍 + 1px 亮梢」，压在管芯上才读得出等距。
+   只动背景层序与齿形，管径 / 颜色 / 外晕 / 位置一律不动。 */
+:root.cyber:not(.light) .ckp-zone:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-zone:not(.ckp-radarscan)::before{
+  background:
+    /* 刻度齿：从管右缘伸出 5px 的等距短线，每 14px 一根，压在管芯之上 */
+    repeating-linear-gradient(180deg, rgba(196,255,236,.92) 0 1px, transparent 1px 14px) 2px 0/5px 100% no-repeat,
+    /* 管芯 1px 白亮 */
+    linear-gradient(180deg,#FFFFFF 0%,#B8FFE8 16%,#4EF5C0 55%,rgba(78,245,192,.35) 100%) 1px 0/1px 100% no-repeat,
+    /* 管身 2px 青描边 */
+    linear-gradient(180deg,rgba(78,245,192,.9),rgba(78,245,192,.25)) 0 0/2px 100% no-repeat!important;
+}
+
+/* —— ⑩ banner 正中两个信号灯圆点：去掉（background 第 3、4 层，见 ⑥ 的 size 覆盖已置 0） —— */
+
+/* —— ⑪ Module Map 左下三颗铆钉：去掉（::after 第 3/4/5 层，只压尺寸，编号贴与线束不动） —— */
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  background-size:104px 38px, 48px 120px, 0 0, 0 0, 0 0!important;
+}
+
+/* —— ⑫ Meta Stats 右上：回滚为基线的 backslash 对角两颗铆钉 ——
+   横向 ○—○ + 中间走线是我上一轮自作主张，读起来像电路板焊盘；原版的 ↘ 对角更像装甲铆接。
+   这里原样恢复基线：32×32 框、right:12 / top:9，两颗圆点在 (7,7) 与 (23,23)，彼此不连线。 */
+:root.cyber:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after,
+:root.hud:not(.light) .ckp-zone.ckp-datahealth:not(.ckp-radarscan):not(.ckp-tagtags)::after{
+  content:""!important;position:absolute!important;
+  right:12px!important;top:9px!important;left:auto!important;bottom:auto!important;
+  width:32px!important;height:32px!important;border:0!important;
+  background:
+    radial-gradient(circle 3px at 7px 7px, rgba(255,255,255,.95) 0 32%, rgba(196,255,236,.9) 34% 48%, rgba(78,245,192,.55) 50% 72%, rgba(11,15,20,.9) 74% 100%, transparent 100%),
+    radial-gradient(circle 3px at 23px 23px, rgba(255,255,255,.95) 0 32%, rgba(196,255,236,.9) 34% 48%, rgba(78,245,192,.55) 50% 72%, rgba(11,15,20,.9) 74% 100%, transparent 100%)!important;
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.85))!important;
+  pointer-events:none!important;z-index:9!important;
+}
+
+/* —— ⑬ Attention 右上崩口：从「两级台阶」改成不规则三齿崩落 ——
+   台阶切角看起来像加工件，不像崩的。改成沿右上角逐段下降的三级锯齿，齿距不均、落差不等，
+   读作装甲被撞掉一块。深度收到 27px，RADAR 按钮（y≈51 起）不受影响。 */
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan),
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan){
+  clip-path:polygon(0 0,
+    calc(100% - 58px) 0,
+    calc(100% - 50px) 5px,
+    calc(100% - 39px) 3px,
+    calc(100% - 31px) 12px,
+    calc(100% - 19px) 9px,
+    calc(100% - 11px) 21px,
+    100% 27px,
+    100% 100%, 0 100%)!important;
+  /* 崩口轮廓补一层 1.5px 的青边：原来只有 6px 散光，锯齿轮廓糊在背景里，看不出是崩的 */
+  filter:drop-shadow(0 0 1.5px rgba(78,245,192,.85)) drop-shadow(0 0 6px rgba(78,245,192,.32)) drop-shadow(0 0 18px rgba(0,0,0,.55))!important;
+}
+
+
+:root.cyber:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-attention:not(.ckp-radarscan)::after{
+  content:""!important;position:absolute!important;
+  right:0!important;top:0!important;left:auto!important;bottom:auto!important;
+  width:58px!important;height:27px!important;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2058%2027%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20transform%3D%27translate%280.5%2C0.6%29%27%3E%3Cpath%20d%3D%27M0%200%20L8%205%20L19%203%20L27%2012%20L39%209%20L47%2021%20L58%2027%27%20fill%3D%27none%27%20stroke%3D%27%234EF5C0%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M27%2012%20L39%209%27%20fill%3D%27none%27%20stroke%3D%27%23DFFFF4%27%20stroke-opacity%3D%27.28%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M8%205%20L19%203%27%20fill%3D%27none%27%20stroke%3D%27%23DFFFF4%27%20stroke-opacity%3D%27.20%27%20stroke-width%3D%27.9%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2719%27%20r%3D%271.1%27%20fill%3D%27%234EF5C0%27%20fill-opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%273.4%27%20r%3D%27.9%27%20fill%3D%27%234EF5C0%27%20fill-opacity%3D%27.3%27%2F%3E%3Crect%20x%3D%2733%27%20y%3D%2715%27%20width%3D%272.4%27%20height%3D%271.6%27%20transform%3D%27rotate%28-18%2034%2015.8%29%27%20fill%3D%27%234EF5C0%27%20fill-opacity%3D%27.28%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/100% 100% no-repeat!important;
+  opacity:1!important;pointer-events:none!important;z-index:9!important;
+}
+/* —— ⑭ 面板左缘灯管：静态常驻低亮 ——
+   基线 lampStrike 的 0% / 100% 帧是 opacity:0，整条 ::before 平时根本不画，
+   所以「静态没有刻度」的真正原因是整条灯管不出现，不是刻度层被压。
+   这里把暗态抬到 .24：平时是一条暗青管线 + 能辨认的等距齿（不抢内容），
+   17s 走到 86.3% 时仍冲到 1 完整启辉。三个凹陷帧（87.0 / 88.1 / 89.2）原始值归 0，
+   一并抬到 .14~.20，避免「闪完立刻消失、再跳回暗态」的突兀。 */
+@keyframes lampStrike{
+  0%,86%{opacity:.24}
+  86.3%{opacity:1}
+  87.0%{opacity:.14}
+  87.4%{opacity:.92}
+  88.1%{opacity:.16}
+  88.7%{opacity:.70}
+  89.2%{opacity:.20}
+  100%{opacity:.24}
+}
+
+/* —— ⑤ Notes 下划线（全局统一） ——
+   口径（2026-12-30 用户修正）：下划线加在「Notes:」这两个词下面，不是给整条 Notes 方框加底边线。
+   Notes: 原本就是斜体，斜体本身已经是「跟正常不一样」的信号；再补一条带色的文字下划线，
+   形成「斜体 + 下划线」双提醒，读到这一行的意思是「注意后面这段正文」。
+   只作用于 .scn-notes-head（含其 ::before 里的 "Notes:" 文案），正文 .scn-notes-body 不加修饰。 */
+:root{--note-rule:rgba(92,151,201,.88)}
+:root.cyber:not(.light), :root.hud:not(.light){--note-rule:rgba(78,245,192,.88)}
+:root.light{--note-rule:rgba(138,38,32,.78)}
+.scn-notes-head{text-decoration:underline!important;text-decoration-color:var(--note-rule)!important;text-decoration-thickness:1.5px;text-underline-offset:4px}
+
+
+
+/* ==================== §C93 雷达 Finding 表：单元格网格线（三主题各一档） ====================
+   现状：td 四边都靠 --border-color（赛博 #1A342D / 商务黑 #2E3945 / 素笺 #C0B18E），
+   那是面板边框的岗位。放到表格底（赛博 #0A0D12）上，赛博这根线只有约 1.15:1，
+   再被 .rdr-tbl td{border-color:color-mix(in srgb,var(--border-color) 58%,transparent)} 稀释一次，
+   竖线等于没画。横线之所以勉强看得到，是另外补的 inset 0 -1px 青绿内阴影在替它画 —— 只有底边，没有竖边。
+   做法：网格线单独两条变量，横线比竖线重一档（横线管行对齐、竖线管列分隔，竖线一重就成牢房），
+   三主题各给一档，不加第二条线、不动表头既有色、不碰基线。
+   赛博顺带撤掉那条替横线打工的 inset 阴影，否则与 border 叠成 2px。 */
+:root{
+  --rdr-grid-col:rgba(163,173,185,.22);
+  --rdr-grid-row:rgba(163,173,185,.30);
+}
+:root.cyber:not(.light), :root.hud:not(.light){
+  --rdr-grid-col:rgba(78,245,192,.22);
+  --rdr-grid-row:rgba(78,245,192,.32);
+}
+:root.light{
+  --rdr-grid-col:rgba(110,96,66,.24);
+  --rdr-grid-row:rgba(110,96,66,.34);
+}
+:root:root .rdr-tbl tbody td{
+  border-top-color:var(--rdr-grid-row)!important;
+  border-bottom-color:var(--rdr-grid-row)!important;
+  border-left-color:var(--rdr-grid-col)!important;
+  border-right-color:var(--rdr-grid-col)!important;
+}
+:root:root .rdr-tbl thead th{
+  border-left-color:var(--rdr-grid-col)!important;
+  border-right-color:var(--rdr-grid-col)!important;
+}
+:root.cyber:not(.light) .rdr-tbl tbody td,
+:root.hud:not(.light) .rdr-tbl tbody td{box-shadow:none!important}
+
+
+/* ==================== §C101 赛博灯管 / 碎玻璃：5 路跳序轮循 + 1.5s 启辉 2026-12-30 ====================
+   口径：单次 0.5s 太短、眼睛来不及定位；拆掉两两同闪，4 块面板 + 碎玻璃共 5 路各自轮循。
+   顺序跳着来、不按顺时针，严格上下交错（首页 1440 坐标）：
+     slot0 上中 Meta Stats(::before)  x544  y65   → t=0.0s
+     slot1 下右 碎玻璃(Tag::after)    x≈1400 y440 → t=3.4s
+     slot2 上右 Attention(::before)   x1079 y65   → t=6.8s
+     slot3 下左 Module Map(::before)  x12   y382  → t=10.2s
+     slot4 下右 Tag Store(::before)   x544  y340  → t=13.6s
+   周期统一 17s，触发点仍 86%（14.62s），故 animation-delay = -(14.62 - k*3.4)s。
+   单次 1.5s（86%→94.8%）：前 ~0.3s 镇流器快抖，中段 ~1.0s 稳定高亮留出反应时间，
+   尾段 ~0.2s 回落到 .24 暗态；长静默不变，不会变成呼吸灯。
+   作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中；静态刻度与暗态 .24 不动。 */
+@keyframes lampStrike{
+  0%,86%{opacity:.24}
+  86.2%{opacity:1}
+  86.5%{opacity:.14}
+  86.9%{opacity:.96}
+  87.2%{opacity:.18}
+  87.6%{opacity:1}
+  93.6%{opacity:1}
+  94.2%{opacity:.32}
+  94.8%{opacity:.24}
+  100%{opacity:.24}
+}
+@keyframes shardArc{
+  0%,86%{--shard-arc:1}
+  86.3%{--shard-arc:2.6}
+  86.7%{--shard-arc:1}
+  87.3%{--shard-arc:3.4}
+  87.8%{--shard-arc:2.2}
+  93.6%{--shard-arc:2.2}
+  94.2%{--shard-arc:1.5}
+  94.8%{--shard-arc:1}
+  100%{--shard-arc:1}
+}
+:root.cyber:not(.light) .ckp-datahealth:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-datahealth:not(.ckp-radarscan)::before{animation-delay:-14.62s!important}
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  animation:shardArc 17s linear infinite!important;animation-delay:-11.22s!important
+}
+:root.cyber:not(.light) .ckp-attention:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-attention:not(.ckp-radarscan)::before{animation-delay:-7.82s!important}
+:root.cyber:not(.light) .ckp-modulemap:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-modulemap:not(.ckp-radarscan)::before{animation-delay:-4.42s!important}
+:root.cyber:not(.light) .ckp-tagtags:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-tagtags:not(.ckp-radarscan)::before{animation-delay:-1.02s!important}
+@media (prefers-reduced-motion:reduce){
+  :root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+  :root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{animation:none!important}
+}
+
+/* ==================== §C102 拉长静默间隔 + Module Map 线束同步启辉 2026-12-30 ====================
+   用户反馈：§C101 每 3.4s 一处、每处 1.5s，安静只剩 1.9s，感觉整屏一直在闪。
+   历史节奏：§C83 灯管 17s 周期四块各错 4.25s / 单次 0.54s；§C91 两组两两同闪，
+   组距 8.5s / 单次 0.54s，碎玻璃独立 9s / 单次 0.31s —— 安静占绝大部分。
+   本版保住 §C101 的 1.5s「快抖 + 稳亮 + 回落」可读时长，把周期 17s → 45s，
+   5 路各隔 9s（亮 1.5s + 静 7.5s，接近 §C91 的 8.5s 组距），顺序不变：
+     Meta(上中) → 碎玻璃(下右) → Attention(上右) → Module Map(下左) → Tag Store(下右)
+   触发点 90%（40.5s），delay = -(40.5 - k*9)s；单次 1.5s = 3.333%（90%→93.333%）。
+   另：Module Map ::after 第 2 层 SVG 线束（左下沿左边沿的两股电线 + 端子）经
+   @property --wire-arc 注入 brightness，与 Module Map 左缘灯管同相位同步通电感亮；
+   编号贴与铆钉在同一装饰层，只是轻微顺势提亮，不改图形、不新增 DOM。
+   作用域锁 :root.cyber / :root.hud，商务黑与素笺零命中。 */
+@keyframes lampStrike{
+  0%,90%{opacity:.24}
+  90.07%{opacity:1}
+  90.15%{opacity:.14}
+  90.30%{opacity:.96}
+  90.45%{opacity:.18}
+  90.60%{opacity:1}
+  93.00%{opacity:1}
+  93.15%{opacity:.32}
+  93.33%{opacity:.24}
+  100%{opacity:.24}
+}
+@keyframes shardArc{
+  0%,90%{--shard-arc:1}
+  90.07%{--shard-arc:2.6}
+  90.15%{--shard-arc:1}
+  90.30%{--shard-arc:3.4}
+  90.45%{--shard-arc:2.2}
+  93.00%{--shard-arc:2.2}
+  93.15%{--shard-arc:1.5}
+  93.33%{--shard-arc:1}
+  100%{--shard-arc:1}
+}
+@property --wire-arc{syntax:"<number>";inherits:false;initial-value:1}
+@keyframes moduleWireArc{
+  0%,90%{--wire-arc:1}
+  90.07%{--wire-arc:2.4}
+  90.15%{--wire-arc:1}
+  90.30%{--wire-arc:3.0}
+  90.45%{--wire-arc:1.6}
+  90.60%{--wire-arc:2.0}
+  93.00%{--wire-arc:1.9}
+  93.15%{--wire-arc:1.3}
+  93.33%{--wire-arc:1}
+  100%{--wire-arc:1}
+}
+:root.cyber:not(.light) .ckp-datahealth:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-datahealth:not(.ckp-radarscan)::before{animation:lampStrike 45s linear infinite!important;animation-delay:-40.5s!important}
+:root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{
+  animation:shardArc 45s linear infinite!important;animation-delay:-31.5s!important
+}
+:root.cyber:not(.light) .ckp-attention:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-attention:not(.ckp-radarscan)::before{animation:lampStrike 45s linear infinite!important;animation-delay:-22.5s!important}
+:root.cyber:not(.light) .ckp-modulemap:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-modulemap:not(.ckp-radarscan)::before{animation:lampStrike 45s linear infinite!important;animation-delay:-13.5s!important}
+:root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+:root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{
+  filter:drop-shadow(0 0 3px rgba(78,245,192,.55)) brightness(var(--wire-arc))!important;
+  animation:moduleWireArc 45s linear infinite!important;animation-delay:-13.5s!important
+}
+:root.cyber:not(.light) .ckp-tagtags:not(.ckp-radarscan)::before,
+:root.hud:not(.light) .ckp-tagtags:not(.ckp-radarscan)::before{animation:lampStrike 45s linear infinite!important;animation-delay:-4.5s!important}
+@media (prefers-reduced-motion:reduce){
+  :root.cyber:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after,
+  :root.hud:not(.light) .ckp-zone.ckp-tagtags:not(.ckp-radarscan)::after{animation:none!important}
+  :root.cyber:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after,
+  :root.hud:not(.light) .ckp-zone.ckp-modulemap:not(.ckp-radarscan)::after{animation:none!important}
 }

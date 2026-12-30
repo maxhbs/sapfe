@@ -38,7 +38,7 @@ const RADAR_LEGACY_BATCH = 100;
  * the browser (the Cockpit layout is identical between the two).
  * build.py rewrites this line from the dist filename; do not edit by hand.
  */
-const APP_VERSION = "0.8.7e";
+const APP_VERSION = "0.8.7h";
 window.APP_VERSION = APP_VERSION;
 
 /**
@@ -330,18 +330,18 @@ window.SAPFE_LAYER_META = SAPFE_LAYER_META;
         gts  : { ring: "outer", angle:   25.9, r_base:  611.8 },
         tm   : { ring: "inner", angle:  123.1, r_base:  575.7 },
         fscm : { ring: "inner", angle:  302.1, r_base:  506.3 },
-        fm   : { ring: "outer", angle:  188.6, r_base:  647.9 },
-        re   : { ring: "outer", angle:  170.2, r_base:  644.3 },
+        fm   : { ring: "outer", angle:  189.6, r_base:  677.1 },
+        re   : { ring: "outer", angle:  172.2, r_base:  644.3 },
         arb  : { ring: "outer", angle:  137.8, r_base:  682.8 },
-        pm   : { ring: "inner", angle:  186.2, r_base:  406.7 },
-        qm   : { ring: "inner", angle:  216.9, r_base:  498.3 },
-        afs  : { ring: "outer", angle:  320.6, r_base:  635.2 },
+        pm   : { ring: "inner", angle:  186.7, r_base:  402.6 },
+        qm   : { ring: "inner", angle:  219.3, r_base:  513.2 },
+        afs  : { ring: "outer", angle:  321.6, r_base:  635.2 },
         ibp  : { ring: "inner", angle:  275.9, r_base:  408.5 },
         plm  : { ring: "inner", angle:  201.5, r_base:  541.5 },
-        im   : { ring: "inner", angle:   78.5, r_base:  548.7 },
+        im   : { ring: "inner", angle:   75.0, r_base:  510.9 },
         tr   : { ring: "inner", angle:  258.1, r_base:  434.4 },
         gr   : { ring: "outer", angle:   44.0, r_base:  766.9 },
-        ps   : { ring: "inner", angle:  346.7, r_base:  536.0 },
+        ps   : { ring: "inner", angle:  345.2, r_base:  519.9 },
         ewm  : { ring: "inner", angle:   37.2, r_base:  428.1 },
         ret  : { ring: "inner", angle:   60.8, r_base:  535.4 },
         cx   : { ring: "inner", angle:  153.4, r_base:  572.9 },
@@ -361,8 +361,9 @@ window.SAPFE_LAYER_META = SAPFE_LAYER_META;
 
 function T(F) {
     if (!F) return {};
-    const e = F.offsetWidth,
-        o = F.offsetHeight,
+    const st = document.getElementById("atlasStage"),
+        e = st ? st.offsetWidth : F.offsetWidth,
+        o = st ? st.offsetHeight : F.offsetHeight,
         t = e * .42,
         n = o * .48,
         i = Math.min(e, o) / 1200,
@@ -385,12 +386,14 @@ function q(F) {
         n && (n.style.left = t.x + "px", n.style.top = t.y + "px")
     }
     if (F) {
-        const o = F.offsetWidth,
-            t = F.offsetHeight,
+        const st = document.getElementById("atlasStage"),
+            o = st ? st.offsetWidth : F.offsetWidth,
+            t = st ? st.offsetHeight : F.offsetHeight,
             n = o * .45,
             i = t * .48,
             a = Math.min(o, t) / 1200,
-            r = document.getElementById("guideCenter"),
+            r = document.getElementById("guideCenter");
+        if (st) st.style.setProperty("--atlas-scale", String(a));
             s = document.getElementById("guideInner"),
             l = document.getElementById("guideOuter");
         if (r) {
@@ -1092,10 +1095,111 @@ function Ae() {
     return rh(hlsToRgb(hls[0], clamp(hls[1] * L_FRO, 0, 1), clamp(hls[2] * S_FRO, 0, 1)));
   }
 
+  /* 赛博暗房发光档（2026-12-29；§C78 重定亮度带 2026-12-30）
+     —— 借鉴商务黑的两条政策，但换掉实现方式，原因如下。
+     商务黑是「纯乘法」：business = S×0.60 L×0.90（降饱和+微压暗，稳重），
+                        frosted  = S×0.45 L×1.00（只降饱和=雾面实色，绝不发白）。
+     它够用，是因为商务黑从不需要跨类比亮度——状态是细条、模块组是色带，靠位置和面积分语义。
+     赛博不行：状态条要和模块色带同屏争注意力，纯乘法下 #42BE65 绿(L.50)×1.00 = L.50，
+     反而暗于 #0f62fe 蓝(L.53)×1.00 = L.53，物理上就不可能做出「状态最亮」。
+     所以赛博保留 blend-to-target（把每类色拉进一个窄亮度带 = 分带），
+     只把商务黑那套「饱和递减」哲学搬过来，按 信号 → 结构 的方向重排三档：
+       bright  sMul 1.00 = 不降饱和，母色多艳就多艳（等同商务黑未降档的正色）
+       mid     sMul 0.85 = 略收，仍属可读语义色
+       soft    sMul 0.38 = 比商务黑 frosted 的 0.45 更狠，因为它要退成背景而非前景
+     三档亮度带实测严格不重叠：
+       bright  L .588–.720（状态 7 / 模块 23 / 场景 5 / Label 4）
+       mid     L .482–.575（六要素）
+       soft    L .420–.447（模块组 / 表头 / 结构）
+     ---- 为什么 bright 只提到 .66-.72 而不是更亮 ----
+     sRGB 里「更亮」和「更鲜艳」是互斥的：同一色相能承载的最大色度约等于 1-|2L-1|，
+     L 越接近 0.5 上限越高。第一版曾把 bright 硬拉到 L.74，结果 ok 绿的 chroma 从 124
+     掉到 69、23 条模块线全变成马卡龙粉——色相还在，但"活着"的感觉没了。
+     所以这一档只做温和提亮（lBlend .55，不是 .85 的硬拉），把亮度的活交给 soft 去压：
+     只要 soft 压到 .42，bright 停在 .60-.72 就足够跳出来，且保住母色 90% 的色度。 */
+  var CYBER_TIERS = {
+    bright: { sMul: 1.00, lBlend: 0.55, lTarget: 0.66, lMax: 0.72, sMin: 0.10 },
+    mid:    { sMul: 0.85, lBlend: 0.70, lTarget: 0.52, lMax: 0.58 },
+    soft:   { sMul: 0.38, lBlend: 0.80, lTarget: 0.40, lMax: 0.45 }
+  };
+  function cyber(hex, tier) {
+    var c = hx(hex);
+    var hls = rgbToHls(c[0], c[1], c[2]);
+    var r = CYBER_TIERS[tier] || CYBER_TIERS.bright;
+    /* 无彩例外（sMin）：S 低于门限的母色（灰/近灰）不承载色相信号，
+       不能跟着 bright 一起被拉到 L.74——否则 unscanned #8D8D8D 会成为整张表最亮的色，
+       语义从「最弱的未扫描」翻成「最强的待处理」。色相即信号，无色相者不进信号带：原样返回。 */
+    if (r.sMin && hls[2] < r.sMin) return rh(c);
+    var s = clamp(hls[2] * r.sMul, 0, 1);
+    var l = clamp(hls[1] * (1 - r.lBlend) + r.lTarget * r.lBlend, 0, r.lMax);
+    return rh(hlsToRgb(hls[0], l, s));
+  }
+
+  /* 素笺宣纸派生档（2026-12-29）：与 cyber() 同构，锁 H 不动、降 S、压 L，
+     并按档位目标对比度自适应迭代，保证任意色相在纸底 / 反白上均达 WCAG AA。
+       ink  = 语义文字 / Label / 六要素（对纸底 ≥ 6.0，使 16% 叠底胶囊仍 ≥ 4.5）
+       seal = 状态 / 模块 / 场景 / 状态条实色（对反白 --on-highlight ≥ 4.6）
+       wash = 模块组 / 表头 / 结构（对纸底 ≥ 3.0）
+     目标底色取自素笺纸色板常量；输入只借商务黑 :root 真源，不另写主题色。 */
+  var SUJIAN_TIERS = {
+    /* 三档强度严格递减：seal(一档 状态/模块/场景) 最饱和最深 > ink(二档 六要素/Label)
+       > wash(三档 模块组/结构)。wash 明显降饱和退后，避免实色条比六要素胶囊更跳。 */
+    ink:  { sMul: 0.64, lBlend: 0.75, lTarget: 0.35, lMax: 0.42, bg: "#F9F4E4", minCR: 6.0 },
+    seal: { sMul: 0.78, lBlend: 0.80, lTarget: 0.30, lMax: 0.40, bg: "#FBF7EC", minCR: 4.6 },
+    wash: { sMul: 0.36, lBlend: 0.60, lTarget: 0.47, lMax: 0.54, bg: "#F9F4E4", minCR: 3.0 }
+  };
+  function relLum(rgb) {
+    var a = rgb.map(function (v) {
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+  function contrast(rgb1, rgb2) {
+    var a = relLum(rgb1), b = relLum(rgb2);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+  function sujian(hex, tier) {
+    var c = hx(hex);
+    var hls = rgbToHls(c[0], c[1], c[2]);
+    var r = SUJIAN_TIERS[tier] || SUJIAN_TIERS.ink;
+    var s = clamp(hls[2] * r.sMul, 0, 1);
+    var l = clamp(hls[1] * (1 - r.lBlend) + r.lTarget * r.lBlend, 0, r.lMax);
+    var bg = hx(r.bg);
+    while (l > 0.06 && contrast(hlsToRgb(hls[0], l, s), bg) < r.minCR) l -= 0.005;
+    return rh(hlsToRgb(hls[0], l, s));
+  }
+
+  /* §C72 表头 / Notes / Last Scan 强调色派生档（2026-12-29；§C74 赛博恢复调用）：
+     锁 H 不动、降 S、压 L 到深色底带，使表头底可来自强调色母色，而非手写灰底；
+     tier 3 柔底生效（≤0.28），tier 2 深底备用。
+     §C74 定稿：商务黑枪色 #55616C 与素笺磨砂黄 #CBBE79 走固定例外色；
+     赛博青绿 #4EF5C0 → headerAccent(色, 3) = #2d6251 + #F2E6C8（CR 5.69）。 */
+  var HEADER_ACCENT_TIERS = {
+    2: { sMul: 0.55, lBlend: 0.85, lTarget: 0.18, lMax: 0.22 },
+    3: { sMul: 0.42, lBlend: 0.85, lTarget: 0.24, lMax: 0.28 }
+  };
+  function headerAccent(hex, tier) {
+    var c = hx(hex);
+    var hls = rgbToHls(c[0], c[1], c[2]);
+    var r = HEADER_ACCENT_TIERS[tier] || HEADER_ACCENT_TIERS[2];
+    var s = clamp(hls[2] * r.sMul, 0, 1);
+    var l = clamp(hls[1] * (1 - r.lBlend) + r.lTarget * r.lBlend, 0, r.lMax);
+    return rh(hlsToRgb(hls[0], l, s));
+  }
+
+  /* §C78（2026-12-30）：原先导出的 S_CYB / L_CYB / L_CYB_MAX 三个全局常量已随三档重定废弃。
+     它们只服务「bright 走相对提亮 min(L+.08, .78)」那条旧分支，而该分支已被 per-tier 系数
+     完全取代，公式里再没人读。留着导出会让后来者误以为亮度上限还能单独调——要调请直接改
+     CYBER_TIERS 的 lTarget / lMax。 */
   var ColorDerive = {
     S_BIZ: S_BIZ, L_BIZ: L_BIZ, S_FRO: S_FRO, L_FRO: L_FRO,
+    CYBER_TIERS: CYBER_TIERS,
+    SUJIAN_TIERS: SUJIAN_TIERS, HEADER_ACCENT_TIERS: HEADER_ACCENT_TIERS,
     business: business,
-    frosted: frosted
+    frosted: frosted,
+    cyber: cyber,
+    sujian: sujian,
+    headerAccent: headerAccent
   };
 
   // 浏览器：挂到 window；Node(校验脚本)：挂到 module.exports

@@ -294,7 +294,11 @@ const RADAR_ELEMENT_BY_KEY = Object.fromEntries(RADAR_ELEMENTS.map(e => [e.k, e]
 /* Scan fields — the set of fields compared per entry.
    Dynamic: add/remove fields here to control what Radar scans and what the
    Findings table shows. Each field maps to a property on the entry object. */
-const SCAN_FIELDS = ["name", "level", "parentName", "tcode", "table", "subModule", "refModule", "cfg", "enh"];
+/* 顺序按 Meta 数据的 schema 走：identity(name) → 跨模块坐标(subModule/refModule)
+   → 层级(level/parentName) → 落点(tcode/table) → 实现(cfg/enh)。
+   这个数组同时决定三处：展开 finding 的字段行序、提示词里 FIELD SCHEMA 的键清单与 JSON 示例、
+   以及导出列序。表头那 14 列写死在模板里，与此无关。 */
+const SCAN_FIELDS = ["name", "subModule", "refModule", "level", "parentName", "tcode", "table", "cfg", "enh"];
 /* Display labels for SCAN_FIELDS — used in the Findings table header/cells */
 const SCAN_FIELD_LABELS = {
     name: "Name", level: "Level", parentName: "Parent Name",
@@ -496,6 +500,13 @@ function _radarLastScanView() {
     let tsText = "";
     const isMock = lastScan && lastScan.mock;
     if (isMock) {
+        /* §C87（2026-12-30）Demo 改回内容主字色 --text-primary。
+           §C75 当初把它并到表头暖金 --hdr-note-fg，前提是「Demo 属于 Last Scan 表头」。
+           但在 RADAR SCAN 里这一行是 .ckp-radar-row：左边标签 "Last scan" 走 --text-muted，
+           右边是「值」的位置，与下面 [RET]×[BP]×[9 Fields] / 5 · 37 / 32 同属一类，
+           全站「值」一律 --text-primary。Demo 单独是暖金，所以三个主题里都显得跳。
+           改回主字色后与同面板其余值完全一致。
+           Complete(ok 绿) / Failed(missing 橙) 是真正的状态语义色，不动。 */
         statusIcon = "📋"; statusLabel = "Demo"; statusColor = "var(--text-primary)";
         modeSrcLabel = "";
         tsText = "";
@@ -1984,9 +1995,13 @@ If no entries are missing or outdated, return empty arrays.`;
             return `Elapsed ${m}m ${rem}s`;
         };
         const durText = (!isMock && lastScan && typeof lastScan.durationMs === "number") ? fmtDur(lastScan.durationMs) : "";
-        /* Mock 同样显示 ✅ Complete（不再清空 statusLine）；颜色统一取 lsv 的 statusColor */
+        /* Mock 同样显示 ✅ Complete（不再清空 statusLine）；非 Mock 颜色取 lsv 的 statusColor。
+           §C104：Demo 在 Radar 抬头属于 Last Scan 抬头体系（.rdr-ls 的 --hdr-note-fg），
+           不套用主页 .ckp-radar-v 的 --text-primary，故不写 inline color，让 .rdr-ls-status
+           的 color:inherit!important 接管，与 Last scan 前缀 / Matrix 三块完全同色同字号同字重。
+           主页 Cockpit 仍由 _radarLastScanView().statusColor 提供 --text-primary，两处各归各位。 */
         const statusLine = lastScan
-            ? `<span style="color:${statusColor};font-weight:var(--fw-normal)">${statusIcon} ${statusLabel}</span>${tsText ? " · " + tsText : ""}${durText ? " · " + durText : ""}`
+            ? `<span style="${isMock ? "" : "color:" + statusColor + ";"}font-weight:var(--fw-normal)">${statusIcon} ${statusLabel}</span>${tsText ? " · " + tsText : ""}${durText ? " · " + durText : ""}`
             : `<span style="color:var(--text-muted);font-weight:var(--fw-normal)">${statusIcon} ${statusLabel}</span>`;
 
         /* Scope 统计（与明细表头同源 _scanStats，口径唯一） */
@@ -3312,8 +3327,11 @@ ${tableHTML}`;
         /* Initial center-top position */
         const resetPos = () => {
             const vw = window.innerWidth, vh = window.innerHeight;
+            /* §C105 窄屏按弹窗实际宽度居中：旧式 Math.max(16,(vw-860)/2) 在 vw<860
+               时恒为 16px，而手机 .scanner-modal 宽 100vw，导致整体右移 16px 出屏。 */
+            const mw = modal.offsetWidth || Math.min(860, vw);
             modal.style.position = "fixed";
-            modal.style.left = Math.max(16, (vw - 860) / 2) + "px";
+            modal.style.left = Math.max(0, (vw - mw) / 2) + "px";
             modal.style.top = "64px";
             modal.style.margin = "0";
         };
@@ -4862,8 +4880,11 @@ ${tableHTML}`;
 @media (max-width: 760px){
   .rdr-tbl-wrap .rdr-ftbl{ table-layout:fixed; width:auto; min-width:max-content; }
   .rdr-tbl-wrap{ overflow-x:auto; max-height:64vh; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; }
-  .rdr-ftbl td:nth-child(4),.rdr-ftbl th:nth-child(4){ position:sticky; left:0; z-index:6; background:var(--bg-card); box-shadow:2px 0 0 var(--border-color); }
+  .rdr-ftbl td:nth-child(4),.rdr-ftbl th:nth-child(4){ position:sticky; left:0; z-index:6; background:var(--bg-card); box-shadow:2px 0 0 var(--border-color); width:120px; min-width:120px; max-width:120px }
   .rdr-ftbl thead th:nth-child(4){ background:var(--wide-header); color:var(--wide-header-fg); }
+  /* 手机端只钉 Entry 一列：取消 Decision 右侧冻结，把可滑区还给 Meta / Scan / Status */
+  .rdr-ftbl th:nth-child(14){ position:sticky; right:auto; z-index:2 }
+  .rdr-ftbl td:nth-child(14){ position:static; right:auto; z-index:auto }
   /* 窄屏筛选条各占整行并换行：原两条并排把状态胶囊压到 27px、要素胶囊 20px，文字全裁 */
   .rdr-filters{flex-direction:column;align-items:stretch;gap:var(--sp-2)}
   .rdr-status-strip{flex-wrap:wrap;overflow:visible}
@@ -5266,6 +5287,23 @@ ${tableHTML}`;
   .sd-foot{gap:var(--sp-2);padding:var(--sp-2)}
   .sd-foot-right{gap:var(--sp-2)}
   .rdr-progress-label{font-size:var(--fs-sm)}
+  /* ===== §C105 手机适配补漏：Scanner 弹窗与雷达工具行控件可读可点（三主题通用） ===== */
+  /* 模型下拉独占一行，避免被 API Key 与图标按钮压成 38px */
+  .rdr-llm-row1 .rdr-llm-vendor-select{flex:1 1 100%;height:40px;min-height:40px}
+  .rdr-llm-row1 .rdr-llm-apikey{flex:1 1 auto;min-width:0;height:40px;min-height:40px}
+  .rdr-llm-row1 .rdr-llm-verify,.rdr-llm-row1 .rdr-llm-refresh{flex:0 0 40px;width:40px;height:40px;min-height:40px}
+  /* 弹窗关闭、扫描类型切换、Run Scan：触摸目标补齐 40px */
+  .scanner-modal .sd-x{width:40px;height:40px;min-width:40px;min-height:40px}
+  .rdr-scan-type-switch-inline .st-btn{min-height:40px}
+  /* 页脚右区不撑破视口，Run Scan 完整落在 390px 内 */
+  .sd-foot,.sd-foot-right{min-width:0}
+  .sd-foot-right{flex:1 1 0}
+  .sd-foot-right #rdrRun{flex:0 0 40px;width:40px;height:40px;min-width:40px;min-height:40px}
+  /* 雷达工具行与顶栏搜索、全选标签：触摸目标补齐 40px */
+  .rdr-q{height:40px;min-height:40px}
+  .header-search-input{height:40px;min-height:40px}
+  .rdr-sel-lbl{min-height:40px;display:flex;align-items:center;padding:0 var(--sp-1)}
+  .rdr-sel-lbl input{width:18px;height:18px}
 }
 `;
         document.head.appendChild(s);

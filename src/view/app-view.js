@@ -29,9 +29,6 @@ class AppView {
         <div class="loading-spinner"></div>
         <p class="loading-text">${p("loading")}</p>
       </div>
-      <button class="rdr-fullscreen-btn" id="rdrFullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-      </button>
       <header class="header" id="header"></header>
       <main class="main-canvas">
         <div class="search-results-view" id="searchResultsView"></div>
@@ -44,14 +41,16 @@ class AppView {
             <button class="avs-btn" data-mode="obsidian" type="button" title="Module Graph">Graph</button>
           </div>
           <div class="card-grid-area" id="cardGridArea">
-            <div class="circle-guide" id="guideCenter"></div>
-            <div class="circle-guide" id="guideInner"></div>
-            <div class="circle-guide" id="guideOuter"></div>
-            <svg class="connections-svg" id="connectionsSvg" xmlns="http://www.w3.org/2000/svg">
-              <g id="connectionLines"></g>
-              <g id="connectionBadges"></g>
-            </svg>
-            <div id="moduleCards"></div>
+            <div class="atlas-stage" id="atlasStage">
+              <div class="circle-guide" id="guideCenter"></div>
+              <div class="circle-guide" id="guideInner"></div>
+              <div class="circle-guide" id="guideOuter"></div>
+              <svg class="connections-svg" id="connectionsSvg" xmlns="http://www.w3.org/2000/svg">
+                <g id="connectionLines"></g>
+                <g id="connectionBadges"></g>
+              </svg>
+              <div id="moduleCards"></div>
+            </div>
           </div>
           <div class="atlas-graph-wrap" id="atlasGraphWrap" hidden>
             <canvas id="atlasGraphCanvas" class="atlas-graph-canvas"></canvas>
@@ -1515,13 +1514,20 @@ class AppView {
        5 个类型顺序固定：process / create / impact / diagnostic / comparison，首字母大写，
        颜色取自 SCENARIO_TYPE_COLORS（与场景圆点同一套色）。 */
     _scenarioTypeLegend() {
+        /* §C90（2026-12-30）图例色不再提前求值成十六进制。
+           原写法把 var(--c-scn-*) 在「渲染那一刻」用 getPropertyValue 解成 #rrggbb 写进内联 style，
+           之后切主题这条图例不重渲染 → 内联值被永久钉死在当时那个主题上。
+           实测后果：素笺下五个圆点仍是深色主题的 #5ba2fa / #fde14e / #fa8839 / #55daaa / #8a5bf6，
+           而同一面板正下方场景卡的左竖条走 --c-scn-* 已压暗成 #1a59a6 / #816f11 …，
+           同一个 process 语义在同一个面板里出现两种颜色，自相矛盾。
+           商务黑下也错，只因读到的值恰好接近正确值，肉眼看不出来。
+           改法：把 var(...) 原样写进内联 --c，让变量在真正使用处（.ckp-tag-leg i 的 background:var(--c)）
+           再解析，天然跟随主题，无需重渲染。 */
         const types = ["process", "create", "impact", "diagnostic", "comparison"];
-        const rootStyle = typeof getComputedStyle !== "undefined" ? getComputedStyle(document.documentElement) : null;
         return types.map(t => {
             const v = SCENARIO_TYPE_COLORS[t] || "var(--text-on-accent)";
-            const col = (rootStyle && v && v.startsWith("var(")) ? (rootStyle.getPropertyValue(v.slice(4, -1).trim()).trim() || v) : v;
             const name = t.charAt(0).toUpperCase() + t.slice(1);
-            return `<span class="ckp-tag-leg" style="--c:${col}"><i></i>${name}</span>`;
+            return `<span class="ckp-tag-leg" style="--c:${v}"><i></i>${name}</span>`;
         }).join("");
     }
     /* 场景卡片：Cockpit TagStore 与宽版 Codex（Type/Importance/Complexity…）共用同一套 markup，
@@ -1685,11 +1691,11 @@ class AppView {
         const nodeById = {};
         nodes.forEach(n => nodeById[n.id] = n);
         const rootStyle = getComputedStyle(document.documentElement);
-        const colorMap = {};
-        Object.keys(SCENARIO_TYPE_COLORS).forEach(t => {
-            const v = SCENARIO_TYPE_COLORS[t];
-            colorMap[t] = (v && v.startsWith("var(")) ? rootStyle.getPropertyValue(v.slice(4, -1).trim()).trim() : v;
-        });
+        /* §C96 场景图取色：改为「调用时读 token」，不再在绑定时一次性把 var() 解析成 hex 存表。
+           原写法 colorMap 是渲染那一刻的快照，切主题只换 html 的 class，canvas 不会重新取色，
+           节点色会停在旧主题（实测：赛博进图再切素笺，蓝节点仍是 #5BA2FA，应 #1A59A6）。
+           rootStyle 是 live 的 CSSStyleDeclaration，每次 getPropertyValue 都返回当前主题值，
+           与 _bindModuleGraph 的 colorFn 写法保持一致。 */
         const edges = [];
         const edgeSet = new Set();
         for (let i = 0; i < nodes.length; i++) {
@@ -1704,7 +1710,10 @@ class AppView {
         this._newGraphEngine({
             canvas, nodes, edges,
             tipId: null,  // 场景图不显示 tooltip：场景名已在节点下、关系在连线上、条数在边徽标，避免重复罗列 tag
-            colorFn: n => colorMap[n.type] || colorMap.process,
+            colorFn: n => {
+                const v = SCENARIO_TYPE_COLORS[n.type] || SCENARIO_TYPE_COLORS.process;
+                return (v && v.startsWith("var(")) ? rootStyle.getPropertyValue(v.slice(4, -1).trim()).trim() : v;
+            },
             onNodeClick: n => { const ctl = window.__SAPFE_CONTROLLER__; if (ctl && ctl._openWideCodex) ctl._openWideCodex(n.id); }
         });
         window.__scenarioGraph = { nodes, world2screen: null, pick: null, engine: canvas.__engine };
@@ -1974,6 +1983,15 @@ class AppView {
             // 全部实线，强弱只靠粗细 + 明暗区分。strong=高关联（共享≥2 tag / 集成点≥3）更粗更亮；
             // weak=低关联（1~2 个集成点）用细而淡的实线退作背景关系。悬停相关线统一高亮加粗。
             const edgeAlpha = 0.2 + 0.8 * eT;
+            /* §C90（2026-12-30）连线 / 徽标改走 token，不再硬编码商务黑蓝 rgba(92,151,201,·)。
+               原来三档线宽都写同一支商务黑蓝，三主题共用且都不跟随主题：
+               素笺下是荧光蓝线贴在米黄纸上，赛博下也偏蓝（青绿体系里该是青绿）。
+               新 token --c-graph-edge-hi/mid/low + --c-graph-badge-bg 三主题各给值，
+               色相跟主题、明暗关系（强/中/弱）保持不变。fallback 为原商务黑值。 */
+            const _eh = rootStyle.getPropertyValue('--c-graph-edge-hi').trim() || "rgba(92,151,201,0.9)";
+            const _em = rootStyle.getPropertyValue('--c-graph-edge-mid').trim() || "rgba(92,151,201,0.62)";
+            const _el = rootStyle.getPropertyValue('--c-graph-edge-low').trim() || "rgba(92,151,201,0.26)";
+            const _bbg = rootStyle.getPropertyValue('--c-graph-badge-bg').trim() || "rgba(18,23,29,0.95)";
             ctx.globalAlpha = edgeAlpha;
             _edgeBadgeCount = 0;
             edges.forEach((e, ei) => {
@@ -1986,7 +2004,7 @@ class AppView {
                 if (grow <= 0) return;
                 const hi = hovered && (hovered.id === e.a || hovered.id === e.b);
                 const strong = (e.via && e.via.length >= 2) || (typeof e.count === "number" && e.count >= 3);
-                ctx.strokeStyle = hi ? "rgba(92,151,201,0.9)" : (strong ? "rgba(92,151,201,0.62)" : "rgba(92,151,201,0.26)");
+                ctx.strokeStyle = hi ? _eh : (strong ? _em : _el);
                 ctx.lineWidth = hi ? 2.2 : (strong ? 1.8 : 1);
                 ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pa.x + (pb.x - pa.x) * grow, pa.y + (pb.y - pa.y) * grow); ctx.stroke();
                 // 悬停时给相关连线显示集成点数字（与 Grid 卡片模式一致）；仅模块图开启，场景图关闭。
@@ -1995,10 +2013,11 @@ class AppView {
                     ctx.save();
                     ctx.globalAlpha = 1;
                     ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2);
-                    ctx.fillStyle = "rgba(18,23,29,0.95)"; ctx.fill();
-                    ctx.strokeStyle = "rgba(92,151,201,1)"; ctx.lineWidth = 1; ctx.stroke();
-                    // 圆圈底色固定为深蓝黑，数字走专用 token --c-graph-badge-fg；
-                    // 不直接取 --text-on-accent（赛博该值为深墨绿，深字压深底看不见）。
+                    ctx.fillStyle = _bbg; ctx.fill();
+                    ctx.strokeStyle = _eh; ctx.lineWidth = 1; ctx.stroke();
+                    // 徽标底由 §C90 的 --c-graph-badge-bg 提供（黑＝原深蓝黑，素笺＝朱砂，赛博＝深墨绿），
+                    // 数字走专用 token --c-graph-badge-fg；不直接取 --text-on-accent
+                    // （赛博该值为深墨绿，深字压深底看不见）。
                     ctx.fillStyle = rootStyle.getPropertyValue('--c-graph-badge-fg').trim(); ctx.font = rootStyle.getPropertyValue('--fw-normal').trim() + " 10px " + rootStyle.getPropertyValue('--font-sans').trim();
                     ctx.textAlign = "center"; ctx.textBaseline = "middle";
                     ctx.fillText(String(e.count), mx, my + 0.5);
@@ -2008,6 +2027,13 @@ class AppView {
             });
             ctx.globalAlpha = 1;
             const labelStroke = rootStyle.getPropertyValue('--c-graph-label-stroke').trim();
+            /* §C90（2026-12-30）浅色纸面不套「玻璃珠」材质。
+               深底上「圆心提亮 55% + 边缘压暗 18% + 白 18% 高光」读作玻璃球；
+               同样一套放到米黄纸面上，提亮会把已经压暗过的正色（--color-co #1a59a6、
+               --color-mm #816f11 …）重新拉回亮蓝 / 亮黄，整颗球变成糖球，是素笺里最刺眼的一处。
+               纸面改「墨点」质感：圆心基本就是正色（+4%），边缘压暗 38% 形成墨晕，白色高光几乎收掉。
+               正色本身没错（colorFn 每帧读 token，已跟随主题），错的只是材质。 */
+            const _paper = document.documentElement.classList.contains("light");
             const nodeAlpha = 0.15 + 0.85 * eT;
             ctx.globalAlpha = nodeAlpha;
             nodes.forEach(n => {
@@ -2019,11 +2045,11 @@ class AppView {
                 const r = (6 + Math.sqrt(n.refCount || 0) * 2.5) * (0.55 + 0.45 * eT);
                 ctx.save();
                 if (isHover) { ctx.shadowColor = col; ctx.shadowBlur = 16; }   // 仅 hover 发光（常态零发光）
-                // ① 径向渐变玻璃珠：圆心提亮 55% → 边缘正色 → 外圈压暗 18%，3D 球体感
+                // ① 径向渐变：深色主题＝玻璃珠（圆心提亮 55%）；浅色纸面＝墨点（圆心正色，边缘压暗 38%）
                 const grad = ctx.createRadialGradient(s.x - r * 0.32, s.y - r * 0.32, r * 0.1, s.x, s.y, r);
-                grad.addColorStop(0, shadeColor(col, 0.55));
+                grad.addColorStop(0, shadeColor(col, _paper ? 0.04 : 0.55));
                 grad.addColorStop(0.65, col);
-                grad.addColorStop(1, shadeColor(col, -0.18));
+                grad.addColorStop(1, shadeColor(col, _paper ? -0.38 : -0.18));
                 ctx.beginPath(); ctx.arc(s.x, s.y, isHover ? r + 3 : r, 0, Math.PI * 2);
                 ctx.fillStyle = grad; ctx.fill();
                 // ② 同色系满实细环（正色向黑混 25%，取代半透明白边），常态 1.5px / hover 2.5px
@@ -2036,10 +2062,10 @@ class AppView {
                     ctx.strokeStyle = col; ctx.globalAlpha = 0.35 * nodeAlpha; ctx.lineWidth = 2; ctx.stroke();
                     ctx.globalAlpha = nodeAlpha;
                 }
-                // ③ 顶部微高光：左上一小椭圆，白色 18% 透明度，模拟打光（刻意压低，避免显嫩）
+                // ③ 顶部微高光：深色主题白 18%（玻璃反光）；纸面收到 10%，只留一点结构，不显塑料
                 ctx.beginPath();
                 ctx.ellipse(s.x - r * 0.28, s.y - r * 0.34, r * 0.42, r * 0.26, -0.5, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255,255,255,0.18)';
+                ctx.fillStyle = _paper ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.18)';
                 ctx.fill();
                 ctx.restore();
                 const textPrimary = rootStyle.getPropertyValue('--text-primary').trim();

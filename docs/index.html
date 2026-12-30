@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAPfe 交付文档</title><style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.7;color:#1a2027;background:#f7f8fa;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 60px}
+h1,h2,h3,h4{line-height:1.35;margin:1.2em 0 .5em}
+h1{font-size:1.7em;border-bottom:2px solid #0b63ce;padding-bottom:.3em}
+h2{font-size:1.35em;border-bottom:1px solid #dfe3e8;padding-bottom:.25em}
+h3{font-size:1.15em;color:#22303d}
+p,li{font-size:15px}
+blockquote{margin:1em 0;padding:.6em 1em;background:#eef4fd;border-left:4px solid #0b63ce;border-radius:0 6px 6px 0;color:#33455a}
+code{background:#eef1f4;padding:2px 6px;border-radius:4px;font-size:.9em;font-family:'SFMono-Regular',Consolas,monospace}
+a{color:#0b63ce;word-break:break-all}
+hr{border:none;border-top:1px solid #e3e6ea;margin:1.5em 0}
+.foot{margin-top:2em;color:#8a95a3;font-size:12px;text-align:center}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle}
+.badge-green{background:#1a7f37;color:#fff}
+.card{display:block;padding:14px 16px;margin:10px 0;background:#fff;border:1px solid #e3e6ea;border-radius:10px;text-decoration:none;color:#1a2027;font-size:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card b{color:#0b63ce}
+.card .meta{color:#8a95a3;font-size:13px}
+.new{background:#fff8e6;border-color:#f0d48a}
+</style></head>
+<body><div class="wrap">
+<h1>SAPfe 交付文档</h1>
+<blockquote>手机点开对应文档即可阅读，已排版。本页为持续更新的文档中心，后续新增文档会加在这里。</blockquote>
+<a href="/launch.html" style="display:block;padding:18px;margin:16px 0;background:#0b63ce;border-radius:10px;text-decoration:none;color:#fff;font-size:18px;font-weight:700;text-align:center">打开 SAPfe 产品应用 <span class="badge" style="background:rgba(255,255,255,.25)">v0.8.7h</span></a>
+
+<h2 style="margin-top:1.6em">当前线上版 <span class="badge badge-green">v0.8.7h · 2026-12-30</span></h2>
+<a class="card new" href="CHANGELOG_v0.8.7h.md"><b>CHANGELOG_v0.8.7h（最新变更记录）</b> <span class="meta">· §C104 Demo 两套体系归位（沿用 0.8.7h，不额外升版）；承接 §C77–§C103 全量：Atlas Q 表微调、手机适配与可点性补漏、赛博 5 路跳序轮循与线束同步启辉</span></a>
+<a class="card new" href="README_交接_0.8.7h.md"><b>README_交接_0.8.7h（本版交接说明）</b> <span class="meta">· 血缘链 / 构建与验证 / 已确认口径 / 线上文件清单</span></a>
+<div class="card" style="cursor:default">
+<b style="color:#1a7f37">v0.8.7h 当前线上摘要</b>
+<div class="meta" style="margin-top:6px;line-height:1.8">
+• <b>§C106 移除右下角全屏按钮</b>：删 `#rdrFullscreen` DOM / 事件 / 样式，手机 Atlas 缩放控件撤销避让恢复 <code>right:10px</code>；Scenario Tag 右下造型保留。<br>
+• <b>§C105 手机适配补漏</b>：Scanner 弹窗按实际宽度居中（消除 16px 右移），模型下拉独占一行 38px→240px，关闭 / Verify / Refresh / Run Scan / 扫描类型 / Filter / 顶栏搜索 / 全选 label 触摸目标 ≥40px，桌面零变化。<br>
+• <b>§C104 Demo 两套体系归位</b>：主页 Radar Scan 的 Demo 与 Matrix / Entries · Findings 同为 <code>.ckp-radar-v</code>（<code>--text-primary</code>）；Radar Last Scan 抬头的 Demo 与 Last scan 前缀 / Matrix 同为抬头体系（<code>--hdr-note-fg</code>，赛博暖金 <code>#F2E6C8</code>）；三主题各自字体、字号、字重、字色一致。<br>
+• <b>基线</b>：以 A49E 线上 <code>0.8.7g</code> 源码为基线升版本号至 <code>0.8.7h</code>（不因 §C104 额外升版）；§C104 前与 <code>0.8.7g</code> 归一化后逐字节一致，本版只多 §C104 一处 Radar 抬头 Demo 归属修复；内容、数字、23 模块、263 条 Meta 零改动，商务黑仍为基线。<br>
+• <b>§C77–§C96</b>：含我方 §C76/§C77 定稿与豆包全量——三岗归位、F3 优先级、赛博文字去青与派生亮度带重定、两基石梯形补齐、顶缝归零、灯管刻度静态常驻、Notes 下划线、雷达网格线、Finding 字段按 Meta Schema 排序、<code>Alt+R</code> 打开 Scanner、Graph 节点色跟随主题。<br>
+• <b>§C97 / §C99</b>：Atlas 外围模块 Q 表微调，五大模块与连线画法不动，真穿线 0、badge 压卡 0；<code>im-mm→fi</code> 5.69→13.97px、<code>co-qm→mm</code> 7.13→12.23px。<br>
+• <b>§C98 / §C100 / §C103</b>：手机端 Atlas 逻辑舞台等比缩放 + 捏合拖拽与缩放控件、Findings 固定 Entry 首列 + 横滚、标准 Codex 恢复全屏侧滑；修复缩放 <code>+</code> 被全屏按钮压住、Scenario Tag 按钮与全选复选框过小。<br>
+• <b>§C101 / §C102</b>：赛博灯管与碎玻璃拆成 5 路跳序轮循，周期 45s、各隔 9s、单次 1.5s（快抖 + 稳亮 + 回落），Module Map 左边沿线束与灯管同步启辉；商务黑与素笺零命中。<br>
+• <b>验证</b>：构建哈希 <code>bea375ee</code>，成品 MD5 <code>db1405a1675818fe93c842b3b7fc05ea</code>；<code>smoke 67/67 PASS</code>（第 73 条 §C104、第 76 条 §C105、第 77 条 §C106）、<code>token_guard 11/11 PASS</code>。
+</div>
+</div>
+
+<h2>核心文档</h2>
+<a class="card" href="README_交接_0.8.7h.md"><b>README_交接_0.8.7h</b><br><span class="meta">当前版本交接说明 / 构建与验证 / 已确认口径 / 线上文件清单</span></a>
+<a class="card" href="README_交接_0.8.7e.md"><b>README_交接_0.8.7e</b><br><span class="meta">0.8.7e 交接说明（历史）</span></a>
+<a class="card" href="Product.md"><b>Product</b> · 产品需求 / 产品宪法（最高权威）<br><span class="meta">红线、分工边界与产品口径（以 A086 为准）</span></a>
+<a class="card" href="Handoff.md"><b>Handoff</b> · 交接总纲 / RUNBOOK<br><span class="meta">接手自检流程、决策记录 D-xxx</span></a>
+<a class="card" href="UIDesign.md"><b>UIDesign</b> · 界面设计 / Design Tokens<br><span class="meta">三主题 token 体系与规范</span></a>
+<a class="card" href="CodingConventions.md"><b>CodingConventions</b> · 编码约定 IR-1~8<br><span class="meta">编码硬约定</span></a>
+<a class="card" href="Testing.md"><b>Testing</b> · 测试手册（测试唯一事实域）<br><span class="meta">smoke 用例与验证方法</span></a>
+<a class="card" href="StyleAudit.md"><b>StyleAudit</b> · 风格盘点<br><span class="meta">A 同类异形 / B 视图独特 / C 死代码</span></a>
+<a class="card" href="HealthReport.md"><b>HealthReport</b> · 代码质量体检报告<br><span class="meta">v0.8.5 期静态分析，B1–B4 已吸收</span></a>
+<a class="card" href="Backlog.md"><b>Backlog</b> · 待办清单<br><span class="meta">注意：活跃表为 8–9 月快照，未回填至 0.8.7c</span></a>
+<a class="card" href="赛博精致化建议_20261227.md"><b>赛博精致化建议</b><br><span class="meta">P0/P1 精修清单；成文较早，部分建议已被后续改动覆盖</span></a>
+
+<h2>变更记录</h2>
+<a class="card" href="CHANGELOG_v0.8.7h.md"><b>CHANGELOG_v0.8.7h</b> · §C104 Demo 两套体系归位 + 升版本号（基线 A49E 0.8.7g）</a>
+<a class="card" href="CHANGELOG_v0.8.7g.md"><b>CHANGELOG_v0.8.7g</b> · 接手 A49E 0.8.7g §C77–§C103 全量</a>
+<a class="card" href="CHANGELOG_v0.8.7e.md"><b>CHANGELOG_v0.8.7e</b> · 版本号 0.8.7e / 素笺精修 / 三岗归位 / F3 / 豆包全量 / 0.8.7g–7h 接手登记</a>
+<a class="card" href="CHANGELOG_v0.8.7d.md"><b>CHANGELOG_v0.8.7d</b> · 顶栏单 logo / 启动页回归 / 赛博 §C21–§C26</a>
+<a class="card" href="CHANGELOG_v0.8.7c.md"><b>CHANGELOG_v0.8.7c</b> · 赛博去左竖条 + 六要素去内环 / 快捷键</a>
+<a class="card" href="CHANGELOG_v0.8.7b.md"><b>CHANGELOG_v0.8.7b</b> · 27 批增量</a>
+<a class="card" href="CHANGELOG_v0.8.7a.md"><b>CHANGELOG_v0.8.7a</b> · 拆分源码回归 + 3 色收编</a>
+<a class="card" href="CHANGELOG_v0.8.7.md"><b>CHANGELOG_v0.8.7</b> · 浅色主题 58 token 全量记录</a>
+<a class="card" href="README_交接_0.8.7c.md"><b>README_交接_0.8.7c</b> · 0.8.7c 交接说明（历史）</a>
+<a class="card" href="README_交接_0.8.7a.md"><b>README_交接_0.8.7a</b> · 0.8.7a 交接说明（历史）</a>
+
+<h2>数据结构</h2>
+<a class="card" href="DataStructure.md"><b>DataStructure</b> · 数据结构 / Schema v3</a>
+<a class="card" href="dataPrompt.md"><b>dataPrompt</b> · 数据口径提示词</a>
+<a class="card" href="dataCheckPrompt.md"><b>dataCheckPrompt</b> · 数据校验提示词</a>
+
+<h2>数据 &amp; 源码下载</h2>
+<a class="card" href="/data/SAPfe_meta_263.json"><b>SAPfe_meta_263.json</b> · 263 条 Meta 数据（18 字段）</a>
+<a class="card" href="/src/SAPfe_v0.8.7h_source.zip"><b>SAPfe_v0.8.7h_source.zip</b> · 当前完整源码包（src/ 拆分源码 + build.py + smoke + token_guard + CHANGELOG + 交接说明；解压后 <code>python3 build.py</code> 重建 MD5 db1405a1…）</a>
+<a class="card" href="/index.html"><b>当前单文件成品</b> · 在源码包解压后 <code>python3 build.py</code> 生成 <code>dist/index.html</code>；或直接打开站点根 <code>/index.html</code></a>
+
+<p class="foot">SAPfe 文档中心 · 版本 0.8.7h · build bea375ee64882d2befe23e0da2bc7cce</p>
+</div>
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search||'').get('sharecode');
+    if(!q) return;
+    var as=document.querySelectorAll('a[href]');
+    for(var i=0;i<as.length;i++){
+      var h=as[i].getAttribute('href');
+      if(!h||h.charAt(0)==='#'||h.indexOf('sharecode=')>=0) continue;
+      if(h.charAt(0)==='/'||/\.(md|html|zip|json)$/i.test(h)||h.indexOf('/')>=0){
+        as[i].setAttribute('href', h+(h.indexOf('?')>=0?'&':'?')+'sharecode='+encodeURIComponent(q));
+      }
+    }
+  }catch(e){}
+})();
+</script>
+</body></html>

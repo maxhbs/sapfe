@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 零依赖构建：拼回单文件 HTML，版本号保持不变（v0.8.7e）
+# 零依赖构建：拼回单文件 HTML，版本号保持不变（v0.8.7h）
 import os, hashlib, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -31,7 +31,7 @@ tpl = tpl.replace('content="f7853034ee9782393ee526b12aeea7c2"', f'content="{cont
 
 out = tpl
 os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
-target = os.path.join(ROOT, "dist", "SAPfe_v0.8.7e.html")
+target = os.path.join(ROOT, "dist", "SAPfe_v0.8.7h.html")
 open(target, "w").write(out)
 open(os.path.join(ROOT, "dist", "index.html"), "w").write(out)
 

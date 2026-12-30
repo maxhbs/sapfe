@@ -174,15 +174,121 @@ function injectDerivedTokens() {
     ["--c-scn-impact-in-primary", "frosted"],  // 正紫 #8B5CF6 -> 磨砂紫，Hub In 线
     ["--c-scan-note-primary", "frosted"]       // TW 黄正色 -> 磨砂黄，Notes/矩阵差异标记
   ];
+  /* 赛博语义色总表（§C53）：全站颜色只走 ColorDerive.cyber(商务黑真源, tier) 一个函数。
+     每项 [目标 token, 商务黑真源 token, 赛博亮度带]；输入只借商务黑真源的色相与语义归属，
+     三档输出规则由赛博自定，与商务黑的 business / frosted 派生系数无关：
+       bright = 主信号带（状态 / 模块 / 场景 / Label）
+       mid    = 要素带（六要素）
+       soft   = 结构带（模块组 / 表头棕 / 场景派生线）
+     商务黑与素笺不注入，真源与内联派生值互不污染。 */
+  var CYBER_MAP = [
+    // 状态色 7（IBM 正色真源 → bright）
+    ["--c-st-conflicted", "--c-st-conflicted", "bright"],
+    ["--c-st-missing", "--c-st-missing", "bright"],
+    ["--c-st-new", "--c-st-new", "bright"],
+    ["--c-st-ok", "--c-st-ok", "bright"],
+    ["--c-st-outdated", "--c-st-outdated", "bright"],
+    ["--c-st-unmatched", "--c-st-unmatched", "bright"],
+    ["--c-st-unscanned", "--c-st-unscanned", "bright"],
+    // 模块色 23（TW 正色真源 → bright）
+    ["--c-mod-afs", "--c-mod-afs", "bright"],
+    ["--c-mod-arb", "--c-mod-arb", "bright"],
+    ["--c-mod-co", "--c-mod-co", "bright"],
+    ["--c-mod-cx", "--c-mod-cx", "bright"],
+    ["--c-mod-ewm", "--c-mod-ewm", "bright"],
+    ["--c-mod-fi", "--c-mod-fi", "bright"],
+    ["--c-mod-fm", "--c-mod-fm", "bright"],
+    ["--c-mod-fscm", "--c-mod-fscm", "bright"],
+    ["--c-mod-gr", "--c-mod-gr", "bright"],
+    ["--c-mod-gts", "--c-mod-gts", "bright"],
+    ["--c-mod-ibp", "--c-mod-ibp", "bright"],
+    ["--c-mod-im", "--c-mod-im", "bright"],
+    ["--c-mod-mm", "--c-mod-mm", "bright"],
+    ["--c-mod-plm", "--c-mod-plm", "bright"],
+    ["--c-mod-pm", "--c-mod-pm", "bright"],
+    ["--c-mod-pp", "--c-mod-pp", "bright"],
+    ["--c-mod-ps", "--c-mod-ps", "bright"],
+    ["--c-mod-qm", "--c-mod-qm", "bright"],
+    ["--c-mod-re", "--c-mod-re", "bright"],
+    ["--c-mod-ret", "--c-mod-ret", "bright"],
+    ["--c-mod-sd", "--c-mod-sd", "bright"],
+    ["--c-mod-tm", "--c-mod-tm", "bright"],
+    ["--c-mod-tr", "--c-mod-tr", "bright"],
+    // 场景色 5（TW 正色真源 → bright）
+    ["--c-scn-comparison", "--c-scn-comparison", "bright"],
+    ["--c-scn-create", "--c-scn-create", "bright"],
+    ["--c-scn-diagnostic", "--c-scn-diagnostic", "bright"],
+    ["--c-scn-impact", "--c-scn-impact", "bright"],
+    ["--c-scn-process", "--c-scn-process", "bright"],
+    // Label 4（商务黑 -primary 锚点 → bright）
+    ["--c-lab-tcode", "--c-lab-tcode-primary", "bright"],
+    ["--c-lab-table", "--c-lab-table-primary", "bright"],
+    ["--c-lab-sub", "--c-lab-sub-primary", "bright"],
+    ["--c-lab-cfg", "--c-lab-cfg-primary", "bright"],
+    // 六要素 6（商务黑 -primary 锚点 → mid）
+    ["--c-el-bp", "--c-el-bp-primary", "mid"],
+    ["--c-el-ip", "--c-el-ip-primary", "mid"],
+    ["--c-el-md", "--c-el-md-primary", "mid"],
+    ["--c-el-os", "--c-el-os-primary", "mid"],
+    ["--c-el-ra", "--c-el-ra-primary", "mid"],
+    ["--c-el-td", "--c-el-td-primary", "mid"],
+    // 模块组 5 + 表头棕 + 场景派生线（商务黑 -primary 锚点 → soft）
+    ["--c-grp-cloud", "--c-grp-cloud-primary", "soft"],
+    ["--c-grp-core", "--c-grp-core-primary", "soft"],
+    ["--c-grp-finance", "--c-grp-finance-primary", "soft"],
+    ["--c-grp-industry", "--c-grp-industry-primary", "soft"],
+    ["--c-grp-logistics", "--c-grp-logistics-primary", "soft"],
+    ["--c-el-br", "--c-el-br-primary", "soft"],
+    ["--c-scn-impact-in", "--c-scn-impact-in-primary", "soft"],
+    ["--c-scn-impact-frosted", "--c-scn-impact", "soft"]
+  ];
+  /* 素笺语义色总表：复用 CYBER_MAP 的 53 项映射，只按素笺纸底可读性换档位，
+     避免维护第二份重复清单。ink=文字/Label/六要素，seal=状态/模块/场景实色，wash=结构。 */
+  var SUJIAN_MAP = CYBER_MAP.map(function (row) {
+    var t = row[0];
+    var tier = /^--c-(st|mod)-/.test(t) || /^--c-scn-(process|create|diagnostic|impact|comparison)$/.test(t) ? "seal"
+      : /^--c-lab-/.test(t) || /^--c-el-(bp|ip|md|os|ra|td)$/.test(t) ? "ink" : "wash";
+    return [t, row[1], tier];
+  });
   // 派生结果是内联样式，优先级高于 :root.light。切换主题前先清掉旧的内联派生值，
-  // 再按当前生效的 -primary 锚点重算写入，避免浅色被深色派生色锁死（2026-12-23 浅色主题复用修复）。
+  // 再按当前生效的真源重算写入，避免浅色被深色派生色锁死（2026-12-23 浅色主题复用修复）。
   DERIVE_MAP.forEach(function (pair) {
     root.style.removeProperty(pair[0].replace("-primary", ""));
   });
+  CYBER_MAP.forEach(function (row) { root.style.removeProperty(row[0]); });
   root.style.removeProperty("--c-scn-impact-frosted");
-  /* 模块色 JS 快照（S）随主题刷新，供 IP 伙伴 pill / Canvas 走当前 --c-mod-* 真源 */
-  window.refreshModuleColors && window.refreshModuleColors();
-  if (root.classList.contains("light")) return;  /* 0.8.7：浅色结果由 :root.light 单一真源直给，跳过深色派生 */
+  /* §C74 表头 / Notes / Last Scan 例外色：商务黑枪色 #55616C（替代旧宽版灰 #384555，
+     浅冷白字 CR 5.54）、素笺 GitHub 磨砂黄 #CBBE79（深墨字 CR 9.36），
+     两主题走 --hdr-exception-* 固定例外色；赛博回归 §C72b 派生绿 #2d6251，
+     由母色 #4EF5C0 经 ColorDerive.headerAccent(色, 3/2) 即时派生。 */
+  root.style.removeProperty("--hdr-accent-bg");
+  root.style.removeProperty("--hdr-accent-bg-deep");
+  var hdrExc = getComputedStyle(root).getPropertyValue("--hdr-exception-bg").trim();
+  var hdrExcDeep = getComputedStyle(root).getPropertyValue("--hdr-exception-bg-deep").trim();
+  if (hdrExc) root.style.setProperty("--hdr-accent-bg", hdrExc);
+  if (hdrExcDeep) root.style.setProperty("--hdr-accent-bg-deep", hdrExcDeep);
+  if ((root.classList.contains("cyber") || root.classList.contains("hud")) && D.headerAccent) {
+    var hdrSrc = getComputedStyle(root).getPropertyValue("--hdr-accent-src").trim();
+    if (hdrSrc) {
+      root.style.setProperty("--hdr-accent-bg", D.headerAccent(hdrSrc, 3));
+      root.style.setProperty("--hdr-accent-bg-deep", D.headerAccent(hdrSrc, 2));
+    }
+  }
+  if (root.classList.contains("light")) {
+    /* 素笺：临时摘掉 light class 一次性采集商务黑 :root 真源（避免采到素笺自身覆写值
+       造成二次派生），随后统一由 ColorDerive.sujian() 写入纸底达标色。 */
+    root.classList.remove("light");
+    var csBiz = getComputedStyle(root);
+    var picksBiz = SUJIAN_MAP.map(function (row) {
+      return [row[0], csBiz.getPropertyValue(row[1]).trim(), row[2]];
+    });
+    root.classList.add("light");
+    picksBiz.forEach(function (row) {
+      if (row[1]) root.style.setProperty(row[0], D.sujian(row[1], row[2]));
+    });
+    window.refreshModuleColors && window.refreshModuleColors();
+    return;
+  }
   DERIVE_MAP.forEach(function (pair) {
     var anchor = pair[0], method = pair[1];
     var primary = getComputedStyle(root).getPropertyValue(anchor).trim();
@@ -196,6 +302,18 @@ function injectDerivedTokens() {
   if (impactPrimary) {
     root.style.setProperty("--c-scn-impact-frosted", D.frosted(impactPrimary));
   }
+  /* 赛博语义色：先一次性采集全部商务黑真源，再统一写入，避免同批读写交叉二次派生。
+     同步刷新模块色 JS 快照（S），供 IP 伙伴 pill / Canvas 走当前 --c-mod-*。 */
+  if (root.classList.contains("cyber") || root.classList.contains("hud")) {
+    var cs = getComputedStyle(root);
+    var picks = CYBER_MAP.map(function (row) {
+      return [row[0], cs.getPropertyValue(row[1]).trim(), row[2]];
+    });
+    picks.forEach(function (row) {
+      if (row[1]) root.style.setProperty(row[0], D.cyber(row[1], row[2]));
+    });
+  }
+  window.refreshModuleColors && window.refreshModuleColors();
 }
 window.injectDerivedTokens = injectDerivedTokens;
 

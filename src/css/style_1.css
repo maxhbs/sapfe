@@ -28,7 +28,7 @@
      process=正蓝 #60A5FA（模块 co/ps 同支）/ create=黄 #fde047 / impact=橙 #f97316（Tailwind orange-500）/ diagnostic=绿 #34D399 / comparison=正紫 #8B5CF6（模块 PP 同支）。五色=模块五色同支（蓝/黄/橙/绿/紫）。单点受控。 */
   --c-scn-process: #60A5FA; --c-scn-create: #fde047; --c-scn-impact: #f97316; /* frosted(impact) */ --c-scn-impact-frosted: #bb7e54; --c-scn-diagnostic: #34D399; --c-scn-comparison: #8B5CF6;  /* fallback：JS 启动时 ColorDerive.frosted(#f97316) 注入覆盖 --c-scn-impact-frosted */
   --c-scn-impact-in-primary: #8B5CF6; --c-scn-impact-in: #9c86cc;  /* Hub In 线：母色=正紫 #8B5CF6，frosted 派生磨砂紫 #9c86cc（JS 注入覆盖） */
-  --c-lab-tcode:#58a6ff;--c-lab-tcode-bg:#58a6ff26;--c-lab-table:#C77F4E;--c-lab-table-bg:#C77F4E26;--c-lab-sub:#2DD4BF;--c-lab-sub-bg:#2DD4BF26;--c-lab-cfg:#FFD60A;--c-lab-cfg-bg:#FFD60A26;
+  --c-lab-tcode-primary:#58a6ff;--c-lab-table-primary:#C77F4E;--c-lab-sub-primary:#2DD4BF;--c-lab-cfg-primary:#FFD60A;/* Label 真源=商务黑正色，赛博由 ColorDerive.cyber() 派生 */--c-lab-tcode:var(--c-lab-tcode-primary);--c-lab-tcode-bg:#58a6ff26;--c-lab-table:var(--c-lab-table-primary);--c-lab-table-bg:#C77F4E26;--c-lab-sub:var(--c-lab-sub-primary);--c-lab-sub-bg:#2DD4BF26;--c-lab-cfg:var(--c-lab-cfg-primary);--c-lab-cfg-bg:#FFD60A26;
   /* 模块分组：全部走 frosted 派生（main.js DERIVE_MAP 登记），母色已从 TW 族换为 IBM Carbon 正色（Max 2026-08-30）。
      换族只改 -primary 锚点，运行期 injectDerivedTokens() 自动 frosted 写入结果 token；等号右侧为 fallback（JS 失效兜底，已同步 frosted 值）。 */
   --c-grp-core-primary: #0f62fe;     --c-grp-core: #5176bc;     /* frosted(IBM blue #0f62fe) */
@@ -48,7 +48,7 @@
   --bg-primary: #12171D;
   --bg-secondary: #151A20;  /* 去雾二轮：压暗去蓝偏（原 #1A212A），与 --bg-card 同档 */
   --bg-card: #171C23;       /* 去雾二轮：大面积面板由 #1D2530 压暗去蓝偏 */
-  --bg-hover: #242B34; --scn-entry-bg: #384555;  /* 标准+宽版 Codex 所有条目统一底色 token（.item-card/.codex-entry/.scn-* 共用，改此一处全生效）；2026-12-23 定为商务冷灰 B #384555（冷蓝调、庄重不跳），与面板 #171C23 对比 1.75，条目从容器浮出、不加描边 */ --ckp-cap-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.5); --mx-hdr-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 1px 2px rgba(0,0,0,.35);
+  --bg-hover: #242B34; --scn-entry-bg: #384555;  /* 标准+宽版 Codex 所有条目统一底色 token（.item-card/.codex-entry/.scn-* 共用，改此一处全生效）；§C76 例外灰 #384555 回归宽版条目（Tcode 3.86），与枪色表头 #55616C、矩阵内容面 #242B34 三岗分开，条目从容器浮出、不加描边 */ --ckp-cap-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.5); --mx-hdr-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 1px 2px rgba(0,0,0,.35);
   --bg-header: rgba(18, 23, 29, 0.86);
   --bg-panel: rgba(23, 30, 38, 0.97);
   --bg-panel-secondary: #12171D;
@@ -60,8 +60,8 @@
   --sel-bg-dark: #000;                       /* 选中态反白底：彩色高亮背景上压纯黑，使高亮文字浮出 */
   --bg-glass: rgba(30, 38, 52, 0.6); /* 浮空毛玻璃面板底（Atlas 切换条等）：半透明 + backdrop-filter 模糊 */
   --text-primary: #E6EDF3;
-  --text-secondary: #8B949E;  /* 恢复原灰：主字 #E6EDF3 / 次字 #8B949E，保留主次层次 */
-  --text-muted: #8B949E;
+  --text-secondary: #A3ADB9;  /* 2026-12-29 提亮一档：主字 #E6EDF3 / 次字 #A3ADB9，卡片底 #242B34 对比 6.28，仍显著暗于主字 */
+  --text-muted: #95A0AC;      /* 更弱一档：卡片底对比 5.37，保住主次层次又不发虚 */
   --border-color: #2E3945;
   --border-light: #232C37;
   --accent-blue: #5C97C9;
@@ -138,6 +138,9 @@
   --num-highlight: #A3E635; /* 关键大数字强调色（青柠）：Data Health 大数字等 */
   --c-num-hl: #22D3EE; /* 数字高亮（正青 RET/AFS 同支）：Cockpit/Radar 计数 / Data Health 大数字通道，冷色不撞健康环绿；与模块轴、场景轴不同时出现；不与青柠 --num-highlight 混用 */
   --c-graph-label-stroke: var(--bg-primary); /* 图节点 label 描边底色：保证任何主题下文字可读（深色=暗底，浅色=白底） */
+  /* §C90 Atlas Graph 连线三档 + 悬停徽标底：原先写死在 JS 里（商务黑蓝 rgba(92,151,201,·) + 深蓝黑底），
+     三主题共用、都不跟随主题；改为 token，色相随主题，强/中/弱明暗关系保持不变。此处为默认（商务黑）值。 */
+  --c-graph-edge-hi: rgba(92,151,201,.90); --c-graph-edge-mid: rgba(92,151,201,.62); --c-graph-edge-low: rgba(92,151,201,.26); --c-graph-badge-bg: rgba(18,23,29,.95);
   --c-cornerstone: #FDE047; --ckp-shape: polygon(6px 0,calc(100% - 6px) 0,100% 100%,0 100%); --ckp-shape-tag: polygon(7.3px 0,calc(100% - 7.3px) 0,100% 100%,0 100%); /* Config / Enhancement 柠檬黄基石，单点受控；--ckp-shape 主页两块梯形(上底内收6px/高14px)，--ckp-shape-tag 标准 Codex 梯形(上底内收7.3px/高16.95px，与主页同斜率，宽度不变) */
   --c-scan-note-primary: #FDE047; --c-scan-note: #CBBE79; --mx-diff-bg: color-mix(in srgb,var(--c-scan-note) 30%,transparent); /* 扫描备注：母色=TW 黄正色，frosted 磨砂档；--mx-diff-bg 为矩阵高亮格与图例共用底色（30% 磨砂黄叠灰底） */
   --c-tag-chip: var(--scan-green); /* 标签 chip 主色（宽版 Codex 顶部场景导航链接）：复用亮绿 --scan-green */
@@ -249,7 +252,7 @@
   --accent-orange-light: rgba(154,103,0,0.12);
   --accent-pink: #bf3989;
   --accent-pink-light: rgba(191,57,137,0.10);
-  --accent-cyan: #0598a3; --c-lab-sub:#0f766e;--c-lab-sub-bg:#0f766e26;
+  --accent-cyan: #0598a3;
   --accent-cyan-light: rgba(5,152,163,0.10);
   /* 投影：仅 3 档（轻/中/重），浅色用深灰替代黑 */
   --shadow-sm: 0 1px 2px rgba(31,35,40,0.08);   /* 轻 */
@@ -275,27 +278,12 @@
   --overlay-strong: rgba(0, 0, 0, 0.55); /* 全屏 loading 遮罩（≈#0000008c） */
   --scan-green-tint: rgba(57, 211, 83, 0.1); /* 成功/健康态浅绿底（与深色同值） */
 
-  /* ===== 0.8.7 浅色主题单一真源：色相锁死 ΔH≤0.5°，只压明度/降饱和（白底对比≥4.5） ===== */
-  /* 模块顶彩线/窄彩带 */
-  --c-mod-afs:#BE3A7F; --c-mod-arb:#8A7400; --c-mod-co:#2B67B0; --c-mod-cx:#0E7A56; --c-mod-ewm:#8A7400;
-  --c-mod-fi:#C53030; --c-mod-fm:#C53030; --c-mod-fscm:#C53030; --c-mod-gr:#C53030; --c-mod-gts:#0E7A56;
-  --c-mod-ibp:#6D46C7; --c-mod-im:#C53030; --c-mod-mm:#8A7400; --c-mod-plm:#6D46C7; --c-mod-pm:#6D46C7;
-  --c-mod-pp:#6D46C7; --c-mod-ps:#2B67B0; --c-mod-qm:#6D46C7; --c-mod-re:#C53030; --c-mod-ret:#BE3A7F;
-  --c-mod-sd:#0E7A56; --c-mod-tm:#0E7A56; --c-mod-tr:#C53030;
-  /* 六要素 */
-  --c-el-bp:#6E46C7; --c-el-br:#7A562E; --c-el-cfg:#8A7400; --c-el-enh:#8A7400; --c-el-ip:#0E7A56;
-  --c-el-md:#2B66B0; --c-el-os:#A63636; --c-el-ra:#BE3A7F; --c-el-td:#8A7300;
-  /* 模块组 */
-  --c-grp-cloud:#757575; --c-grp-core:#3F63A8; --c-grp-finance:#A85256; --c-grp-industry:#A85573;
-  --c-grp-logistics:#2E7D45;
-  /* 状态色+健康环 */
-  --c-st-conflicted:#8A6C00; --c-st-missing:#C2540C; --c-st-new:#C53038; --c-st-ok:#0E7A2C;
-  --c-st-outdated:#2B5BB0; --c-st-unmatched:#7F3AED; --c-st-unscanned:#767676;
-  /* 场景色 */
-  --c-scan-note:#8A7400; --c-scn-comparison:#6D46C7; --c-scn-create:#8A7400; --c-scn-diagnostic:#0E7A53;
-  --c-scn-impact:#C2570C; --c-scn-impact-frosted:#9A5B30; --c-scn-impact-in:#785CB8; --c-scn-process:#2B67B0;
-  /* 标签(当字) */
-  --c-lab-cfg:#8A7300; --c-lab-table:#9A5628; --c-lab-tcode:#1F6ABF;
+  /* ===== 素笺语义色单一真源：由 ColorDerive.sujian(商务黑真源, tier) 运行期派生 =====
+     SUJIAN_MAP 复用 CYBER_MAP 的 53 项映射，覆盖状态 7 / 模块 23 / 场景 5 /
+     Label 4 / 六要素 6 / 模块组 5 + 表头棕 + 场景派生线；锁 H、降 S、压 L，
+     自适应保证纸底与反白对比 ≥4.6（结构档 ≥3.0）。不再手写第二套色表。 */
+  --c-scan-note:#8A7400;  /* 素笺纸册例外色（不在派生映射内） */
+  --c-el-cfg:#8A7400; --c-el-enh:#8A7400;  /* 两基石：同源 --c-cornerstone 纸墨调 */
   /* 浅色选中态：青柠同色相浅底 + 深绿字 + 描边（H≈82.7°，不引入灰蓝） */
   --sel-lt-bg:#EBF6DA; --sel-lt-fg:#4B671E; --sel-lt-ring:#7FBB1B;
   /* 宽版场景导航 tag chip：浅色复用已有健康绿 --c-st-ok（白底 5.47；原继承深色 --scan-green 仅 1.98） */
