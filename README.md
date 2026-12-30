@@ -8,7 +8,7 @@
 [![Version](https://img.shields.io/badge/Version-v0.8_Beta-10B981?style=flat-square)](https://maxhbs.github.io/sapfe)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg?style=flat-square)](LICENSE)
 
-*Distilling 20 years of SAP consulting architecture into a single-file HTML tool—offline-first at its core, with online LLM and primary-source validation.*
+*Distilling two decades of SAP consulting architecture into a single-file HTML tool—offline-first at its core, with online LLM and primary-source validation.*
 
 </div>
 
