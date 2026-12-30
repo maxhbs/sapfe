@@ -73,7 +73,7 @@
     }
     function guardedEnter(){
       /* 打开分享链接那一下的手势/点击可能穿透到刚加载的启动页，
-         前 900ms 忽略，避免「一瞬间就进了」；之后点击/按键立即进，10 秒自动进。 */
+         前 700ms 忽略，避免「一瞬间就进了」；之后点击/按键立即进，5 秒自动进。 */
       if(Date.now()-openedAt < GUARD_MS) return;
       enter();
     }
@@ -85,7 +85,7 @@
     document.addEventListener('keydown', function(e){
       if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); guardedEnter(); }
     });
-    timer=setTimeout(enter, 10000);
+    timer=setTimeout(enter, 5000);
   })();
   </script>
 </body></html>

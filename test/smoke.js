@@ -1614,7 +1614,7 @@ async function run() {
     record(21, '桌面全流程无 JS 报错', errs.length === 0, errs.slice(0, 2).join(' | '));
     await page.close();
 
-    // 43. 启动器 launch.html：logo 动画页存在，不自动跳；点一下页面立即进入；10 秒不点自动进入；带 _= 版本号
+    // 43. 启动器 launch.html：logo 动画页存在，不自动跳；点一下页面立即进入；5 秒不点自动进入；带 _= 版本号
     const launchPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const launchErrs = [];
     launchPage.on('pageerror', (e) => launchErrs.push(String(e.message)));
@@ -1629,19 +1629,19 @@ async function run() {
     await launchPage.waitForURL(/\/index\.html\?/, { timeout: 5000 }).catch(() => {});
     const launchUrl = launchPage.url();
     await launchPage.close();
-    // 10s 不点：自动进入
+    // 5s 不点：自动进入（3.8s 时仍在启动页，5s 后跳转）
     const autoPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const autoErrs = [];
     autoPage.on('pageerror', (e) => autoErrs.push(String(e.message)));
     await autoPage.goto(`http://127.0.0.1:${PORT}/launch.html`, { waitUntil: 'domcontentloaded' });
-    await autoPage.waitForTimeout(8800);
+    await autoPage.waitForTimeout(3800);
     const autoStill = /\/launch\.html/.test(autoPage.url());
     await autoPage.waitForURL(/\/index\.html\?/, { timeout: 4000 }).catch(() => {});
     const autoUrl = autoPage.url();
     const clickOk = /\/index\.html\?/.test(launchUrl) && /[?&]_=[0-9a-f]{6,40}/.test(launchUrl);
     const autoOk = /\/index\.html\?/.test(autoUrl) && /[?&]_=[0-9a-f]{6,40}/.test(autoUrl);
     const launchOk = launchHasLogo && launchStayed && launchBarH === '4px' && clickOk && autoStill && autoOk && launchErrs.length === 0 && autoErrs.length === 0;
-    record(43, '启动器 launch.html：不自动跳，点击立即进入；10s 不点自动进入；进度条 4px', launchOk,
+    record(43, '启动器 launch.html：不自动跳，点击立即进入；5s 不点自动进入；进度条 4px', launchOk,
       `logo=${launchHasLogo} bar=${launchBarH} stay=${launchStayed} click=${clickOk} autoStill=${autoStill} auto=${autoOk} errs=${launchErrs.length + autoErrs.length}`);
     await autoPage.close();
 
